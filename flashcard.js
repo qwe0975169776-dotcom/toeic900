@@ -220,7 +220,7 @@
       const allCached = window.ToeicVocab.getAllCached();
       if (emptyMsg) {
         if (allCached.length === 0) {
-          emptyMsg.textContent = '目前單字庫是空的。請先前往「單字庫」載入體驗字庫或匯入 NGSL / TSL CSV！';
+          emptyMsg.textContent = '單字庫還在載入中。第一次開啟需要連上網路，請稍候或重新整理頁面。';
         } else if (initialTotal > 0) {
           emptyMsg.textContent = `太棒了！你已經完成本輪全部 ${initialTotal} 張閃卡。可以切換其他練習範圍，或前往模擬考練習聽力。`;
         } else {

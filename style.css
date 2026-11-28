@@ -1150,3 +1150,17 @@ button, .btn, .nav-btn, .subnav-btn, .nav-dot, .bubble-btn {
   gap: 12px;
   margin-top: 6px;
 }
+
+/* 單字庫：進階工具摺疊區 */
+.advanced-tools {
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  border: 1px dashed var(--border, #d0d5dd);
+  border-radius: 10px;
+}
+.advanced-tools > summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--muted, #667085);
+}
+.advanced-tools[open] > summary { margin-bottom: 8px; }

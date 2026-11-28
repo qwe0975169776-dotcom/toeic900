@@ -341,8 +341,8 @@
       <!-- 無卡片可背時的提示 -->
       <div id="fc-empty-state" class="card empty-state hidden">
         <h3>目前這個範圍沒有待學單字</h3>
-        <p id="fc-empty-msg">請先到「單字庫」匯入 CSV 單字，或切換其他練習範圍。</p>
-        <button id="fc-btn-goto-vocab" class="btn btn-primary">前往單字庫匯入</button>
+        <p id="fc-empty-msg">目前沒有待練卡片，請切換其他練習範圍。</p>
+        <button id="fc-btn-goto-vocab" class="btn btn-primary">前往單字庫</button>
       </div>
     </section>
 
@@ -352,23 +352,30 @@
         <div class="card-head">
           <h2>單字庫管理</h2>
           <div class="btn-group">
-            <label class="btn btn-primary file-btn">
+            <button id="btn-open-placement" class="btn btn-accent">NGSL 分級測驗</button>
+          </div>
+        </div>
+
+        <!-- 進階工具（平常用不到；要自行新增或修改單字時才打開） -->
+        <details class="advanced-tools">
+          <summary>進階工具（自行新增單字／管理者用）</summary>
+          <p class="muted">內建字庫已自動載入，一般使用不需要這些功能。</p>
+          <div class="btn-group">
+            <label class="btn btn-outline file-btn">
               匯入 CSV 單字
               <input id="vocab-csv-input" type="file" accept=".csv,text/csv" hidden />
             </label>
-            <button id="btn-load-sample-vocab" class="btn btn-outline">載入內建體驗字庫</button>
             <button id="btn-download-sample-csv" class="btn btn-outline">下載 CSV 範本</button>
-            <button id="btn-open-placement" class="btn btn-accent">NGSL 分級測驗</button>
             <button id="btn-copy-next-200" class="btn btn-outline" title="優先取出前 200 個尚未學習且尚未補齊中文／例句的單字">複製前 200 未學字</button>
             <button id="btn-toggle-ai-prompt" class="btn btn-ghost">AI 補字提示詞</button>
           </div>
-        </div>
+        </details>
 
         <!-- 出處標示（CC BY-SA 4.0） -->
         <p class="attribution-note">
           核心層單字出處：<strong>NGSL 1.2 (New General Service List)</strong> 與 <strong>TSL 1.2 (TOEIC Service List)</strong>，來源：
           <a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener noreferrer">newgeneralservicelist.com</a>
-          （授權條款：CC BY-SA 4.0）。衍生字匯入時會自動歸併至對應詞頭卡片背面。
+          （授權條款：CC BY-SA 4.0）。本 App 內建字庫（含中文釋義、例句、搭配詞）同樣以 CC BY-SA 4.0 授權分享，使用時請保留出處。
         </p>
 
         <!-- AI 每批 200 字補資料提示詞面板（預設收合） -->

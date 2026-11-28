@@ -247,7 +247,7 @@ fill out,extra,YT: 雪薇英文 - 多益聽力精聽對話題實戰,5005,phr.,�
    * 五、核心匯入流程（支援 12 欄格式 ＋ 原始 NGSL/TSL CSV）
    * ========================================================= */
 
-  async function importCsvText(csvText, defaultSource = '') {
+  async function importCsvText(csvText, defaultSource = '', opts = {}) {
     const rows = parseCsvText(csvText);
     if (rows.length === 0) {
       throw new Error('CSV 內容是空的，請確認檔案。');
@@ -342,6 +342,8 @@ fill out,extra,YT: 雪薇英文 - 多益聽力精聽對話題實戰,5005,phr.,�
 
       const key = word.toLowerCase();
       const existing = headwordMap.get(key) || null;
+      // 只補缺少的字：已存在的單字完全不動（保留使用者進度與自行修改的內容）
+      if (existing && opts.onlyMissing) return;
       const merged = createWordRecord(fields, existing);
       headwordMap.set(key, merged);
 
@@ -958,12 +960,6 @@ fill out,extra,YT: 雪薇英文 - 多益聽力精聽對話題實戰,5005,phr.,�
       }
     });
 
-    // 載入內建體驗字庫
-    document.getElementById('btn-load-sample-vocab')?.addEventListener('click', async () => {
-      const res = await importCsvText(SAMPLE_VOCAB_CSV);
-      window.ToeicUtils.toast(`已載入體驗字庫：${res.totalHeadwords} 個詞頭（含多益特殊義與 ${res.derivedAttached} 個背面衍生字）！`, 3800);
-    });
-
     // 下載 CSV 範本檔
     document.getElementById('btn-download-sample-csv')?.addEventListener('click', () => {
       window.ToeicUtils.downloadFile('toeic900-vocab-template.csv', SAMPLE_VOCAB_CSV, 'text/csv;charset=utf-8');
@@ -1036,9 +1032,44 @@ fill out,extra,YT: 雪薇英文 - 多益聽力精聽對話題實戰,5005,phr.,�
     });
   }
 
+  /* =========================================================
+   * 內建字庫：新帳號第一次進來自動載入，既有帳號只補缺少的字
+   * 字庫改版時，把 BUNDLED_VOCAB_VERSION 換成新日期即可
+   * ========================================================= */
+  const BUNDLED_VOCAB_VERSION = '2026-11-29';
+  const BUNDLED_VOCAB_URL = './vocab-data.csv';
+
+  async function ensureBundledVocab() {
+    try {
+      const settings = window.ToeicDB.getSettings();
+      const existing = await window.ToeicDB.getAll(window.ToeicDB.STORES.VOCAB);
+      if (existing.length > 0 && settings.bundledVocabVersion === BUNDLED_VOCAB_VERSION) return;
+
+      const res = await fetch(BUNDLED_VOCAB_URL, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      const result = await importCsvText(text, '', { onlyMissing: existing.length > 0 });
+      window.ToeicDB.saveSettings({ bundledVocabVersion: BUNDLED_VOCAB_VERSION }, { silent: true });
+
+      if (result.addedCount > 0) {
+        window.ToeicUtils.toast(
+          existing.length === 0
+            ? `已載入內建多益字庫：${result.addedCount} 個單字，可以直接開始學習！`
+            : `字庫已更新：新增 ${result.addedCount} 個單字（原有進度不受影響）。`,
+          4500
+        );
+      }
+    } catch (err) {
+      // 離線或讀取失敗：不擋住啟動，下次連網開啟時會再試一次
+      console.warn('內建字庫載入失敗：', err);
+      window.ToeicUtils.toast('內建字庫載入失敗，請連上網路後重新整理頁面。', 5000);
+    }
+  }
+
   async function init() {
     bindEvents();
     await refresh();
+    await ensureBundledVocab();
   }
 
   // 掛載到全域供 flashcard.js、stats.js、app.js 呼叫
@@ -1046,6 +1077,7 @@ fill out,extra,YT: 雪薇英文 - 多益聽力精聽對話題實戰,5005,phr.,�
     init,
     refresh,
     importCsvText,
+    ensureBundledVocab,
     calculateDailyPlan,
     getSummaryStats,
     getPriorityNewWords,
