@@ -636,6 +636,7 @@
     });
 
     $('btn-cloud-logout')?.addEventListener('click', handleLogout);
+    $('btn-cloud-switch')?.addEventListener('click', handleLogout);
 
     // 頂部備份提醒橫幅按鈕
     $('btn-banner-backup')?.addEventListener('click', handleExportBackup);
@@ -733,6 +734,48 @@
     if ($('auth-title')) $('auth-title').textContent = isReg ? '註冊新帳號' : '登入帳號';
     if ($('auth-submit')) $('auth-submit').textContent = isReg ? '註冊並登入' : '登入';
     showAuthError('');
+    renderKnownUsers();
+  }
+
+  /** 登入畫面上方：這台裝置用過的帳號，點一下就帶入帳號欄（密碼仍需自己輸入） */
+  function renderKnownUsers() {
+    const box = $('auth-known-users');
+    const list = $('auth-known-list');
+    if (!box || !list) return;
+    const users = window.ToeicAccount.getKnownUsers();
+    const show = users.length > 0 && authMode === 'login' && !authRelogin;
+    box.classList.toggle('hidden', !show);
+    list.innerHTML = '';
+    if (!show) return;
+
+    users.forEach((name) => {
+      const chip = document.createElement('span');
+      chip.className = 'auth-chip';
+
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'auth-chip-name';
+      pick.textContent = name;
+      pick.addEventListener('click', () => {
+        if ($('auth-username')) $('auth-username').value = name;
+        $('auth-password')?.focus();
+      });
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'auth-chip-del';
+      del.textContent = '×';
+      del.title = '從這台裝置的清單移除「' + name + '」（不會刪除帳號或進度）';
+      del.setAttribute('aria-label', '移除 ' + name);
+      del.addEventListener('click', () => {
+        window.ToeicAccount.forgetUser(name);
+        renderKnownUsers();
+      });
+
+      chip.appendChild(pick);
+      chip.appendChild(del);
+      list.appendChild(chip);
+    });
   }
 
   function openAuthOverlay({ relogin = false } = {}) {
@@ -837,6 +880,7 @@
         : await window.ToeicCloud.login(username, password);
 
       window.ToeicAccount.setSession(res.username, res.token);
+      window.ToeicAccount.rememberUser(res.username);
 
       if (authRelogin) {
         // 登入過期的情況：同一個帳號，本機資料不變，不必重新載入
@@ -929,6 +973,7 @@
       return;
     }
     renderAccountUI();
+    window.ToeicAccount.rememberUser(window.ToeicAccount.getUsername());
 
     try {
       await window.ToeicDB.init();

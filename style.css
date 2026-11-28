@@ -1164,3 +1164,19 @@ button, .btn, .nav-btn, .subnav-btn, .nav-dot, .bubble-btn {
   color: var(--muted, #667085);
 }
 .advanced-tools[open] > summary { margin-bottom: 8px; }
+
+/* 登入畫面：這台裝置用過的帳號 */
+.auth-known { margin: 4px 0 10px; }
+.auth-known-label { display: block; font-size: 0.85rem; color: var(--muted, #667085); margin-bottom: 6px; }
+.auth-known-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.auth-chip {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--border, #d0d5dd); border-radius: 999px;
+  background: var(--card-bg, #fff); overflow: hidden;
+}
+.auth-chip-name, .auth-chip-del {
+  border: 0; background: transparent; cursor: pointer; font: inherit; color: inherit;
+}
+.auth-chip-name { padding: 6px 4px 6px 12px; font-weight: 600; }
+.auth-chip-del { padding: 6px 10px 6px 6px; color: var(--muted, #667085); }
+.auth-chip-name:hover, .auth-chip-del:hover { background: rgba(0,0,0,0.05); }

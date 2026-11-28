@@ -39,6 +39,11 @@
         登入已過期，請重新輸入密碼。你的本機學習進度都還在，登入後即可繼續同步。
       </div>
 
+      <div id="auth-known-users" class="auth-known hidden">
+        <span class="auth-known-label">這台裝置用過的帳號（點一下帶入）</span>
+        <div id="auth-known-list" class="auth-known-list"></div>
+      </div>
+
       <form id="auth-form" autocomplete="on">
         <label class="field">
           帳號（3–20 個英文小寫、數字或底線）
@@ -827,6 +832,7 @@
             目前登入的帳號
             <div class="account-row">
               <strong id="cloud-account-name">（未登入）</strong>
+              <button id="btn-cloud-switch" type="button" class="btn btn-sm btn-outline">更換帳號</button>
               <button id="btn-cloud-logout" type="button" class="btn btn-sm btn-outline">登出</button>
             </div>
           </div>

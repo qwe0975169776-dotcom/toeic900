@@ -138,6 +138,7 @@
     const SESSION_KEY = 'toeic900_session';
     const GAS_URL_KEY = 'toeic900_gas_url';
     const LEGACY_OWNER_KEY = 'toeic900_legacy_owner';
+    const KNOWN_USERS_KEY = 'toeic900_known_users';
     const OLD_SETTINGS_KEY = 'toeic900_settings';
     const OLD_CLOUD_KEY = 'toeic900_cloud_config';
     const GAS_URL_PATTERN = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[A-Za-z0-9_-]+\/exec(\?.*)?$/i;
@@ -205,6 +206,28 @@
 
       clearSession() {
         localStorage.removeItem(SESSION_KEY);
+      },
+
+      /** 這台裝置登入過的帳號名稱（只存名稱，不存密碼或憑證），讓登入畫面可以一鍵帶入 */
+      getKnownUsers() {
+        const list = readJson(KNOWN_USERS_KEY);
+        return Array.isArray(list)
+          ? list.filter((u) => typeof u === 'string' && /^[a-z0-9_]{3,20}$/.test(u))
+          : [];
+      },
+
+      rememberUser(username) {
+        const name = String(username || '').trim().toLowerCase();
+        if (!/^[a-z0-9_]{3,20}$/.test(name)) return;
+        const list = this.getKnownUsers().filter((u) => u !== name);
+        list.unshift(name);
+        try { localStorage.setItem(KNOWN_USERS_KEY, JSON.stringify(list.slice(0, 6))); } catch (e) { /* 忽略 */ }
+      },
+
+      forgetUser(username) {
+        const name = String(username || '').trim().toLowerCase();
+        const list = this.getKnownUsers().filter((u) => u !== name);
+        try { localStorage.setItem(KNOWN_USERS_KEY, JSON.stringify(list)); } catch (e) { /* 忽略 */ }
       },
 
       getLegacyOwner() {
