@@ -1242,12 +1242,10 @@
         activeObjectUrls.push(imgUrl);
         html += `<img class="q-image" src="${imgUrl}" alt="題目圖片 ${window.ToeicUtils.escapeHtml(group.imageKey)}" />`;
       } else if (group.part === 1) {
-        html += `
-          <div class="q-graphic">
-            <strong>Part 1 照片區（尚未上傳圖片 <code>${window.ToeicUtils.escapeHtml(group.imageKey)}</code>）</strong>
-            <p class="muted mt-sm">${window.ToeicUtils.escapeHtml(group.imageHint || '可至「題庫 JSON 與 Part 1 圖片管理」上傳對應編號的本機照片。')}</p>
-          </div>
-        `;
+        // 本機沒有上傳照片時，改讀 GitHub 專案的 images/<編號>.jpg；讀不到再顯示提示框
+        const keyEsc = window.ToeicUtils.escapeHtml(group.imageKey);
+        const hintEsc = window.ToeicUtils.escapeHtml(group.imageHint || '');
+        html += `<img class="q-image" src="./images/${keyEsc}.jpg" data-photo-key="${keyEsc}" data-photo-hint="${hintEsc}" alt="題目圖片 ${keyEsc}" />`;
       }
     } else if (group.part === 1 && group.imageHint) {
       html += `<div class="q-graphic">${window.ToeicUtils.escapeHtml(group.imageHint)}</div>`;
@@ -1323,6 +1321,21 @@
     }
 
     area.innerHTML = html;
+
+    // 專案 images/ 資料夾也讀不到時，把破圖換成原本的提示框
+    area.querySelectorAll('img[data-photo-key]').forEach((img) => {
+      img.addEventListener('error', () => {
+        const key = img.dataset.photoKey;
+        const hint = img.dataset.photoHint || '可至「題庫 JSON 與 Part 1 圖片管理」上傳對應編號的本機照片。';
+        const box = document.createElement('div');
+        box.className = 'q-graphic';
+        box.innerHTML = `
+          <strong>Part 1 照片區（尚未上傳圖片 <code>${window.ToeicUtils.escapeHtml(key)}</code>）</strong>
+          <p class="muted mt-sm">${window.ToeicUtils.escapeHtml(hint)}</p>
+        `;
+        img.replaceWith(box);
+      });
+    });
 
     // 綁定選項作答監聽
     area.querySelectorAll('input[type="radio"]').forEach((radio) => {
