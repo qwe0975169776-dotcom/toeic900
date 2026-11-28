@@ -1088,3 +1088,65 @@ button, .btn, .nav-btn, .subnav-btn, .nav-dot, .bubble-btn {
     font-size: 1.9rem;
   }
 }
+/* ==================== 帳號登入／註冊覆蓋層（v7） ==================== */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background: var(--bg);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 24px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.auth-brand { margin-bottom: 12px; }
+.auth-card h2 { margin: 8px 0 12px; font-size: 1.15rem; }
+
+.auth-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.auth-url-details summary { cursor: pointer; color: var(--primary); }
+.auth-error { margin: 12px 0 0; color: var(--red); font-weight: 600; }
+.auth-submit { width: 100%; margin-top: 14px; }
+
+.status-account { cursor: pointer; }
+
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}

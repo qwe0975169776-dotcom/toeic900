@@ -17,6 +17,64 @@
 </head>
 <body>
 
+  <!-- ==================== 登入／註冊覆蓋層（未登入時顯示，擋住所有功能） ==================== -->
+  <div id="auth-overlay" class="auth-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <div class="brand auth-brand">
+        <img src="./icon.svg" alt="多益 900 衝刺圖示" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">多益 900 衝刺</h1>
+          <span class="brand-sub">作者：Alex Wang</span>
+        </div>
+      </div>
+
+      <h2 id="auth-title">登入帳號</h2>
+
+      <div id="auth-tabs" class="auth-tabs">
+        <button id="auth-tab-login" type="button" class="auth-tab active">登入</button>
+        <button id="auth-tab-register" type="button" class="auth-tab">用邀請碼註冊</button>
+      </div>
+
+      <div id="auth-expired-note" class="alert alert-warn hidden">
+        登入已過期，請重新輸入密碼。你的本機學習進度都還在，登入後即可繼續同步。
+      </div>
+
+      <form id="auth-form" autocomplete="on">
+        <label class="field">
+          帳號（3–20 個英文小寫、數字或底線）
+          <input id="auth-username" type="text" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" />
+        </label>
+        <label class="field mt-sm">
+          密碼（至少 8 個字元）
+          <input id="auth-password" type="password" class="input" autocomplete="current-password" maxlength="100" />
+        </label>
+        <label id="auth-password2-field" class="field mt-sm hidden">
+          再輸入一次密碼
+          <input id="auth-password2" type="password" class="input" autocomplete="new-password" maxlength="100" />
+        </label>
+        <label id="auth-invite-field" class="field mt-sm hidden">
+          邀請碼（向管理者索取）
+          <input id="auth-invite" type="text" class="input" autocomplete="off" spellcheck="false" />
+        </label>
+
+        <details id="auth-url-details" class="auth-url-details mt-sm">
+          <summary>同步網址設定</summary>
+          <label class="field mt-sm">
+            Google Apps Script 網頁應用程式網址（結尾為 /exec）
+            <input id="auth-gas-url" type="url" class="input" placeholder="https://script.google.com/macros/s/....../exec" autocomplete="off" />
+          </label>
+          <p class="muted">通常不用自己填：點管理者傳給你的「專屬設定連結」就會自動帶入。</p>
+        </details>
+
+        <p id="auth-error" class="auth-error hidden" role="alert"></p>
+
+        <button id="auth-submit" type="submit" class="btn btn-primary auth-submit">登入</button>
+      </form>
+
+      <p class="muted mt-sm">帳號與密碼由你自己的 Google Apps Script 驗證；密碼只以加鹽雜湊保存，每個帳號的學習進度各自獨立。</p>
+    </div>
+  </div>
+
   <!-- ==================== 頂部系統列 ==================== -->
   <header class="app-header">
     <div class="header-inner">
@@ -32,6 +90,9 @@
       <div class="header-status">
         <button id="btn-header-sync" type="button" class="status-pill status-sync" title="Google 雲端跨裝置一鍵同步（電腦 ↔ 手機）">
           ☁️ 雲端同步
+        </button>
+        <button id="btn-header-account" type="button" class="status-pill status-account hidden" title="目前登入的帳號（點擊可登出）">
+          👤 帳號
         </button>
         <span id="tts-status-badge" class="status-pill status-neutral" title="偵測瀏覽器可用英文語音狀態">
           語音偵測中…
@@ -743,11 +804,11 @@
           <button id="btn-cloud-smart-sync" type="button" class="btn btn-primary">☁️ 智慧一鍵同步</button>
         </div>
         <p class="muted">
-          透過你自己帳號部署的 Google Apps Script，將單字庫、SM-2 記憶進度、題庫與模考紀錄加密存進你個人的 Google 雲端硬碟（<code>TOEIC900_Sync/toeic900_sync.json</code>）。網址與密鑰只保存在各裝置本機，不會寫進公開的 GitHub 程式碼。
+          透過管理者部署的 Google Apps Script，登入後會把你的單字庫、SM-2 記憶進度、題庫與模考紀錄存進 Google 雲端硬碟，<strong>每個帳號各自一份獨立的同步檔</strong>，只有登入自己的帳號才讀寫得到。同步網址只保存在各裝置本機，不會寫進公開的 GitHub 程式碼。
         </p>
 
         <div id="cloud-sync-status" class="cloud-status-box mt-sm">
-          尚未設定雲端同步（請貼上你的 Google Apps Script 網址與同步密鑰）
+          尚未登入或尚未設定同步網址
         </div>
 
         <div class="form-grid mt-sm">
@@ -755,10 +816,13 @@
             Google Apps Script 網頁應用程式網址（結尾為 /exec）
             <input id="cloud-gas-url" type="url" class="input" placeholder="https://script.google.com/macros/s/....../exec" autocomplete="off" />
           </label>
-          <label class="field">
-            自訂同步密鑰（須與 Apps Script 內設定完全一致）
-            <input id="cloud-gas-secret" type="password" class="input" placeholder="請輸入自訂同步密鑰" autocomplete="off" />
-          </label>
+          <div class="field">
+            目前登入的帳號
+            <div class="account-row">
+              <strong id="cloud-account-name">（未登入）</strong>
+              <button id="btn-cloud-logout" type="button" class="btn btn-sm btn-outline">登出</button>
+            </div>
+          </div>
           <label class="field">
             本機裝置名稱（用來辨識最新進度來自哪台裝置）
             <input id="cloud-device-name" type="text" class="input" placeholder="例如：Windows 電腦 / iPhone" />
@@ -773,9 +837,8 @@
         </div>
 
         <div class="btn-group mt-sm">
-          <button id="btn-cloud-copy-code" type="button" class="btn btn-sm btn-ghost">📋 複製手機快速設定碼</button>
-          <button id="btn-cloud-paste-code" type="button" class="btn btn-sm btn-ghost">📥 貼上快速設定碼</button>
-          <button id="btn-cloud-toggle-secret" type="button" class="btn btn-sm btn-ghost">👁 顯示／隱藏密鑰</button>
+          <button id="btn-cloud-copy-code" type="button" class="btn btn-sm btn-ghost">🔗 複製專屬設定連結</button>
+          <button id="btn-cloud-paste-code" type="button" class="btn btn-sm btn-ghost">📥 貼上設定連結／網址</button>
         </div>
       </div>
 

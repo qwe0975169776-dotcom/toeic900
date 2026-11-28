@@ -5,7 +5,7 @@
  * 讓閃卡、單字庫、已匯入題庫與本機 MP3 答案卡離線也能開啟。
  * ========================================================= */
 
-const CACHE_NAME = 'toeic900-cache-v6';
+const CACHE_NAME = 'toeic900-cache-v7';
 
 // 需要預先快取的核心靜態檔案清單（使用相對路徑以相容 GitHub Pages 子目錄）
 const CORE_ASSETS = [
@@ -56,6 +56,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // 帶有 ?gas=（專屬設定連結）的請求不進快取，避免同步網址留在快取紀錄裡
+  if (url.searchParams.has('gas')) return;
 
   event.respondWith(
     fetch(event.request)

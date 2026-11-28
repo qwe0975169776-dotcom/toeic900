@@ -286,6 +286,7 @@
     const cfg = window.ToeicCloud.getConfig();
     const configured = window.ToeicCloud.isConfigured();
     const dirty = configured && window.ToeicCloud.hasUnsyncedChanges();
+    renderAccountUI();
 
     // 1. 頂部系統列一鍵同步按鈕
     const headerBtn = $('btn-header-sync');
@@ -307,9 +308,6 @@
     if ($('cloud-gas-url') && document.activeElement !== $('cloud-gas-url')) {
       $('cloud-gas-url').value = cfg.url || '';
     }
-    if ($('cloud-gas-secret') && document.activeElement !== $('cloud-gas-secret')) {
-      $('cloud-gas-secret').value = cfg.secret || '';
-    }
     if ($('cloud-device-name') && document.activeElement !== $('cloud-device-name')) {
       $('cloud-device-name').value = cfg.deviceName || '';
     }
@@ -317,12 +315,12 @@
     const statusBox = $('cloud-sync-status');
     if (statusBox) {
       if (!configured) {
-        statusBox.innerHTML = '尚未設定雲端同步（填入 Google Apps Script 網址與自訂密鑰並儲存，即可在電腦與手機間一鍵同步）。';
+        statusBox.innerHTML = '尚未設定同步網址：請貼上管理者給你的「專屬設定連結」，或在下方填入 Apps Script 網址（結尾 /exec）並儲存。';
       } else {
         const dirText = cfg.lastSyncDirection === 'push' ? '上次動作：上傳至雲端' : (cfg.lastSyncDirection === 'pull' ? '上次動作：從雲端下載' : '尚未執行同步');
         const dirtyHint = dirty ? ' · <strong style="color:var(--accent);">本機有新進度尚未上傳</strong>' : ' · <strong style="color:var(--green);">本機與上次同步一致</strong>';
         statusBox.innerHTML =
-          `<strong>已設定雲端同步</strong>（裝置：${window.ToeicUtils.escapeHtml(cfg.deviceName)}）<br>` +
+          `<strong>已登入帳號 ${window.ToeicUtils.escapeHtml(cfg.username)}</strong>（裝置：${window.ToeicUtils.escapeHtml(cfg.deviceName)}）<br>` +
           `最後同步時間：<strong>${window.ToeicUtils.escapeHtml(window.ToeicCloud.formatTime(cfg.lastSyncAt))}</strong>（${dirText}）${dirtyHint}`;
       }
     }
@@ -341,7 +339,6 @@
   function saveCloudInputsToStorage() {
     return window.ToeicCloud.saveConfig({
       url: $('cloud-gas-url')?.value || '',
-      secret: $('cloud-gas-secret')?.value || '',
       deviceName: $('cloud-device-name')?.value || ''
     });
   }
@@ -355,7 +352,7 @@
     if (!window.ToeicCloud.isConfigured()) {
       navigateTo('settings');
       $('cloud-sync-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.ToeicUtils.toast('請先填入 Google Apps Script 網址與同步密鑰！', 3200);
+      window.ToeicUtils.toast('請先設定 Google Apps Script 同步網址（並確認已登入）！', 3200);
       return;
     }
 
@@ -492,7 +489,7 @@
     if (isCloudSyncing) return;
     if ($('page-settings')?.classList.contains('active')) saveCloudInputsToStorage();
     if (!window.ToeicCloud.isConfigured()) {
-      alert('請先填入 Google Apps Script 網址與同步密鑰。');
+      alert('請先設定 Google Apps Script 同步網址（並確認已登入）。');
       return;
     }
     if (!confirm('確定要將目前這台裝置的資料「上傳並覆蓋雲端」嗎？')) return;
@@ -516,7 +513,7 @@
     if (isCloudSyncing) return;
     if ($('page-settings')?.classList.contains('active')) saveCloudInputsToStorage();
     if (!window.ToeicCloud.isConfigured()) {
-      alert('請先填入 Google Apps Script 網址與同步密鑰。');
+      alert('請先設定 Google Apps Script 同步網址（並確認已登入）。');
       return;
     }
     if (!confirm('確定要「從雲端下載並覆蓋本機」的單字進度、題庫與模考紀錄嗎？')) return;
@@ -586,8 +583,8 @@
     $('btn-cloud-save')?.addEventListener('click', () => {
       const cfg = saveCloudInputsToStorage();
       renderCloudSyncUI();
-      if (!cfg.url || !cfg.secret) {
-        window.ToeicUtils.toast('已儲存，請確認「網址」與「密鑰」皆已填寫。');
+      if (!cfg.url) {
+        window.ToeicUtils.toast('已儲存，請確認「同步網址」已填寫。');
       } else {
         window.ToeicUtils.toast('已儲存雲端同步設定！建議點「測試連線」確認。');
       }
@@ -614,12 +611,12 @@
     $('btn-cloud-copy-code')?.addEventListener('click', async () => {
       saveCloudInputsToStorage();
       try {
-        const code = window.ToeicCloud.exportSetupCode();
+        const link = window.ToeicCloud.buildSetupLink();
         try {
-          await navigator.clipboard.writeText(code);
-          window.ToeicUtils.toast('已複製手機快速設定碼！傳給手機後在設定頁點「貼上快速設定碼」即可。', 4200);
+          await navigator.clipboard.writeText(link);
+          window.ToeicUtils.toast('已複製專屬設定連結！傳給使用者，對方點開確認一次就會自動存好同步網址（連結不含密碼與邀請碼）。', 5200);
         } catch (e) {
-          prompt('請全選複製以下手機快速設定碼：', code);
+          prompt('請全選複製以下專屬設定連結：', link);
         }
       } catch (err) {
         alert(err.message);
@@ -627,22 +624,18 @@
     });
 
     $('btn-cloud-paste-code')?.addEventListener('click', () => {
-      const input = prompt('請貼上從電腦複製的「手機快速設定碼」（以 TOEIC900SYNC: 開頭）：');
+      const input = prompt('請貼上專屬設定連結，或結尾為 /exec 的 Apps Script 網址：');
       if (!input) return;
       try {
-        window.ToeicCloud.importSetupCode(input);
+        window.ToeicCloud.importSetupText(input);
         renderCloudSyncUI();
-        window.ToeicUtils.toast('✅ 已自動填入雲端網址與密鑰！現在可以點「☁️ 智慧一鍵同步」下載資料。', 4500);
+        window.ToeicUtils.toast('✅ 已存好同步網址！現在可以點「☁️ 智慧一鍵同步」。', 4500);
       } catch (err) {
-        alert('匯入設定碼失敗：' + err.message);
+        alert('套用設定失敗：' + err.message);
       }
     });
 
-    $('btn-cloud-toggle-secret')?.addEventListener('click', () => {
-      const inp = $('cloud-gas-secret');
-      if (!inp) return;
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-    });
+    $('btn-cloud-logout')?.addEventListener('click', handleLogout);
 
     // 頂部備份提醒橫幅按鈕
     $('btn-banner-backup')?.addEventListener('click', handleExportBackup);
@@ -715,11 +708,227 @@
   }
 
   /* =========================================================
+   * 六之二、帳號登入／註冊／登出（v7）
+   * ========================================================= */
+
+  let authMode = 'login';   // login | register
+  let authRelogin = false;  // true＝登入過期，只能重新登入原帳號（不重新載入頁面）
+  let authBusy = false;
+
+  function showAuthError(message) {
+    const box = $('auth-error');
+    if (!box) return;
+    box.textContent = message || '';
+    box.classList.toggle('hidden', !message);
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    const isReg = mode === 'register';
+    $('auth-tab-login')?.classList.toggle('active', !isReg);
+    $('auth-tab-register')?.classList.toggle('active', isReg);
+    $('auth-password2-field')?.classList.toggle('hidden', !isReg);
+    $('auth-invite-field')?.classList.toggle('hidden', !isReg);
+    $('auth-password')?.setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
+    if ($('auth-title')) $('auth-title').textContent = isReg ? '註冊新帳號' : '登入帳號';
+    if ($('auth-submit')) $('auth-submit').textContent = isReg ? '註冊並登入' : '登入';
+    showAuthError('');
+  }
+
+  function openAuthOverlay({ relogin = false } = {}) {
+    authRelogin = relogin;
+    $('auth-overlay')?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    $('auth-tabs')?.classList.toggle('hidden', relogin);
+    $('auth-expired-note')?.classList.toggle('hidden', !relogin);
+    setAuthMode('login');
+
+    const username = $('auth-username');
+    if (username) {
+      username.value = relogin ? window.ToeicAccount.getUsername() : '';
+      username.readOnly = relogin;
+    }
+    if ($('auth-password')) $('auth-password').value = '';
+    if ($('auth-password2')) $('auth-password2').value = '';
+    if ($('auth-invite')) $('auth-invite').value = '';
+
+    const url = window.ToeicAccount.getGasUrl();
+    if ($('auth-gas-url')) $('auth-gas-url').value = url;
+    if ($('auth-url-details')) $('auth-url-details').open = !url;
+
+    setTimeout(() => (relogin ? $('auth-password') : $('auth-username'))?.focus(), 50);
+  }
+
+  function closeAuthOverlay() {
+    $('auth-overlay')?.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  /** 舊版（沒有帳號時期）留在這台裝置的進度：詢問要不要歸給剛登入的帳號 */
+  function offerLegacyClaim(username) {
+    if (!window.ToeicAccount.hasUnclaimedLegacyData()) return;
+    const ok = confirm(
+      `這台裝置留有升級帳號功能之前的舊學習進度。\n\n` +
+      `要把這些進度歸給帳號「${username}」嗎？\n\n` +
+      `按「確定」＝歸給 ${username}\n` +
+      `按「取消」＝${username} 從空白開始，舊進度原封不動保留，之後其他帳號登入時會再詢問。`
+    );
+    if (ok) window.ToeicAccount.claimLegacyData(username);
+  }
+
+  async function handleAuthSubmit(event) {
+    event.preventDefault();
+    if (authBusy) return;
+
+    const isReg = authMode === 'register' && !authRelogin;
+    const username = ($('auth-username')?.value || '').trim().toLowerCase();
+    const password = $('auth-password')?.value || '';
+
+    // 同步網址：有填就先驗證並儲存
+    const urlInput = ($('auth-gas-url')?.value || '').trim();
+    if (urlInput) {
+      if (!window.ToeicAccount.isValidGasUrl(urlInput)) {
+        if ($('auth-url-details')) $('auth-url-details').open = true;
+        showAuthError('同步網址格式不正確：必須是結尾為 /exec 的 Apps Script 網頁應用程式網址。');
+        return;
+      }
+      window.ToeicAccount.setGasUrl(urlInput);
+    }
+    if (!window.ToeicAccount.getGasUrl()) {
+      if ($('auth-url-details')) $('auth-url-details').open = true;
+      showAuthError('請先填入同步網址（或點管理者給你的專屬設定連結）。');
+      return;
+    }
+
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+      showAuthError('帳號只能用 3–20 個英文小寫、數字或底線。');
+      return;
+    }
+    if (password.length < 8) {
+      showAuthError('密碼至少需要 8 個字元。');
+      return;
+    }
+
+    let invite = '';
+    if (isReg) {
+      if (password !== ($('auth-password2')?.value || '')) {
+        showAuthError('兩次輸入的密碼不一致。');
+        return;
+      }
+      invite = ($('auth-invite')?.value || '').trim();
+      if (!invite) {
+        showAuthError('請輸入邀請碼。');
+        return;
+      }
+    }
+
+    authBusy = true;
+    const submitBtn = $('auth-submit');
+    const originalLabel = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = isReg ? '註冊中…' : '登入中…';
+    }
+    showAuthError('');
+
+    try {
+      const res = isReg
+        ? await window.ToeicCloud.register(username, password, invite)
+        : await window.ToeicCloud.login(username, password);
+
+      window.ToeicAccount.setSession(res.username, res.token);
+
+      if (authRelogin) {
+        // 登入過期的情況：同一個帳號，本機資料不變，不必重新載入
+        closeAuthOverlay();
+        renderAccountUI();
+        renderCloudSyncUI();
+        window.ToeicUtils.toast('已重新登入，可以繼續同步。', 3000);
+        return;
+      }
+
+      offerLegacyClaim(res.username);
+      window.location.reload();
+    } catch (err) {
+      showAuthError(err.message || '登入失敗，請稍後再試。');
+    } finally {
+      authBusy = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    }
+  }
+
+  function renderAccountUI() {
+    const user = window.ToeicAccount.getUsername();
+    const pill = $('btn-header-account');
+    if (pill) {
+      pill.classList.toggle('hidden', !user);
+      pill.textContent = '👤 ' + user;
+    }
+    const nameEl = $('cloud-account-name');
+    if (nameEl) nameEl.textContent = user || '（未登入）';
+  }
+
+  async function handleLogout() {
+    const user = window.ToeicAccount.getUsername();
+    if (!user) return;
+
+    const dirty = window.ToeicCloud.isConfigured() && window.ToeicCloud.hasUnsyncedChanges();
+    const message =
+      `要登出帳號「${user}」嗎？\n\n本機的學習進度會保留，下次登入同一個帳號就能繼續。` +
+      (dirty ? '\n\n⚠️ 目前有尚未上傳到雲端的新進度，建議先取消，按「智慧一鍵同步」再登出。' : '');
+    if (!confirm(message)) return;
+
+    flushStudySeconds();
+    await window.ToeicCloud.logoutRemote();
+    window.ToeicAccount.clearSession();
+    window.location.reload();
+  }
+
+  function bindAuthEvents() {
+    $('auth-form')?.addEventListener('submit', handleAuthSubmit);
+    $('auth-tab-login')?.addEventListener('click', () => setAuthMode('login'));
+    $('auth-tab-register')?.addEventListener('click', () => setAuthMode('register'));
+    $('btn-header-account')?.addEventListener('click', handleLogout);
+
+    // 雲端回報登入憑證過期：跳出重新登入視窗（本機資料不動）
+    window.addEventListener('toeic:auth-expired', () => {
+      if (window.ToeicAccount.getSession() && $('auth-overlay')?.classList.contains('hidden')) {
+        openAuthOverlay({ relogin: true });
+      }
+    });
+  }
+
+  /* =========================================================
    * 七、應用程式主啟動流程
    * ========================================================= */
 
   async function bootstrap() {
     registerServiceWorker();
+    bindAuthEvents();
+
+    // 點「專屬設定連結」進來時：先問過使用者才套用同步網址
+    // （避免有人用惡意連結把你的密碼導向別人的伺服器）
+    const pendingUrl = window.ToeicAccount.takePendingSetupUrl();
+    if (pendingUrl && pendingUrl !== window.ToeicAccount.getGasUrl()) {
+      const shown = pendingUrl.length > 70
+        ? pendingUrl.slice(0, 42) + ' … ' + pendingUrl.slice(-22)
+        : pendingUrl;
+      const accept = confirm(
+        `這個連結想把「雲端同步網址」設定為：\n\n${shown}\n\n` +
+        `登入時你的密碼會送到這個網址，請只接受你信任的人傳給你的連結。\n\n要套用嗎？`
+      );
+      if (accept) window.ToeicAccount.setGasUrl(pendingUrl);
+    }
+
+    // 尚未登入：只顯示登入／註冊視窗，登入成功後會重新載入並進入自己的資料
+    if (!window.ToeicAccount.getSession()) {
+      openAuthOverlay();
+      return;
+    }
+    renderAccountUI();
 
     try {
       await window.ToeicDB.init();

@@ -7,6 +7,8 @@
  * 2. ToeicDB：管理 localStorage（個人設定、每日學習日誌）與
  *    IndexedDB（Toeic900DB：單字、題庫、模考紀錄、MP3/圖片、略讀預留表），
  *    並提供 JSON 匯出／還原與「每週備份提醒」判斷。
+ * 2b. ToeicAccount / ToeicCloud：帳號登入、依帳號隔離本機資料庫，
+ *    以及與 Google Apps Script（v7，每人獨立同步檔）的同步。
  * 3. ToeicTTS：偵測 Microsoft Edge Natural 連網語音與離線語音狀態，
  *    支援美／英／澳／加口音切換、美加50%／英澳50%隨機配置，
  *    以及 Part 3 兩人／三人對話的多說話者獨立配音。
@@ -124,14 +126,141 @@
   };
 
   /* =========================================================
+   * 二之一、帳號與本機資料隔離（ToeicAccount）
+   * ---------------------------------------------------------
+   * - 登入憑證（帳號＋token）與「雲端同步網址」是整台瀏覽器共用的兩筆設定
+   * - 每個帳號的學習資料各自存在獨立的資料庫與 localStorage 前綴，
+   *   同一台電腦換帳號登入也不會互相汙染，離線切換也各自保留進度
+   * - 舊版（v6）沒有帳號時留下的本機資料，會在第一次登入時詢問要歸給哪個帳號
+   *   （歸屬帳號沿用原本的名稱，不需要搬移資料）
+   * ========================================================= */
+  const ToeicAccount = (function () {
+    const SESSION_KEY = 'toeic900_session';
+    const GAS_URL_KEY = 'toeic900_gas_url';
+    const LEGACY_OWNER_KEY = 'toeic900_legacy_owner';
+    const OLD_SETTINGS_KEY = 'toeic900_settings';
+    const OLD_CLOUD_KEY = 'toeic900_cloud_config';
+    const GAS_URL_PATTERN = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[A-Za-z0-9_-]+\/exec(\?.*)?$/i;
+
+    // 網址帶有 ?gas=（專屬設定連結）時，先暫存並立刻清掉網址列參數，交給 app.js 詢問使用者
+    let pendingSetupUrl = '';
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('gas')) {
+        const candidate = (params.get('gas') || '').trim();
+        if (GAS_URL_PATTERN.test(candidate)) pendingSetupUrl = candidate;
+        params.delete('gas');
+        const qs = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      }
+    } catch (e) { /* 舊瀏覽器沒有 URLSearchParams 時略過 */ }
+
+    function readJson(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const api = {
+      isValidGasUrl(url) {
+        return GAS_URL_PATTERN.test(String(url || '').trim());
+      },
+
+      takePendingSetupUrl() {
+        const url = pendingSetupUrl;
+        pendingSetupUrl = '';
+        return url;
+      },
+
+      getGasUrl() {
+        return String(localStorage.getItem(GAS_URL_KEY) || '').trim();
+      },
+
+      setGasUrl(url) {
+        const clean = String(url || '').trim();
+        if (clean) localStorage.setItem(GAS_URL_KEY, clean);
+        else localStorage.removeItem(GAS_URL_KEY);
+      },
+
+      getSession() {
+        const s = readJson(SESSION_KEY);
+        return s && s.username && s.token ? s : null;
+      },
+
+      getUsername() {
+        const s = this.getSession();
+        return s ? s.username : '';
+      },
+
+      setSession(username, token) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          username: String(username),
+          token: String(token),
+          loginAt: new Date().toISOString()
+        }));
+      },
+
+      clearSession() {
+        localStorage.removeItem(SESSION_KEY);
+      },
+
+      getLegacyOwner() {
+        return localStorage.getItem(LEGACY_OWNER_KEY) || '';
+      },
+
+      /** 這台裝置是否留有 v6 時代、尚未歸屬任何帳號的本機資料 */
+      hasUnclaimedLegacyData() {
+        return !this.getLegacyOwner() && localStorage.getItem(OLD_SETTINGS_KEY) !== null;
+      },
+
+      claimLegacyData(username) {
+        localStorage.setItem(LEGACY_OWNER_KEY, String(username));
+      },
+
+      /**
+       * 本機儲存名稱的後綴：
+       * - 舊資料的歸屬帳號 → 空字串（沿用原本名稱）
+       * - 其他帳號 → '__帳號'
+       * - 尚未登入 → '__nouser'（不會碰到任何人的資料）
+       */
+      suffix() {
+        const user = this.getUsername();
+        if (!user) return '__nouser';
+        return user === this.getLegacyOwner() ? '' : '__' + user;
+      },
+
+      /** v6 把同步網址與密鑰存在同一包設定裡：搬出網址、並刪掉舊的明碼密鑰 */
+      migrateOldCloudConfig() {
+        const old = readJson(OLD_CLOUD_KEY);
+        if (!old) return;
+        if (old.url && !this.getGasUrl() && GAS_URL_PATTERN.test(String(old.url).trim())) {
+          this.setGasUrl(old.url);
+        }
+        if (Object.prototype.hasOwnProperty.call(old, 'secret') || Object.prototype.hasOwnProperty.call(old, 'url')) {
+          delete old.secret;
+          delete old.url;
+          try { localStorage.setItem(OLD_CLOUD_KEY, JSON.stringify(old)); } catch (e) { /* 忽略 */ }
+        }
+      }
+    };
+
+    api.migrateOldCloudConfig();
+    return api;
+  })();
+
+  /* =========================================================
    * 二、資料庫層：localStorage ＋ IndexedDB（ToeicDB）
    * ========================================================= */
-  const DB_NAME = 'Toeic900DB';
+  const ACCOUNT_SUFFIX = ToeicAccount.suffix();
+  const DB_NAME = 'Toeic900DB' + ACCOUNT_SUFFIX;
   const DB_VERSION = 1;
-  const SETTINGS_KEY = 'toeic900_settings';
-  const LOGS_KEY = 'toeic900_daily_logs';
-  const CLOUD_CONFIG_KEY = 'toeic900_cloud_config';
-  const LOCAL_MODIFIED_KEY = 'toeic900_local_modified_at';
+  const SETTINGS_KEY = 'toeic900_settings' + ACCOUNT_SUFFIX;
+  const LOGS_KEY = 'toeic900_daily_logs' + ACCOUNT_SUFFIX;
+  const CLOUD_CONFIG_KEY = 'toeic900_cloud_config' + ACCOUNT_SUFFIX;
+  const LOCAL_MODIFIED_KEY = 'toeic900_local_modified_at' + ACCOUNT_SUFFIX;
 
   let dbInstance = null;
   let suppressModifiedTracking = false;
@@ -1103,10 +1232,13 @@
   const ToeicCloud = {
     formatTime: formatLocalDateTime,
 
+    /**
+     * 同步設定：網址是整台瀏覽器共用；裝置名稱與上次同步時間則依帳號各自保存
+     */
     getConfig() {
       const defaults = {
-        url: '',
-        secret: '',
+        url: ToeicAccount.getGasUrl(),
+        username: ToeicAccount.getUsername(),
         deviceName: detectDefaultDeviceName(),
         lastSyncAt: '',
         lastSyncDirection: ''
@@ -1114,24 +1246,34 @@
       try {
         const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
         if (!raw) return defaults;
-        return Object.assign({}, defaults, JSON.parse(raw));
+        const saved = JSON.parse(raw);
+        return Object.assign({}, defaults, {
+          deviceName: saved.deviceName || defaults.deviceName,
+          lastSyncAt: saved.lastSyncAt || '',
+          lastSyncDirection: saved.lastSyncDirection || ''
+        });
       } catch (e) {
         return defaults;
       }
     },
 
-    saveConfig(partial) {
-      const merged = Object.assign({}, this.getConfig(), partial);
-      merged.url = String(merged.url || '').trim();
-      merged.secret = String(merged.secret || '').trim();
-      merged.deviceName = String(merged.deviceName || '').trim() || detectDefaultDeviceName();
+    saveConfig(partial = {}) {
+      if (Object.prototype.hasOwnProperty.call(partial, 'url')) {
+        ToeicAccount.setGasUrl(partial.url);
+      }
+      const cur = this.getConfig();
+      const merged = {
+        deviceName: String(partial.deviceName !== undefined ? partial.deviceName : cur.deviceName).trim() || detectDefaultDeviceName(),
+        lastSyncAt: partial.lastSyncAt !== undefined ? partial.lastSyncAt : cur.lastSyncAt,
+        lastSyncDirection: partial.lastSyncDirection !== undefined ? partial.lastSyncDirection : cur.lastSyncDirection
+      };
       localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(merged));
-      return merged;
+      return this.getConfig();
     },
 
+    /** 已有同步網址，且目前已登入，才算可以同步 */
     isConfigured() {
-      const cfg = this.getConfig();
-      return Boolean(cfg.url && cfg.secret);
+      return Boolean(ToeicAccount.getGasUrl() && ToeicAccount.getSession());
     },
 
     hasUnsyncedChanges() {
@@ -1143,64 +1285,69 @@
     },
 
     /**
-     * 產生「手機快速設定碼」（僅包含 url 與 secret，方便從電腦傳到手機一鍵貼上）
+     * 產生「專屬設定連結」：只帶同步網址（不含任何密碼或邀請碼），
+     * 對方點開後會詢問一次，確認後自動存進自己裝置並清掉網址列參數
      */
-    exportSetupCode() {
-      const cfg = this.getConfig();
-      if (!cfg.url || !cfg.secret) {
-        throw new Error('請先填入並儲存 Google Apps Script 網址與同步密鑰。');
-      }
-      const raw = JSON.stringify({ u: cfg.url, s: cfg.secret });
-      return 'TOEIC900SYNC:' + utf8ToBase64(raw);
+    buildSetupLink() {
+      const url = ToeicAccount.getGasUrl();
+      if (!url) throw new Error('請先填入並儲存 Google Apps Script 網址。');
+      return window.location.origin + window.location.pathname + '?gas=' + encodeURIComponent(url);
     },
 
     /**
-     * 解析並套用快速設定碼
+     * 解析並套用貼上的設定：支援專屬設定連結、純 /exec 網址，
+     * 以及 v6 的 TOEIC900SYNC: 快速設定碼（只取網址，舊密鑰不再使用）
      */
-    importSetupCode(inputText) {
+    importSetupText(inputText) {
       const cleaned = String(inputText || '').trim();
-      if (!cleaned) throw new Error('設定碼為空。');
+      if (!cleaned) throw new Error('內容為空。');
 
-      let obj = null;
+      let url = '';
       if (cleaned.startsWith('TOEIC900SYNC:')) {
-        const decoded = base64ToUtf8(cleaned.slice('TOEIC900SYNC:'.length).trim());
-        obj = JSON.parse(decoded);
+        const obj = JSON.parse(base64ToUtf8(cleaned.slice('TOEIC900SYNC:'.length).trim()));
+        url = String(obj.u || obj.url || '').trim();
+      } else if (/^https?:\/\//i.test(cleaned)) {
+        try {
+          const parsed = new URL(cleaned);
+          url = parsed.searchParams.has('gas') ? String(parsed.searchParams.get('gas')).trim() : cleaned;
+        } catch (e) {
+          url = cleaned;
+        }
       } else if (cleaned.startsWith('{')) {
-        obj = JSON.parse(cleaned);
-      } else {
-        throw new Error('格式不正確，請完整貼上以 TOEIC900SYNC: 開頭的設定碼。');
+        const obj = JSON.parse(cleaned);
+        url = String(obj.u || obj.url || '').trim();
       }
 
-      const url = (obj.u || obj.url || '').trim();
-      const secret = (obj.s || obj.secret || '').trim();
-      if (!url || !secret) {
-        throw new Error('設定碼內容不完整，缺少網址或密鑰。');
+      if (!ToeicAccount.isValidGasUrl(url)) {
+        throw new Error('找不到正確的同步網址：請貼上專屬設定連結，或結尾為 /exec 的 Apps Script 網址。');
       }
-      return this.saveConfig({ url, secret });
+      ToeicAccount.setGasUrl(url);
+      return url;
     },
 
     /**
-     * 核心呼叫 Google Apps Script Web App（使用 text/plain 避開 CORS OPTIONS 預檢）
+     * 呼叫 Google Apps Script Web App（使用 text/plain 避開 CORS OPTIONS 預檢）
+     * 這一層不帶登入憑證，註冊與登入直接使用
      */
-    async callGas(action, extraBody = {}) {
+    async rawCall(action, body = {}) {
       if (navigator.onLine === false) {
-        throw new Error('目前處於離線狀態，請連線網路後再進行雲端同步。');
+        throw new Error('目前處於離線狀態，請連線網路後再登入或進行雲端同步。');
       }
 
-      const cfg = this.getConfig();
-      if (!cfg.url || !cfg.secret) {
-        throw new Error('尚未設定 Google Apps Script 網址或同步密鑰。');
+      const url = ToeicAccount.getGasUrl();
+      if (!url) {
+        throw new Error('尚未設定 Google Apps Script 同步網址。');
       }
-      if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(cfg.url)) {
+      if (!ToeicAccount.isValidGasUrl(url)) {
         throw new Error('網址格式不正確：請貼上「部署 → 網頁應用程式」產生的網址，結尾必須是 /exec（不是編輯頁網址）。');
       }
 
       let response;
       try {
-        response = await fetch(cfg.url, {
+        response = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(Object.assign({ action, secret: cfg.secret }, extraBody)),
+          body: JSON.stringify(Object.assign({ action }, body)),
           redirect: 'follow'
         });
       } catch (networkErr) {
@@ -1215,15 +1362,52 @@
         throw new Error('Google 回傳的不是同步資料（通常是部署時「誰可以存取」未設為「所有人」，或尚未重新部署新版本）。');
       }
 
+      if (data && data.code === 'AUTH') {
+        // 登入憑證過期或被撤銷：通知畫面重新登入（本機資料不受影響）
+        window.dispatchEvent(new CustomEvent('toeic:auth-expired'));
+        const authErr = new Error(data.error || '登入已過期，請重新登入。');
+        authErr.code = 'AUTH';
+        throw authErr;
+      }
+
       if (!data || data.ok === false) {
-        throw new Error((data && data.error) || '雲端同步請求失敗，請檢查同步密鑰是否與 Apps Script 一致。');
+        throw new Error((data && data.error) || '雲端請求失敗，請稍後再試。');
       }
 
       return data;
     },
 
+    /** 需要登入的同步請求：自動帶上帳號與 token */
+    async callGas(action, extraBody = {}) {
+      const session = ToeicAccount.getSession();
+      if (!session) {
+        const err = new Error('尚未登入，請先登入帳號。');
+        err.code = 'AUTH';
+        throw err;
+      }
+      return this.rawCall(action, Object.assign({ user: session.username, token: session.token }, extraBody));
+    },
+
+    register(username, password, invite) {
+      return this.rawCall('register', { username, password, invite });
+    },
+
+    login(username, password) {
+      return this.rawCall('login', { username, password });
+    },
+
+    /** 通知雲端作廢這台裝置的憑證（盡力而為，網路不通也不阻擋登出） */
+    async logoutRemote() {
+      try {
+        await Promise.race([
+          this.callGas('logout'),
+          new Promise((resolve) => setTimeout(resolve, 4000))
+        ]);
+      } catch (e) { /* 忽略：本機登出照常進行 */ }
+    },
+
     async testConnection() {
-      return this.callGas('ping');
+      return this.callGas('meta');
     },
 
     async fetchMeta() {
@@ -1248,7 +1432,7 @@
     },
 
     /**
-     * 上傳本機全部資料覆蓋雲端
+     * 上傳本機全部資料覆蓋雲端（只會寫入自己帳號的那一份）
      */
     async pushToCloud() {
       const cfg = this.getConfig();
@@ -1274,7 +1458,7 @@
     },
 
     /**
-     * 從雲端下載最新資料覆蓋本機
+     * 從雲端下載最新資料覆蓋本機（只會讀取自己帳號的那一份）
      */
     async pullFromCloud() {
       const res = await this.callGas('pull');
@@ -1302,4 +1486,5 @@
   window.ToeicDB = ToeicDB;
   window.ToeicTTS = ToeicTTS;
   window.ToeicCloud = ToeicCloud;
+  window.ToeicAccount = ToeicAccount;
 })();
