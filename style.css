@@ -124,6 +124,40 @@ body {
   font-weight: 600;
 }
 
+.status-sync {
+  background: #edf4ff;
+  border-color: #bdd3f2;
+  color: var(--primary);
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.status-sync:hover {
+  background: #dce9fc;
+}
+
+.status-sync.status-sync-dirty {
+  background: #fff4e5;
+  border-color: #e8be84;
+  color: #9e5218;
+}
+
+.status-sync.status-sync-busy {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.cloud-status-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
 /* 每週備份提醒橫幅 */
 .reminder-banner {
   background: #fff7e6;
@@ -1006,7 +1040,44 @@ canvas {
 }
 
 /* ==================== 響應式調整（平板與手機） ==================== */
+/* 確保 Safari 與 Chrome 所有按鈕維持清楚文字與外觀 */
+button, .btn, .nav-btn, .subnav-btn, .nav-dot, .bubble-btn {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.nav-dot, .bubble-btn {
+  color: var(--text);
+}
+
+.btn:disabled, .nav-dot:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.file-btn input[type="file"] {
+  display: none !important;
+}
+
 @media (max-width: 780px) {
+  /* 手機／窄螢幕讓上方 7 個頁籤自動換行顯示，避免 Safari 隱藏捲軸造成右側按鍵看起來消失 */
+  .main-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding: 4px 10px 8px;
+    gap: 6px;
+  }
+  .nav-btn {
+    padding: 7px 11px;
+    font-size: 0.88rem;
+    border-radius: 6px;
+    border-bottom: none;
+    background: var(--surface-alt);
+  }
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+  }
   .grid-2, .grid-3, .grid-4, .form-grid {
     grid-template-columns: 1fr;
   }

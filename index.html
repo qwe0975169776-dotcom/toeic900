@@ -30,6 +30,9 @@
 
       <!-- 右側即時狀態：語音偵測狀態 ＋ 自動計時器 -->
       <div class="header-status">
+        <button id="btn-header-sync" type="button" class="status-pill status-sync" title="Google 雲端跨裝置一鍵同步（電腦 ↔ 手機）">
+          ☁️ 雲端同步
+        </button>
         <span id="tts-status-badge" class="status-pill status-neutral" title="偵測瀏覽器可用英文語音狀態">
           語音偵測中…
         </span>
@@ -732,6 +735,48 @@
           電腦版 Microsoft Edge 的 <strong>Natural 擬真語音需要連線網路</strong>；手機端則會自動呼叫 <strong>iOS（Apple 語音）</strong> 或 <strong>Android（Google 語音服務）</strong>。若手機僅有美式發音，可至手機系統設定下載英／澳語音包，離線也能順暢朗讀。
         </p>
         <div id="set-voice-list" class="voice-list"></div>
+      </div>
+
+      <div id="cloud-sync-card" class="card">
+        <div class="card-head">
+          <h2>☁️ Google 雲端跨裝置同步（電腦 ↔ 手機）</h2>
+          <button id="btn-cloud-smart-sync" type="button" class="btn btn-primary">☁️ 智慧一鍵同步</button>
+        </div>
+        <p class="muted">
+          透過你自己帳號部署的 Google Apps Script，將單字庫、SM-2 記憶進度、題庫與模考紀錄加密存進你個人的 Google 雲端硬碟（<code>TOEIC900_Sync/toeic900_sync.json</code>）。網址與密鑰只保存在各裝置本機，不會寫進公開的 GitHub 程式碼。
+        </p>
+
+        <div id="cloud-sync-status" class="cloud-status-box mt-sm">
+          尚未設定雲端同步（請貼上你的 Google Apps Script 網址與同步密鑰）
+        </div>
+
+        <div class="form-grid mt-sm">
+          <label class="field">
+            Google Apps Script 網頁應用程式網址（結尾為 /exec）
+            <input id="cloud-gas-url" type="url" class="input" placeholder="https://script.google.com/macros/s/....../exec" autocomplete="off" />
+          </label>
+          <label class="field">
+            自訂同步密鑰（須與 Apps Script 內設定完全一致）
+            <input id="cloud-gas-secret" type="password" class="input" placeholder="請輸入自訂同步密鑰" autocomplete="off" />
+          </label>
+          <label class="field">
+            本機裝置名稱（用來辨識最新進度來自哪台裝置）
+            <input id="cloud-device-name" type="text" class="input" placeholder="例如：Windows 電腦 / iPhone" />
+          </label>
+        </div>
+
+        <div class="btn-group mt-md">
+          <button id="btn-cloud-save" type="button" class="btn btn-primary">儲存連線設定</button>
+          <button id="btn-cloud-test" type="button" class="btn btn-outline">測試連線</button>
+          <button id="btn-cloud-push" type="button" class="btn btn-accent">⬆️ 上傳到雲端</button>
+          <button id="btn-cloud-pull" type="button" class="btn btn-outline">⬇️ 從雲端下載</button>
+        </div>
+
+        <div class="btn-group mt-sm">
+          <button id="btn-cloud-copy-code" type="button" class="btn btn-sm btn-ghost">📋 複製手機快速設定碼</button>
+          <button id="btn-cloud-paste-code" type="button" class="btn btn-sm btn-ghost">📥 貼上快速設定碼</button>
+          <button id="btn-cloud-toggle-secret" type="button" class="btn btn-sm btn-ghost">👁 顯示／隱藏密鑰</button>
+        </div>
       </div>
 
       <div class="card">

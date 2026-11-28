@@ -328,7 +328,6 @@
    * 翻面顯示答案與 SM-2 四段按鈕
    */
   function flipCard() {
-    window.ToeicTTS.unlock();
     if (!queue.length || currentIndex >= queue.length || isFlipped) return;
     isFlipped = true;
     $('fc-back')?.classList.remove('hidden');

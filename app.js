@@ -236,6 +236,7 @@
     }
 
     renderTtsStatusUI(window.ToeicTTS.getStatus());
+    renderCloudSyncUI();
   }
 
   async function handleExportBackup() {
@@ -250,6 +251,286 @@
       );
     } catch (err) {
       alert('匯出備份失敗：' + err.message);
+    }
+  }
+
+  /* =========================================================
+   * 五之一、Google 雲端跨裝置同步控制（頂部快捷鍵 ＋ 設定頁）
+   * ========================================================= */
+
+  let isCloudSyncing = false;
+
+  function setCloudButtonsBusy(busy, labelText = '☁️ 同步中…') {
+    isCloudSyncing = busy;
+    const headerBtn = $('btn-header-sync');
+    const smartBtn = $('btn-cloud-smart-sync');
+    const pushBtn = $('btn-cloud-push');
+    const pullBtn = $('btn-cloud-pull');
+    const testBtn = $('btn-cloud-test');
+
+    [headerBtn, smartBtn, pushBtn, pullBtn, testBtn].forEach((b) => {
+      if (b) b.disabled = busy;
+    });
+
+    if (headerBtn) {
+      headerBtn.classList.toggle('status-sync-busy', busy);
+      if (busy) headerBtn.textContent = labelText;
+    }
+    if (smartBtn) {
+      smartBtn.textContent = busy ? labelText : '☁️ 智慧一鍵同步';
+    }
+  }
+
+  function renderCloudSyncUI() {
+    if (!window.ToeicCloud) return;
+    const cfg = window.ToeicCloud.getConfig();
+    const configured = window.ToeicCloud.isConfigured();
+    const dirty = configured && window.ToeicCloud.hasUnsyncedChanges();
+
+    // 1. 頂部系統列一鍵同步按鈕
+    const headerBtn = $('btn-header-sync');
+    if (headerBtn && !isCloudSyncing) {
+      headerBtn.classList.toggle('status-sync-dirty', dirty);
+      if (!configured) {
+        headerBtn.textContent = '☁️ 設定雲端同步';
+        headerBtn.title = '點擊前往設定 Google 雲端跨裝置同步';
+      } else if (dirty) {
+        headerBtn.textContent = '☁️ 同步新進度';
+        headerBtn.title = `本機有尚未上傳的新進度（上次同步：${window.ToeicCloud.formatTime(cfg.lastSyncAt)}），點擊一鍵同步`;
+      } else {
+        headerBtn.textContent = '☁️ 雲端同步';
+        headerBtn.title = `上次同步：${window.ToeicCloud.formatTime(cfg.lastSyncAt)}，點擊檢查最新進度`;
+      }
+    }
+
+    // 2. 設定頁欄位與狀態框
+    if ($('cloud-gas-url') && document.activeElement !== $('cloud-gas-url')) {
+      $('cloud-gas-url').value = cfg.url || '';
+    }
+    if ($('cloud-gas-secret') && document.activeElement !== $('cloud-gas-secret')) {
+      $('cloud-gas-secret').value = cfg.secret || '';
+    }
+    if ($('cloud-device-name') && document.activeElement !== $('cloud-device-name')) {
+      $('cloud-device-name').value = cfg.deviceName || '';
+    }
+
+    const statusBox = $('cloud-sync-status');
+    if (statusBox) {
+      if (!configured) {
+        statusBox.innerHTML = '尚未設定雲端同步（填入 Google Apps Script 網址與自訂密鑰並儲存，即可在電腦與手機間一鍵同步）。';
+      } else {
+        const dirText = cfg.lastSyncDirection === 'push' ? '上次動作：上傳至雲端' : (cfg.lastSyncDirection === 'pull' ? '上次動作：從雲端下載' : '尚未執行同步');
+        const dirtyHint = dirty ? ' · <strong style="color:var(--accent);">本機有新進度尚未上傳</strong>' : ' · <strong style="color:var(--green);">本機與上次同步一致</strong>';
+        statusBox.innerHTML =
+          `<strong>已設定雲端同步</strong>（裝置：${window.ToeicUtils.escapeHtml(cfg.deviceName)}）<br>` +
+          `最後同步時間：<strong>${window.ToeicUtils.escapeHtml(window.ToeicCloud.formatTime(cfg.lastSyncAt))}</strong>（${dirText}）${dirtyHint}`;
+      }
+    }
+  }
+
+  async function refreshAllModulesAfterPull() {
+    await window.ToeicVocab.refresh();
+    await window.ToeicExam.refreshBank();
+    await window.ToeicFlashcard.loadSession(false);
+    await window.ToeicStats.renderAll();
+    await renderSettingsPage();
+    updateBackupReminderBanner();
+    renderCloudSyncUI();
+  }
+
+  function saveCloudInputsToStorage() {
+    return window.ToeicCloud.saveConfig({
+      url: $('cloud-gas-url')?.value || '',
+      secret: $('cloud-gas-secret')?.value || '',
+      deviceName: $('cloud-device-name')?.value || ''
+    });
+  }
+
+  /**
+   * 智慧一鍵同步：自動比對雲端與本機時間戳，決定上傳、下載或跳出衝突確認
+   */
+  async function handleSmartCloudSync() {
+    if (isCloudSyncing) return;
+
+    if (!window.ToeicCloud.isConfigured()) {
+      navigateTo('settings');
+      $('cloud-sync-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.ToeicUtils.toast('請先填入 Google Apps Script 網址與同步密鑰！', 3200);
+      return;
+    }
+
+    flushStudySeconds();
+    setCloudButtonsBusy(true, '☁️ 檢查中…');
+
+    try {
+      const [metaRes, local] = await Promise.all([
+        window.ToeicCloud.fetchMeta(),
+        window.ToeicCloud.getLocalSummary()
+      ]);
+
+      // 狀況 1：雲端還是空的 -> 直接上傳本機資料
+      if (!metaRes.hasFile || !metaRes.meta || !metaRes.meta.updatedAt) {
+        if (local.vocabCount === 0 && local.examCount === 0) {
+          window.ToeicUtils.toast('本機與雲端目前都是空的，請先匯入單字後再同步！', 3500);
+          return;
+        }
+        setCloudButtonsBusy(true, '☁️ 上傳中…');
+        const pushed = await window.ToeicCloud.pushToCloud();
+        updateBackupReminderBanner();
+        window.ToeicUtils.toast(`☁️ 首次上傳雲端成功（${pushed.counts.vocab} 詞頭、${pushed.counts.examRecords} 筆模考）！`, 4000);
+        return;
+      }
+
+      const remoteMeta = metaRes.meta;
+      const remoteTime = new Date(remoteMeta.updatedAt).getTime();
+      const lastSyncTime = local.lastSyncAt ? new Date(local.lastSyncAt).getTime() : 0;
+      const remoteWordCount = (remoteMeta.counts && remoteMeta.counts.vocab) || 0;
+      const remoteTimeText = window.ToeicCloud.formatTime(remoteMeta.updatedAt);
+      const remoteDevice = remoteMeta.device || '其他裝置';
+
+      // 狀況 2：這是一台剛開啟的空裝置（例如剛打開手機），雲端已經有資料 -> 直接下載
+      if (local.vocabCount === 0 && remoteWordCount > 0) {
+        const ok = confirm(
+          `偵測到本機尚無單字，雲端已有最新資料：
+` +
+          `・來源裝置：${remoteDevice}
+` +
+          `・更新時間：${remoteTimeText}
+` +
+          `・單字詞頭：${remoteWordCount} 字
+
+` +
+          `要立即從雲端下載並還原到這台裝置嗎？`
+        );
+        if (!ok) return;
+        setCloudButtonsBusy(true, '☁️ 下載中…');
+        const pulled = await window.ToeicCloud.pullFromCloud();
+        await refreshAllModulesAfterPull();
+        window.ToeicUtils.toast(`☁️ 雲端下載完成：共 ${pulled.counts.vocab} 詞頭、${pulled.counts.examRecords} 筆模考！`, 4200);
+        return;
+      }
+
+      const cloudChangedSinceLastSync = !lastSyncTime || remoteTime > lastSyncTime + 1000;
+      const localChangedSinceLastSync = local.hasUnsyncedChanges;
+
+      // 狀況 3：兩邊都沒變動
+      if (!cloudChangedSinceLastSync && !localChangedSinceLastSync) {
+        window.ToeicUtils.toast(`☁️ 本機與雲端已經是最新狀態（最後更新：${remoteTimeText}）`, 3200);
+        return;
+      }
+
+      // 狀況 4：只有本機有新進度 -> 直接自動上傳
+      if (localChangedSinceLastSync && !cloudChangedSinceLastSync) {
+        setCloudButtonsBusy(true, '☁️ 上傳中…');
+        const pushed = await window.ToeicCloud.pushToCloud();
+        updateBackupReminderBanner();
+        window.ToeicUtils.toast(`☁️ 已上傳最新進度至雲端（${pushed.counts.vocab} 詞頭、${pushed.counts.examRecords} 筆模考）！`, 4000);
+        return;
+      }
+
+      // 狀況 5：只有雲端有較新進度 -> 確認後下載
+      if (cloudChangedSinceLastSync && !localChangedSinceLastSync) {
+        const ok = confirm(
+          `發現雲端有較新的學習進度：
+` +
+          `・來源裝置：${remoteDevice}
+` +
+          `・雲端時間：${remoteTimeText}（${remoteWordCount} 詞頭）
+
+` +
+          `要立即從雲端下載更新這台裝置嗎？`
+        );
+        if (!ok) return;
+        setCloudButtonsBusy(true, '☁️ 下載中…');
+        const pulled = await window.ToeicCloud.pullFromCloud();
+        await refreshAllModulesAfterPull();
+        window.ToeicUtils.toast(`☁️ 已同步雲端最新進度（${pulled.counts.vocab} 詞頭）！`, 4000);
+        return;
+      }
+
+      // 狀況 6：兩邊各自都有改動（衝突） -> 讓使用者明確選擇方向
+      const localTimeText = window.ToeicCloud.formatTime(local.localModifiedAt);
+      const choosePush = confirm(
+        `本機與雲端兩邊都有新進度，請選擇要保留哪一邊：
+
+` +
+        `【本機】${localTimeText}（${local.vocabCount} 詞頭）
+` +
+        `【雲端】${remoteTimeText}（來自 ${remoteDevice}，${remoteWordCount} 詞頭）
+
+` +
+        `・按「確定」→ 用【本機】覆蓋雲端
+` +
+        `・按「取消」→ 下一步可選擇改用【雲端】覆蓋本機`
+      );
+      if (choosePush) {
+        setCloudButtonsBusy(true, '☁️ 上傳中…');
+        const pushed = await window.ToeicCloud.pushToCloud();
+        updateBackupReminderBanner();
+        window.ToeicUtils.toast(`☁️ 已用本機資料更新雲端（${pushed.counts.vocab} 詞頭）！`, 4000);
+      } else {
+        const choosePull = confirm(`改為從【雲端】下載（${remoteTimeText}，${remoteWordCount} 詞頭）覆蓋本機嗎？`);
+        if (choosePull) {
+          setCloudButtonsBusy(true, '☁️ 下載中…');
+          const pulled = await window.ToeicCloud.pullFromCloud();
+          await refreshAllModulesAfterPull();
+          window.ToeicUtils.toast(`☁️ 已從雲端下載更新本機（${pulled.counts.vocab} 詞頭）！`, 4000);
+        }
+      }
+    } catch (err) {
+      alert('雲端同步失敗：' + err.message);
+    } finally {
+      setCloudButtonsBusy(false);
+      renderCloudSyncUI();
+      if ($('page-settings')?.classList.contains('active')) {
+        renderSettingsPage();
+      }
+    }
+  }
+
+  async function handleForceCloudPush() {
+    if (isCloudSyncing) return;
+    if ($('page-settings')?.classList.contains('active')) saveCloudInputsToStorage();
+    if (!window.ToeicCloud.isConfigured()) {
+      alert('請先填入 Google Apps Script 網址與同步密鑰。');
+      return;
+    }
+    if (!confirm('確定要將目前這台裝置的資料「上傳並覆蓋雲端」嗎？')) return;
+
+    flushStudySeconds();
+    setCloudButtonsBusy(true, '☁️ 上傳中…');
+    try {
+      const pushed = await window.ToeicCloud.pushToCloud();
+      updateBackupReminderBanner();
+      window.ToeicUtils.toast(`⬆️ 上傳雲端成功（${pushed.counts.vocab} 詞頭、${pushed.counts.questionSets} 題庫、${pushed.counts.examRecords} 模考）！`, 4200);
+    } catch (err) {
+      alert('上傳雲端失敗：' + err.message);
+    } finally {
+      setCloudButtonsBusy(false);
+      renderCloudSyncUI();
+      if ($('page-settings')?.classList.contains('active')) renderSettingsPage();
+    }
+  }
+
+  async function handleForceCloudPull() {
+    if (isCloudSyncing) return;
+    if ($('page-settings')?.classList.contains('active')) saveCloudInputsToStorage();
+    if (!window.ToeicCloud.isConfigured()) {
+      alert('請先填入 Google Apps Script 網址與同步密鑰。');
+      return;
+    }
+    if (!confirm('確定要「從雲端下載並覆蓋本機」的單字進度、題庫與模考紀錄嗎？')) return;
+
+    setCloudButtonsBusy(true, '☁️ 下載中…');
+    try {
+      const pulled = await window.ToeicCloud.pullFromCloud();
+      await refreshAllModulesAfterPull();
+      window.ToeicUtils.toast(`⬇️ 從雲端下載完成（來自 ${pulled.device}：${pulled.counts.vocab} 詞頭、${pulled.counts.examRecords} 模考）！`, 4200);
+    } catch (err) {
+      alert('從雲端下載失敗：' + err.message);
+    } finally {
+      setCloudButtonsBusy(false);
+      renderCloudSyncUI();
     }
   }
 
@@ -283,8 +564,85 @@
         renderSettingsPage();
       }
     };
-    window.addEventListener('toeic:vocab-updated', syncAnalytics);
-    window.addEventListener('toeic:exam-updated', syncAnalytics);
+    window.addEventListener('toeic:vocab-updated', () => {
+      syncAnalytics();
+      renderCloudSyncUI();
+    });
+    window.addEventListener('toeic:exam-updated', () => {
+      syncAnalytics();
+      renderCloudSyncUI();
+    });
+    window.addEventListener('toeic:local-modified', renderCloudSyncUI);
+
+    // 雲端同步按鈕綁定（頂部快捷按鈕 ＋ 設定頁按鈕）
+    $('btn-header-sync')?.addEventListener('click', handleSmartCloudSync);
+    $('btn-cloud-smart-sync')?.addEventListener('click', () => {
+      if ($('page-settings')?.classList.contains('active')) saveCloudInputsToStorage();
+      handleSmartCloudSync();
+    });
+    $('btn-cloud-push')?.addEventListener('click', handleForceCloudPush);
+    $('btn-cloud-pull')?.addEventListener('click', handleForceCloudPull);
+
+    $('btn-cloud-save')?.addEventListener('click', () => {
+      const cfg = saveCloudInputsToStorage();
+      renderCloudSyncUI();
+      if (!cfg.url || !cfg.secret) {
+        window.ToeicUtils.toast('已儲存，請確認「網址」與「密鑰」皆已填寫。');
+      } else {
+        window.ToeicUtils.toast('已儲存雲端同步設定！建議點「測試連線」確認。');
+      }
+    });
+
+    $('btn-cloud-test')?.addEventListener('click', async () => {
+      if (isCloudSyncing) return;
+      saveCloudInputsToStorage();
+      setCloudButtonsBusy(true, '測試中…');
+      try {
+        const res = await window.ToeicCloud.testConnection();
+        const extra = res.hasFile && res.meta
+          ? `（雲端已有備份：${window.ToeicCloud.formatTime(res.meta.updatedAt)}，${(res.meta.counts && res.meta.counts.vocab) || 0} 詞頭）`
+          : '（雲端目前尚無備份檔，可點「上傳到雲端」建立第一份）';
+        window.ToeicUtils.toast(`✅ 連線成功！${extra}`, 4800);
+      } catch (err) {
+        alert('測試連線失敗：' + err.message);
+      } finally {
+        setCloudButtonsBusy(false);
+        renderCloudSyncUI();
+      }
+    });
+
+    $('btn-cloud-copy-code')?.addEventListener('click', async () => {
+      saveCloudInputsToStorage();
+      try {
+        const code = window.ToeicCloud.exportSetupCode();
+        try {
+          await navigator.clipboard.writeText(code);
+          window.ToeicUtils.toast('已複製手機快速設定碼！傳給手機後在設定頁點「貼上快速設定碼」即可。', 4200);
+        } catch (e) {
+          prompt('請全選複製以下手機快速設定碼：', code);
+        }
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    $('btn-cloud-paste-code')?.addEventListener('click', () => {
+      const input = prompt('請貼上從電腦複製的「手機快速設定碼」（以 TOEIC900SYNC: 開頭）：');
+      if (!input) return;
+      try {
+        window.ToeicCloud.importSetupCode(input);
+        renderCloudSyncUI();
+        window.ToeicUtils.toast('✅ 已自動填入雲端網址與密鑰！現在可以點「☁️ 智慧一鍵同步」下載資料。', 4500);
+      } catch (err) {
+        alert('匯入設定碼失敗：' + err.message);
+      }
+    });
+
+    $('btn-cloud-toggle-secret')?.addEventListener('click', () => {
+      const inp = $('cloud-gas-secret');
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
 
     // 頂部備份提醒橫幅按鈕
     $('btn-banner-backup')?.addEventListener('click', handleExportBackup);

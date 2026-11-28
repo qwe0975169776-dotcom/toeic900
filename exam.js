@@ -580,7 +580,8 @@
    * ========================================================= */
   let questionSetsCache = [];
   let activeRun = null;      // 進行中的模擬考／練習狀態
-  let runToken = 0;          // 每次開考或中止遞增，確保舊的異步播音迴圈立刻停止
+  let runToken = 0;          // 每次開考或結束整場測驗遞增
+  let audioToken = 0;        // 每次強制停音、重播或切換題組遞增，立刻終止舊的播音迴圈
   let lastGradedRecord = null;
   let answerSheetState = {
     answers: {},             // { 1: 'A', 2: 'C', ... }
@@ -822,9 +823,17 @@
    * 七、開考、計時與聽力真實節奏播放引擎
    * ========================================================= */
 
+  /**
+   * 強制停止目前所有語音播放並立即作廢任何進行中的非同步播音迴圈（不影響測驗計時）
+   */
+  function forceStopAudio() {
+    audioToken++;
+    window.ToeicTTS.stop();
+  }
+
   function stopActiveRun() {
     runToken++;
-    window.ToeicTTS.stop();
+    forceStopAudio();
     if (activeRun && activeRun.timerId) {
       clearInterval(activeRun.timerId);
     }
@@ -940,7 +949,7 @@
    */
   async function switchExamToReadingPhase() {
     if (!activeRun) return;
-    window.ToeicTTS.stop();
+    forceStopAudio();
 
     const firstReadingIdx = activeRun.groups.findIndex((g) => g.part >= 5);
     if (firstReadingIdx === -1) {
@@ -960,7 +969,10 @@
    * 正式模擬考聽力連續播放主迴圈（不可暫停、不可回放、含 Part 說明與作答空檔）
    */
   async function runStrictExamListeningLoop(myToken) {
-    const isCancelled = () => !activeRun || activeRun.token !== myToken || activeRun.phase !== 'listening';
+    forceStopAudio();
+    const myAudioToken = audioToken;
+    const isCancelled = () =>
+      !activeRun || activeRun.token !== myToken || audioToken !== myAudioToken || activeRun.phase !== 'listening';
     let lastPart = 0;
 
     for (let i = 0; i < activeRun.groups.length; i++) {
@@ -970,22 +982,24 @@
 
       activeRun.currentGroupIdx = i;
       await renderCurrentGroup();
+      if (isCancelled()) return;
 
       // 切換到新 Part 時，先播報該 Part 英文說明
       if (group.part !== lastPart) {
         lastPart = group.part;
         setAudioStatus(`正在播放 ${PART_NAMES[group.part]} 作答說明…`, '考場旁白');
-        await window.ToeicTTS.speak(PART_DIRECTIONS[group.part], {
+        const dirRes = await window.ToeicTTS.speak(PART_DIRECTIONS[group.part], {
           accent: 'en-US',
           gender: 'male',
           rate: activeRun.rate
         });
-        if (isCancelled()) return;
+        if (isCancelled() || (dirRes && dirRes.cancelled)) return;
         await window.ToeicUtils.sleep(1200, isCancelled);
+        if (isCancelled()) return;
       }
 
       // 依考場節奏播音並自動留作答秒數
-      await playGroupAudioWithPacing(group, myToken, true);
+      await playGroupAudioWithPacing(group, myToken, myAudioToken, true);
       if (isCancelled()) return;
     }
 
@@ -998,11 +1012,13 @@
   }
 
   /**
-   * 單 Part 練習模式：播放目前題組音訊（結束不自動跳題，可重播／看稿）
+   * 單 Part 練習模式：先強制停止任何舊音訊，再獨立啟動本題組播音
    */
   async function playSingleGroupAudio(group, myToken) {
+    forceStopAudio();
     if (!group || group.part >= 5) return;
-    await playGroupAudioWithPacing(group, myToken, false);
+    const myAudioToken = audioToken;
+    await playGroupAudioWithPacing(group, myToken, myAudioToken, false);
   }
 
   function setAudioStatus(text, speakerText = '') {
@@ -1032,9 +1048,16 @@
    * - Part 2：播 Number X -> 問句 -> (A)(B)(C)（問答雙人不同聲），不顯示文字
    * - Part 3 / 4：兩人或三人對話分派獨立聲音與口音 -> 逐題播問題（正式模式每題後留 8 秒）
    */
-  async function playGroupAudioWithPacing(group, myToken, isStrictExam) {
-    const isCancelled = () => !activeRun || activeRun.token !== myToken;
+  async function playGroupAudioWithPacing(group, myToken, myAudioToken, isStrictExam) {
+    const isCancelled = () => !activeRun || activeRun.token !== myToken || audioToken !== myAudioToken;
     const rate = activeRun.rate || 1.0;
+
+    // 統一封裝單句播音：只要中途觸發強制停止或切換題組，立刻回傳 false 中斷整個播音迴圈
+    const speakStep = async (text, opts) => {
+      if (isCancelled()) return false;
+      const res = await window.ToeicTTS.speak(text, opts);
+      return !(isCancelled() || (res && res.cancelled));
+    };
 
     // 旁白聲音（固定清晰美式男聲播報題號與指示）
     const announcerVoice = window.ToeicTTS.selectVoice({ accent: 'en-US', gender: 'male' });
@@ -1049,25 +1072,25 @@
       for (const q of group.questions) {
         if (isCancelled()) return;
         setAudioStatus(`正在播放第 ${q.qNum} 題（選項不印出，請專心聽）`, accentTag);
-        await window.ToeicTTS.speak(`Number ${q.qNum}. Look at the picture.`, { voice: announcerVoice, rate });
-        if (isCancelled()) return;
+        if (!(await speakStep(`Number ${q.qNum}. Look at the picture.`, { voice: announcerVoice, rate }))) return;
 
         const letters = ['A', 'B', 'C', 'D'];
         for (let i = 0; i < q.options.length; i++) {
           if (isCancelled()) return;
           setAudioStatus(`第 ${q.qNum} 題 — 播放選項 (${letters[i]})`, accentTag);
-          await window.ToeicTTS.speak(`${letters[i]}. ${q.options[i]}`, {
+          if (!(await speakStep(`${letters[i]}. ${q.options[i]}`, {
             voice: sp.voice,
             accent: sp.accent,
             pitch: sp.pitch,
             rate
-          });
-          if (isCancelled()) return;
+          }))) return;
           await window.ToeicUtils.sleep(550, isCancelled);
+          if (isCancelled()) return;
         }
 
         if (isStrictExam) {
           await waitAnswerPause(PAUSE_SEC_PART12, `第 ${q.qNum} 題作答時間`, isCancelled);
+          if (isCancelled()) return;
         }
       }
       if (!isCancelled()) setAudioStatus('本題播放完畢（練習模式可重播或查看聽力稿）', accentTag);
@@ -1089,33 +1112,33 @@
       for (const q of group.questions) {
         if (isCancelled()) return;
         setAudioStatus(`正在播放第 ${q.qNum} 題問句（只播不印）`, window.ToeicTTS.accentLabel(spQ.accent));
-        await window.ToeicTTS.speak(`Number ${q.qNum}.`, { voice: announcerVoice, rate });
-        if (isCancelled()) return;
-        await window.ToeicTTS.speak(q.prompt, {
+        if (!(await speakStep(`Number ${q.qNum}.`, { voice: announcerVoice, rate }))) return;
+        if (!(await speakStep(q.prompt, {
           voice: spQ.voice,
           accent: spQ.accent,
           pitch: spQ.pitch,
           rate
-        });
-        if (isCancelled()) return;
+        }))) return;
         await window.ToeicUtils.sleep(700, isCancelled);
+        if (isCancelled()) return;
 
         const letters = ['A', 'B', 'C'];
         for (let i = 0; i < Math.min(3, q.options.length); i++) {
           if (isCancelled()) return;
           setAudioStatus(`第 ${q.qNum} 題 — 播放選項 (${letters[i]})`, window.ToeicTTS.accentLabel(spA.accent));
-          await window.ToeicTTS.speak(`${letters[i]}. ${q.options[i]}`, {
+          if (!(await speakStep(`${letters[i]}. ${q.options[i]}`, {
             voice: spA.voice,
             accent: spA.accent,
             pitch: spA.pitch,
             rate
-          });
-          if (isCancelled()) return;
+          }))) return;
           await window.ToeicUtils.sleep(500, isCancelled);
+          if (isCancelled()) return;
         }
 
         if (isStrictExam) {
           await waitAnswerPause(PAUSE_SEC_PART12, `第 ${q.qNum} 題作答時間`, isCancelled);
+          if (isCancelled()) return;
         }
       }
       if (!isCancelled()) setAudioStatus('本題播放完畢（練習模式可重播或查看聽力稿）', '');
@@ -1136,12 +1159,12 @@
     const voiceMap = window.ToeicTTS.assignSpeakerVoices(speakerDefs);
 
     setAudioStatus(`播放題組前導：Questions ${firstNum}–${lastNum}`, '考場旁白');
-    await window.ToeicTTS.speak(
+    if (!(await speakStep(
       `Questions ${firstNum} through ${lastNum} refer to the following ${kindWord}${graphicPhrase}.`,
       { voice: announcerVoice, rate }
-    );
-    if (isCancelled()) return;
+    ))) return;
     await window.ToeicUtils.sleep(600, isCancelled);
+    if (isCancelled()) return;
 
     // 逐句播放對話或獨白
     const lines = group.script || [];
@@ -1154,30 +1177,31 @@
         : `${line.speaker} · ${window.ToeicTTS.accentLabel(spInfo.accent)}`;
 
       setAudioStatus(`正在播放第 ${firstNum}–${lastNum} 題音訊…`, tag);
-      await window.ToeicTTS.speak(line.text, {
+      if (!(await speakStep(line.text, {
         voice: spInfo.voice,
         accent: spInfo.accent,
         pitch: spInfo.pitch,
         rate
-      });
-      if (isCancelled()) return;
+      }))) return;
       await window.ToeicUtils.sleep(320, isCancelled);
+      if (isCancelled()) return;
     }
 
     // 對話／獨白播完後，依序朗讀每道題目並在正式模式留 8 秒作答空檔
     for (const q of qs) {
       if (isCancelled()) return;
       setAudioStatus(`朗讀第 ${q.qNum} 題問題…`, '考場旁白');
-      await window.ToeicTTS.speak(`Number ${q.qNum}. ${q.question}`, {
+      if (!(await speakStep(`Number ${q.qNum}. ${q.question}`, {
         voice: announcerVoice,
         rate
-      });
-      if (isCancelled()) return;
+      }))) return;
 
       if (isStrictExam) {
         await waitAnswerPause(PAUSE_SEC_PART34, `第 ${q.qNum} 題作答與預看時間`, isCancelled);
+        if (isCancelled()) return;
       } else {
         await window.ToeicUtils.sleep(800, isCancelled);
+        if (isCancelled()) return;
       }
     }
 
@@ -1234,18 +1258,32 @@
     const area = $('runner-question-area');
     let html = '';
 
-    // 1. Part 1 照片或自訂圖表圖片（優先從本機 IndexedDB 載入）
-    if (group.imageKey) {
-      const media = await window.ToeicDB.get(window.ToeicDB.STORES.MEDIA_FILES, group.imageKey);
+    // 1. Part 1 照片或自訂圖表圖片（優先從本機 IndexedDB 載入，找不到則自動讀取 GitHub 的 ./images/ 資料夾）
+    if (group.imageKey || group.imageUrl) {
+      const media = group.imageKey
+        ? await window.ToeicDB.get(window.ToeicDB.STORES.MEDIA_FILES, group.imageKey)
+        : null;
       if (media && media.blob) {
         const imgUrl = URL.createObjectURL(media.blob);
         activeObjectUrls.push(imgUrl);
         html += `<img class="q-image" src="${imgUrl}" alt="題目圖片 ${window.ToeicUtils.escapeHtml(group.imageKey)}" />`;
-      } else if (group.part === 1) {
-        // 本機沒有上傳照片時，改讀 GitHub 專案的 images/<編號>.jpg；讀不到再顯示提示框
-        const keyEsc = window.ToeicUtils.escapeHtml(group.imageKey);
-        const hintEsc = window.ToeicUtils.escapeHtml(group.imageHint || '');
-        html += `<img class="q-image" src="./images/${keyEsc}.jpg" data-photo-key="${keyEsc}" data-photo-hint="${hintEsc}" alt="題目圖片 ${keyEsc}" />`;
+      } else {
+        const safeKey = window.ToeicUtils.escapeHtml(group.imageKey || '');
+        const remoteSrc = group.imageUrl
+          ? window.ToeicUtils.escapeHtml(group.imageUrl)
+          : `./images/${encodeURIComponent(group.imageKey)}.jpg`;
+        const fallbackHint = window.ToeicUtils.escapeHtml(
+          group.imageHint || '可將圖片放入 GitHub 的 images 資料夾，或至「題庫 JSON 與 Part 1 圖片管理」上傳本機照片。'
+        );
+        html += `
+          <div class="q-image-wrap">
+            <img class="q-image" src="${remoteSrc}" data-key="${safeKey}" data-try="0" alt="題目圖片 ${safeKey}" />
+            <div class="q-graphic hidden q-img-fallback">
+              <strong>Part 1 照片區（找不到圖片 <code>${safeKey}</code>）</strong>
+              <p class="muted mt-sm">${fallbackHint}</p>
+            </div>
+          </div>
+        `;
       }
     } else if (group.part === 1 && group.imageHint) {
       html += `<div class="q-graphic">${window.ToeicUtils.escapeHtml(group.imageHint)}</div>`;
@@ -1322,18 +1360,19 @@
 
     area.innerHTML = html;
 
-    // 專案 images/ 資料夾也讀不到時，把破圖換成原本的提示框
-    area.querySelectorAll('img[data-photo-key]').forEach((img) => {
+    // 圖片載入失敗時依序嘗試 .png / .webp，全數失敗才顯示文字示意框
+    area.querySelectorAll('.q-image-wrap img.q-image').forEach((img) => {
       img.addEventListener('error', () => {
-        const key = img.dataset.photoKey;
-        const hint = img.dataset.photoHint || '可至「題庫 JSON 與 Part 1 圖片管理」上傳對應編號的本機照片。';
-        const box = document.createElement('div');
-        box.className = 'q-graphic';
-        box.innerHTML = `
-          <strong>Part 1 照片區（尚未上傳圖片 <code>${window.ToeicUtils.escapeHtml(key)}</code>）</strong>
-          <p class="muted mt-sm">${window.ToeicUtils.escapeHtml(hint)}</p>
-        `;
-        img.replaceWith(box);
+        const key = img.dataset.key;
+        const step = Number(img.dataset.try || 0);
+        const exts = ['.png', '.webp', '.jpeg'];
+        if (key && step < exts.length) {
+          img.dataset.try = String(step + 1);
+          img.src = `./images/${encodeURIComponent(key)}${exts[step]}`;
+        } else {
+          img.classList.add('hidden');
+          img.parentElement?.querySelector('.q-img-fallback')?.classList.remove('hidden');
+        }
       });
     });
 
@@ -1719,14 +1758,19 @@
 
     $('btn-audio-replay')?.addEventListener('click', () => {
       if (!activeRun || activeRun.mode !== 'practice') return;
+      window.ToeicTTS.unlock();
+      // 強制停止任何正在播放或等待中的舊迴圈，直接從頭重播本題
+      forceStopAudio();
       const g = activeRun.groups[activeRun.currentGroupIdx];
-      window.ToeicTTS.stop();
-      playSingleGroupAudio(g, activeRun.token);
+      if (g && g.part <= 4) {
+        playSingleGroupAudio(g, activeRun.token);
+      }
     });
 
     $('btn-audio-stop')?.addEventListener('click', () => {
-      window.ToeicTTS.stop();
-      setAudioStatus('已停止語音播放', '');
+      // 強制中斷語音與整個多句播音迴圈，不會再跳去唸下一句
+      forceStopAudio();
+      setAudioStatus('已強制停止語音播放', '');
     });
 
     $('btn-toggle-script')?.addEventListener('click', async () => {
@@ -1735,35 +1779,38 @@
       await renderCurrentGroup();
     });
 
-    $('btn-prev-q')?.addEventListener('click', async () => {
+    // 共用切題邏輯：按下上一題組／下一題組／題號格時一律先強制停止音訊，避免連點造成重疊
+    const switchPracticeGroup = async (targetIdx) => {
+      if (!activeRun) return;
+      if (targetIdx < 0 || targetIdx >= activeRun.groups.length) return;
+      window.ToeicTTS.unlock();
+      forceStopAudio();
+      const runSnap = activeRun.token;
+      const audioSnap = audioToken;
+      activeRun.currentGroupIdx = targetIdx;
+      activeRun.showScript = false;
+      await renderCurrentGroup();
+      // 若使用者在畫面切換期間又按了停止或快速切到另一題，則不啟動這一題的音訊
+      if (!activeRun || activeRun.token !== runSnap || audioToken !== audioSnap) return;
+      if (activeRun.mode === 'practice' && activeRun.groups[activeRun.currentGroupIdx].part <= 4) {
+        playSingleGroupAudio(activeRun.groups[activeRun.currentGroupIdx], activeRun.token);
+      }
+    };
+
+    $('btn-prev-q')?.addEventListener('click', () => {
       if (!activeRun || activeRun.currentGroupIdx <= 0) return;
-      window.ToeicTTS.stop();
-      activeRun.currentGroupIdx--;
-      activeRun.showScript = false;
-      await renderCurrentGroup();
-      if (activeRun.mode === 'practice' && activeRun.groups[activeRun.currentGroupIdx].part <= 4) {
-        playSingleGroupAudio(activeRun.groups[activeRun.currentGroupIdx], activeRun.token);
-      }
+      switchPracticeGroup(activeRun.currentGroupIdx - 1);
     });
 
-    $('btn-next-q')?.addEventListener('click', async () => {
+    $('btn-next-q')?.addEventListener('click', () => {
       if (!activeRun || activeRun.currentGroupIdx >= activeRun.groups.length - 1) return;
-      window.ToeicTTS.stop();
-      activeRun.currentGroupIdx++;
-      activeRun.showScript = false;
-      await renderCurrentGroup();
-      if (activeRun.mode === 'practice' && activeRun.groups[activeRun.currentGroupIdx].part <= 4) {
-        playSingleGroupAudio(activeRun.groups[activeRun.currentGroupIdx], activeRun.token);
-      }
+      switchPracticeGroup(activeRun.currentGroupIdx + 1);
     });
 
-    $('runner-nav-grid')?.addEventListener('click', async (e) => {
+    $('runner-nav-grid')?.addEventListener('click', (e) => {
       const dot = e.target.closest('.nav-dot');
       if (!dot || dot.disabled || !activeRun) return;
-      window.ToeicTTS.stop();
-      activeRun.currentGroupIdx = Number(dot.dataset.gidx);
-      activeRun.showScript = false;
-      await renderCurrentGroup();
+      switchPracticeGroup(Number(dot.dataset.gidx));
     });
 
     // 成績頁按鈕
@@ -1881,6 +1928,7 @@
     init,
     refreshBank,
     stopActiveRun,
+    forceStopAudio,
     PART_NAMES,
     ERROR_REASONS,
     AI_EXAM_PROMPT
