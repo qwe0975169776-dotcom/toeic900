@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多益 900 衝刺 — Alex Wang</title>
+  <meta name="description" content="多益 900 衝刺學習 PWA：SM-2 單字閃卡、NGSL 分級測驗、新制聽力與閱讀模擬考、官方題本答案卡。" />
+  <meta name="theme-color" content="#2c4a7c" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="多益900衝刺" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- ==================== 頂部系統列 ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./icon.svg" alt="多益 900 衝刺圖示" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">多益 900 衝刺</h1>
+          <span class="brand-sub">作者：Alex Wang</span>
+        </div>
+      </div>
+
+      <!-- 右側即時狀態：語音偵測狀態 ＋ 自動計時器 -->
+      <div class="header-status">
+        <span id="tts-status-badge" class="status-pill status-neutral" title="偵測瀏覽器可用英文語音狀態">
+          語音偵測中…
+        </span>
+        <span id="study-timer-display" class="status-pill status-timer" title="頁面開啟且使用中時會自動累計今日學習時間">
+          今日 0 分鐘
+        </span>
+      </div>
+    </div>
+
+    <!-- 每週備份提醒橫幅（超過 7 天未備份時由 JS 顯示） -->
+    <div id="backup-reminder-banner" class="reminder-banner hidden">
+      <span>已經超過 7 天沒有匯出學習備份了！建議立即下載 JSON 備份檔，避免清空瀏覽器資料時遺失進度。</span>
+      <div class="reminder-actions">
+        <button id="btn-banner-backup" class="btn btn-sm btn-primary">立即匯出備份</button>
+        <button id="btn-banner-dismiss" class="btn btn-sm btn-ghost">稍後提醒</button>
+      </div>
+    </div>
+
+    <!-- 7 大功能導覽列 -->
+    <nav class="main-nav" aria-label="主要功能選單">
+      <button class="nav-btn active" data-page="dashboard">首頁儀表板</button>
+      <button class="nav-btn" data-page="flashcard">閃卡記憶</button>
+      <button class="nav-btn" data-page="vocab">單字庫</button>
+      <button class="nav-btn" data-page="exam">聽力與模擬考</button>
+      <button class="nav-btn" data-page="skimming">快速略讀</button>
+      <button class="nav-btn" data-page="stats">學習統計</button>
+      <button class="nav-btn" data-page="settings">設定與備份</button>
+    </nav>
+  </header>
+
+  <!-- ==================== 主要內容區 ==================== -->
+  <main class="app-main">
+
+    <!-- ========== 頁面 1：首頁儀表板 ========== -->
+    <section id="page-dashboard" class="page active">
+      <div class="grid-3">
+        <!-- 卡片：考試倒數 -->
+        <div class="card kpi-card">
+          <div class="kpi-label">距離考試倒數</div>
+          <div id="dash-countdown" class="kpi-value">-- 天</div>
+          <div id="dash-exam-date" class="kpi-sub">請至設定頁填入考試日期</div>
+        </div>
+
+        <!-- 卡片：分數進度 -->
+        <div class="card kpi-card">
+          <div class="kpi-label">目標衝刺分數</div>
+          <div class="kpi-value">
+            <span id="dash-current-score">450</span>
+            <span class="kpi-arrow">→</span>
+            <span id="dash-target-score">900</span>
+          </div>
+          <div class="progress-track">
+            <div id="dash-score-bar" class="progress-fill" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <!-- 卡片：今日學習分鐘 -->
+        <div class="card kpi-card">
+          <div class="kpi-label">今日學習時間</div>
+          <div id="dash-today-minutes" class="kpi-value">0 / 90 分</div>
+          <div class="progress-track">
+            <div id="dash-minutes-bar" class="progress-fill fill-green" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 今日任務進度 -->
+      <div class="card">
+        <div class="card-head">
+          <h2>今日任務進度</h2>
+          <div class="btn-group">
+            <button id="btn-dash-go-flashcard" class="btn btn-primary">開始背單字</button>
+            <button id="btn-dash-go-placement" class="btn btn-outline">做 NGSL 分級測驗</button>
+            <button id="btn-dash-go-exam" class="btn btn-outline">進入模擬考</button>
+          </div>
+        </div>
+
+        <!-- 時間不足提醒區（由每日讀書分鐘反推，不足時顯示，不硬塞） -->
+        <div id="dash-quota-warning" class="alert alert-warn hidden"></div>
+
+        <div class="grid-2">
+          <div class="task-box">
+            <div class="task-row">
+              <span>今日新字（核心層優先）</span>
+              <strong id="dash-today-new">0 / 0 字</strong>
+            </div>
+            <div class="progress-track">
+              <div id="dash-new-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="task-box">
+            <div class="task-row">
+              <span>今日到期複習</span>
+              <strong id="dash-today-review">0 / 0 字</strong>
+            </div>
+            <div class="progress-track">
+              <div id="dash-review-bar" class="progress-fill fill-amber" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 總記憶進度 + 建議加強項目 -->
+      <div class="grid-2">
+        <div class="card">
+          <h2>單字庫總記憶進度</h2>
+          <div class="task-row">
+            <span>總熟記詞頭數（衍生字併入詞頭背面計算）</span>
+            <strong id="dash-mastered-count">0 / 0</strong>
+          </div>
+          <div class="progress-track">
+            <div id="dash-total-vocab-bar" class="progress-fill fill-green" style="width: 0%;"></div>
+          </div>
+          <div class="layer-stats">
+            <div id="dash-core-progress">核心層（NGSL＋TSL）：0 / 0</div>
+            <div id="dash-extra-progress">補充層（YouTube 高頻）：0 / 0</div>
+            <div id="dash-derived-count">附屬衍生字總數：0 字</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>建議優先加強項目</h2>
+          <ul id="dash-recommendations" class="recommend-list">
+            <li>載入分析資料中…</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 頁面 2：閃卡記憶 ========== -->
+    <section id="page-flashcard" class="page">
+      <div class="card toolbar-card">
+        <div class="toolbar-row">
+          <label class="field-inline">
+            練習範圍
+            <select id="fc-mode-select">
+              <option value="today">今日排程（到期複習＋核心新字）</option>
+              <option value="review">只看今日到期複習</option>
+              <option value="new">只背新字（核心層優先）</option>
+              <option value="weak">最常忘記單字特訓</option>
+              <option value="special">只看多益特殊義單字</option>
+            </select>
+          </label>
+          <label class="field-inline">
+            口音
+            <select id="fc-accent-select">
+              <option value="mix">四國隨機（美加50% / 英澳50%）</option>
+              <option value="en-US">美式（US）</option>
+              <option value="en-GB">英式（UK）</option>
+              <option value="en-AU">澳式（AU）</option>
+              <option value="en-CA">加式（CA）</option>
+            </select>
+          </label>
+          <label class="field-inline">
+            語速
+            <select id="fc-rate-select">
+              <option value="0.85">0.85x 慢速</option>
+              <option value="1" selected>1.0x 標準</option>
+              <option value="1.15">1.15x 稍快</option>
+              <option value="1.25">1.25x 衝刺</option>
+            </select>
+          </label>
+          <span id="fc-session-progress" class="badge badge-neutral">0 / 0</span>
+        </div>
+        <!-- 離線語音提示列（偵測不到 Edge Natural 連網語音時顯示） -->
+        <div id="fc-tts-notice" class="alert alert-info hidden"></div>
+      </div>
+
+      <!-- 閃卡主體 -->
+      <div id="fc-stage" class="fc-stage">
+        <div id="fc-card" class="fc-card">
+          <!-- 卡片正面 -->
+          <div class="fc-front">
+            <div class="fc-badges">
+              <span id="fc-layer-badge" class="badge badge-core">核心層</span>
+              <span id="fc-rank-badge" class="badge badge-neutral">Rank #1</span>
+              <span id="fc-accent-badge" class="badge badge-neutral">US</span>
+            </div>
+            <div id="fc-word" class="fc-word">載入中…</div>
+            <div id="fc-pos" class="fc-pos"></div>
+            <button id="fc-play-word-btn" class="btn btn-outline fc-audio-btn">🔊 朗讀單字（快捷鍵 R）</button>
+          </div>
+
+          <!-- 卡片背面（翻面後顯示） -->
+          <div id="fc-back" class="fc-back hidden">
+            <!-- 多益特殊義醒目標記 -->
+            <div id="fc-toeic-flag-banner" class="alert alert-special hidden">
+              ⚠ 多益特殊義：此字在多益商務情境的意思與日常用法不同！
+            </div>
+
+            <div class="fc-meaning-block">
+              <div class="fc-label">多益核心意思</div>
+              <div id="fc-toeic-meaning" class="fc-toeic-meaning"></div>
+              <div id="fc-zh" class="fc-zh"></div>
+            </div>
+
+            <div class="fc-section">
+              <div class="fc-label-row">
+                <span class="fc-label">多益情境例句</span>
+                <button id="fc-play-example-btn" class="btn btn-sm btn-outline">🔊 朗讀例句（快捷鍵 E）</button>
+              </div>
+              <div id="fc-example" class="fc-example"></div>
+              <div id="fc-example-zh" class="fc-example-zh"></div>
+            </div>
+
+            <div class="fc-section">
+              <div class="fc-label">常考搭配詞</div>
+              <div id="fc-collocation" class="fc-collocation"></div>
+            </div>
+
+            <!-- 衍生字合併顯示於詞頭背面，不重複計算卡片數 -->
+            <div id="fc-derived-box" class="fc-section hidden">
+              <div class="fc-label">同家族常考衍生字（附屬詞頭，不另外佔卡數）</div>
+              <ul id="fc-derived-list" class="derived-list"></ul>
+            </div>
+
+            <div class="fc-footer-meta">
+              <span id="fc-source">來源：--</span>
+              <span id="fc-meta-stats">複習 0 次 · 錯誤 0 次 · 學習日 --</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 翻面與 SM-2 四段按鈕 -->
+        <div class="fc-controls">
+          <button id="fc-btn-flip" class="btn btn-primary btn-lg">顯示答案（空白鍵）</button>
+
+          <div id="fc-rating-group" class="rating-group hidden">
+            <button class="btn rating-btn rate-1" data-quality="1">
+              <strong>1 忘記</strong><span>重頭複習</span>
+            </button>
+            <button class="btn rating-btn rate-2" data-quality="2">
+              <strong>2 模糊</strong><span>短間隔再看</span>
+            </button>
+            <button class="btn rating-btn rate-3" data-quality="3">
+              <strong>3 記得</strong><span>依 SM-2 拉長</span>
+            </button>
+            <button class="btn rating-btn rate-4" data-quality="4">
+              <strong>4 很熟</strong><span>標為熟記</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 無卡片可背時的提示 -->
+      <div id="fc-empty-state" class="card empty-state hidden">
+        <h3>目前這個範圍沒有待學單字</h3>
+        <p id="fc-empty-msg">請先到「單字庫」匯入 CSV 單字，或切換其他練習範圍。</p>
+        <button id="fc-btn-goto-vocab" class="btn btn-primary">前往單字庫匯入</button>
+      </div>
+    </section>
+
+    <!-- ========== 頁面 3：單字庫管理 ========== -->
+    <section id="page-vocab" class="page">
+      <div class="card">
+        <div class="card-head">
+          <h2>單字庫管理</h2>
+          <div class="btn-group">
+            <label class="btn btn-primary file-btn">
+              匯入 CSV 單字
+              <input id="vocab-csv-input" type="file" accept=".csv,text/csv" hidden />
+            </label>
+            <button id="btn-load-sample-vocab" class="btn btn-outline">載入內建體驗字庫</button>
+            <button id="btn-download-sample-csv" class="btn btn-outline">下載 CSV 範本</button>
+            <button id="btn-open-placement" class="btn btn-accent">NGSL 分級測驗</button>
+            <button id="btn-copy-next-200" class="btn btn-outline" title="優先取出前 200 個尚未學習且尚未補齊中文／例句的單字">複製前 200 未學字</button>
+            <button id="btn-toggle-ai-prompt" class="btn btn-ghost">AI 補字提示詞</button>
+          </div>
+        </div>
+
+        <!-- 出處標示（CC BY-SA 4.0） -->
+        <p class="attribution-note">
+          核心層單字出處：<strong>NGSL 1.2 (New General Service List)</strong> 與 <strong>TSL 1.2 (TOEIC Service List)</strong>，來源：
+          <a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener noreferrer">newgeneralservicelist.com</a>
+          （授權條款：CC BY-SA 4.0）。衍生字匯入時會自動歸併至對應詞頭卡片背面。
+        </p>
+
+        <!-- AI 每批 200 字補資料提示詞面板（預設收合） -->
+        <div id="ai-vocab-prompt-box" class="prompt-drawer hidden">
+          <div class="prompt-head">
+            <strong>分批補單字資料用提示詞（每次 200 字，產出可直接匯入的 CSV）</strong>
+            <div class="btn-group">
+              <button id="btn-copy-prompt-with-200" class="btn btn-sm btn-accent">一鍵複製「提示詞＋前 200 未學字」</button>
+              <button id="btn-copy-vocab-prompt" class="btn btn-sm btn-primary">僅複製空白提示詞</button>
+            </div>
+          </div>
+          <textarea id="ai-vocab-prompt-text" class="prompt-textarea" rows="8" readonly></textarea>
+        </div>
+
+        <!-- NGSL 頻率分段分級測驗面板（預設收合） -->
+        <div id="placement-panel" class="placement-panel hidden">
+          <div class="card-head">
+            <h3>NGSL 頻率分段抽測（標記已知單字並自動跳過）</h3>
+            <button id="btn-close-placement" class="btn btn-sm btn-ghost">關閉</button>
+          </div>
+          <p class="muted">
+            系統將依核心字庫的頻率排名分段抽樣。勾選你「一眼就能說出中文意思」的單字；若該頻率段熟悉度達 80% 以上，可選擇將該段核心字批次標記為熟記，避免浪費時間重背。
+          </p>
+          <div id="placement-body"></div>
+        </div>
+
+        <!-- 搜尋與篩選列 -->
+        <div class="toolbar-row mt-sm">
+          <input id="vocab-search" type="search" class="input" placeholder="搜尋英文單字、中文或搭配詞…" />
+          <select id="vocab-filter-layer" class="input">
+            <option value="all">全部層級</option>
+            <option value="core">核心層（NGSL＋TSL）</option>
+            <option value="extra">補充層（YouTube 高頻）</option>
+          </select>
+          <select id="vocab-filter-status" class="input">
+            <option value="all">全部狀態</option>
+            <option value="new">尚未學習</option>
+            <option value="learning">學習中</option>
+            <option value="mastered">已熟記</option>
+          </select>
+          <label class="checkbox-inline">
+            <input id="vocab-filter-flag" type="checkbox" /> 僅顯示多益特殊義
+          </label>
+        </div>
+
+        <div id="vocab-summary-bar" class="summary-bar">共 0 筆詞頭</div>
+
+        <!-- 單字表格 -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>單字（詞頭）</th>
+                <th>層級 / 排名</th>
+                <th>多益意思與特殊標記</th>
+                <th>衍生字數</th>
+                <th>來源</th>
+                <th>狀態 / 複習</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-table-body">
+              <tr><td colspan="7" class="text-center muted">尚未匯入單字</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="vocab-pagination" class="pagination"></div>
+      </div>
+    </section>
+
+    <!-- ========== 頁面 4：聽力練習與模擬考 ========== -->
+    <section id="page-exam" class="page">
+      <!-- 頂部子模式切換 -->
+      <div class="subnav">
+        <button class="subnav-btn active" data-exam-view="lobby">模擬考與單 Part 練習</button>
+        <button class="subnav-btn" data-exam-view="answersheet">官方題本答案卡（本機 MP3）</button>
+        <button class="subnav-btn" data-exam-view="bank">題庫 JSON 與 Part 1 圖片管理</button>
+      </div>
+
+      <!-- 子頁 A：開考設定大廳 -->
+      <div id="exam-view-lobby" class="exam-subview active">
+        <div class="card">
+          <h2>開始測驗或練習</h2>
+          <div id="exam-tts-notice" class="alert alert-info hidden"></div>
+
+          <div class="form-grid">
+            <label class="field">
+              選擇題庫
+              <select id="exam-set-select" class="input"></select>
+            </label>
+            <label class="field">
+              作答模式
+              <select id="exam-mode-select" class="input">
+                <option value="exam">正式模擬考（連續播放、禁暫停回放、真實作答空檔、聽完自動切閱讀）</option>
+                <option value="practice">單 Part 練習模式（可暫停重聽、可開關聽力稿）</option>
+              </select>
+            </label>
+            <label class="field" id="exam-part-field">
+              指定練習 Part（僅練習模式）
+              <select id="exam-part-select" class="input">
+                <option value="all">全部 Part</option>
+                <option value="1">Part 1 照片描述（6 題）</option>
+                <option value="2">Part 2 應答問題（25 題）</option>
+                <option value="3">Part 3 簡短對話（39 題）</option>
+                <option value="4">Part 4 簡短獨白（30 題）</option>
+                <option value="5">Part 5 句子填空（30 題）</option>
+                <option value="6">Part 6 段落填空（16 題）</option>
+                <option value="7">Part 7 閱讀理解（54 題）</option>
+              </select>
+            </label>
+            <label class="field">
+              聽力語速
+              <select id="exam-rate-select" class="input">
+                <option value="1" selected>1.0x 考場標準</option>
+                <option value="1.15">1.15x 進階加速</option>
+                <option value="1.25">1.25x 衝刺超速</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="mt-md btn-group">
+            <button id="btn-start-exam" class="btn btn-primary btn-lg">開始測驗</button>
+            <button id="btn-load-sample-exam" class="btn btn-outline">載入內建體驗模擬題組</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 進行中：模擬考／練習作答畫面（預設隱藏） -->
+      <div id="exam-runner" class="card hidden">
+        <div class="runner-header">
+          <div>
+            <span id="runner-mode-badge" class="badge badge-core">正式模擬考</span>
+            <strong id="runner-part-label">Part 1 照片描述</strong>
+          </div>
+          <div class="runner-right">
+            <span id="runner-timer" class="timer-display">45:00</span>
+            <button id="btn-submit-exam" class="btn btn-primary btn-sm">交卷計分</button>
+            <button id="btn-abort-exam" class="btn btn-ghost btn-sm">結束離開</button>
+          </div>
+        </div>
+
+        <!-- 聽力播放狀態條 -->
+        <div id="runner-audio-bar" class="audio-bar hidden">
+          <div class="audio-info">
+            <span id="runner-audio-status">準備播放說明…</span>
+            <span id="runner-speaker-badge" class="badge badge-neutral"></span>
+          </div>
+          <div id="runner-practice-controls" class="btn-group hidden">
+            <button id="btn-audio-replay" class="btn btn-sm btn-outline">↻ 重播本題</button>
+            <button id="btn-audio-stop" class="btn btn-sm btn-outline">■ 停止語音</button>
+            <button id="btn-toggle-script" class="btn btn-sm btn-outline">顯示／隱藏聽力稿</button>
+          </div>
+        </div>
+
+        <!-- 題目主體 -->
+        <div id="runner-question-area" class="question-area"></div>
+
+        <!-- 練習模式題目切換列 -->
+        <div id="runner-nav-controls" class="runner-nav-controls">
+          <button id="btn-prev-q" class="btn btn-outline">← 上一題組</button>
+          <span id="runner-progress" class="muted">第 1 題</span>
+          <button id="btn-next-q" class="btn btn-outline">下一題組 →</button>
+        </div>
+
+        <!-- 快速題號導覽格 -->
+        <div id="runner-nav-grid" class="nav-grid"></div>
+      </div>
+
+      <!-- 子頁 B：官方試題書答案卡模式（本機 MP3 存 IndexedDB） -->
+      <div id="exam-view-answersheet" class="exam-subview hidden">
+        <div class="card">
+          <h2>官方試題書答案卡模式</h2>
+          <p class="muted">匯入你購買的官方試題書本機 MP3（僅保存在本機 IndexedDB，絕不上傳），貼上解答後即可照 200 題正式計時畫卡對答案。</p>
+
+          <div class="form-grid">
+            <label class="field">
+              本次測驗名稱
+              <input id="as-title" type="text" class="input" placeholder="例如：官方試題指南 8 — Test 1" />
+            </label>
+            <label class="field">
+              選擇已存 MP3 或匯入新 MP3
+              <select id="as-mp3-select" class="input">
+                <option value="">（不播音檔，只用答案卡）</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="btn-group mt-sm">
+            <label class="btn btn-outline file-btn">
+              匯入本機 MP3 到瀏覽器
+              <input id="as-mp3-input" type="file" accept="audio/*" hidden />
+            </label>
+            <button id="btn-as-start-timer" class="btn btn-outline">啟動 120 分鐘計時</button>
+            <span id="as-timer-display" class="timer-display">120:00</span>
+          </div>
+
+          <audio id="as-audio-player" class="audio-player mt-sm" controls></audio>
+
+          <div class="field mt-md">
+            <label for="as-answer-key">標準答案（貼上 200 個 A/B/C/D 字母，系統自動忽略空格、換行與題號；可交卷前再貼）</label>
+            <textarea id="as-answer-key" class="input" rows="3" placeholder="例如：1.A 2.C 3.B ... 或直接貼 ACBD..."></textarea>
+          </div>
+
+          <div class="mt-md">
+            <div class="card-head">
+              <h3>200 題電子答案卡</h3>
+              <button id="btn-as-grade" class="btn btn-primary">送出對答案並分析錯因</button>
+            </div>
+            <div id="as-bubble-grid" class="bubble-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子頁 C：題庫 JSON 與 Part 1 圖片管理 -->
+      <div id="exam-view-bank" class="exam-subview hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2>題庫 JSON 管理</h2>
+            <div class="btn-group">
+              <label class="btn btn-primary file-btn">
+                匯入題庫 JSON
+                <input id="exam-json-input" type="file" accept=".json,application/json" hidden />
+              </label>
+              <button id="btn-toggle-exam-prompt" class="btn btn-outline">AI 原創題庫提示詞</button>
+            </div>
+          </div>
+
+          <!-- AI 原創題庫提示詞面板 -->
+          <div id="ai-exam-prompt-box" class="prompt-drawer hidden">
+            <div class="prompt-head">
+              <strong>分批原創多益聽力／閱讀題庫 JSON 提示詞</strong>
+              <button id="btn-copy-exam-prompt" class="btn btn-sm btn-primary">一鍵複製提示詞</button>
+            </div>
+            <textarea id="ai-exam-prompt-text" class="prompt-textarea" rows="8" readonly></textarea>
+          </div>
+
+          <div id="exam-bank-list" class="bank-list mt-sm"></div>
+        </div>
+
+        <div class="card">
+          <h2>Part 1 照片與圖表圖片庫（純本機 IndexedDB）</h2>
+          <p class="muted">Part 1 或 Part 3/4 圖表題若需要搭配圖片，可在此上傳並設定對應的 <code>imageKey</code>（例如 <code>p1_01</code>）。</p>
+          <div class="toolbar-row">
+            <input id="part1-img-key" type="text" class="input" placeholder="輸入圖片編號（例：p1_01）" />
+            <label class="btn btn-outline file-btn">
+              選擇本機圖片上傳
+              <input id="part1-img-input" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div id="media-image-list" class="media-grid mt-sm"></div>
+        </div>
+      </div>
+
+      <!-- 交卷結果與錯因分析區（預設隱藏） -->
+      <div id="exam-result" class="card hidden">
+        <div class="card-head">
+          <h2>測驗成績與錯題檢討</h2>
+          <button id="btn-close-result" class="btn btn-outline">返回測驗大廳</button>
+        </div>
+
+        <div class="alert alert-info">
+          以下分數為「<strong>依答對題數粗估，非官方換算</strong>」，僅供追蹤進步趨勢參考。
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-mini">
+            <span>聽力粗估</span>
+            <strong id="result-listening-score">--</strong>
+          </div>
+          <div class="stat-mini">
+            <span>閱讀粗估</span>
+            <strong id="result-reading-score">--</strong>
+          </div>
+          <div class="stat-mini">
+            <span>總分粗估</span>
+            <strong id="result-total-score">--</strong>
+          </div>
+        </div>
+
+        <h3 class="mt-md">各 Part 正確率</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>大題</th><th>答對 / 總題數</th><th>正確率</th></tr>
+            </thead>
+            <tbody id="result-part-table"></tbody>
+          </table>
+        </div>
+
+        <div class="card-head mt-md">
+          <h3>錯題清單與錯因標記</h3>
+          <button id="btn-save-error-reasons" class="btn btn-primary">儲存錯因分析</button>
+        </div>
+        <div id="result-wrong-list" class="wrong-list"></div>
+      </div>
+    </section>
+
+    <!-- ========== 頁面 5：快速略讀（第一階段保留架構） ========== -->
+    <section id="page-skimming" class="page">
+      <div class="card">
+        <h2>快速略讀訓練（第二階段擴充）</h2>
+        <p class="muted">
+          此頁籤與底層 <code>skimmingItems</code> IndexedDB 資料表已經預先建好，將在第二階段啟用「商務郵件／公告限時掃讀、關鍵字定位與閱讀速度（WPM）追蹤」功能。
+        </p>
+        <div class="skimming-preview">
+          <div>目前預留資料表筆數：<strong id="skimming-count">0</strong> 篇</div>
+          <div>支援欄位：文章類型、字數、目標 WPM、關鍵字清單、檢核問題、個人最佳速度</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 頁面 6：學習統計 ========== -->
+    <section id="page-stats" class="page">
+      <div class="grid-4">
+        <div class="card kpi-card">
+          <div class="kpi-label">累積學習總時數</div>
+          <div id="stat-total-hours" class="kpi-value">0 小時</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">已熟記詞頭數</div>
+          <div id="stat-total-mastered" class="kpi-value">0 字</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">平均熟記所需天數</div>
+          <div id="stat-avg-days" class="kpi-value">-- 天</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">累積模考次數</div>
+          <div id="stat-exam-count" class="kpi-value">0 次</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>近 14 日學習時間（分鐘）</h2>
+          <canvas id="chart-study-time" width="520" height="220"></canvas>
+        </div>
+        <div class="card">
+          <h2>近 14 日每日熟記字數</h2>
+          <canvas id="chart-mastered" width="520" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>模擬考分數趨勢</h2>
+          <span class="muted">依答對題數粗估，非官方換算</span>
+        </div>
+        <canvas id="chart-exam-trend" width="1040" height="240"></canvas>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>各 Part 累積弱點與錯因統計</h2>
+          <div id="stat-weak-parts"></div>
+          <hr class="divider" />
+          <div id="stat-error-reasons"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>最常忘記的 Top 20 單字</h2>
+            <button id="btn-practice-top20" class="btn btn-sm btn-primary">用閃卡特訓</button>
+          </div>
+          <ol id="stat-top20-words" class="top20-list">
+            <li class="muted">尚無錯誤紀錄</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 頁面 7：設定與備份 ========== -->
+    <section id="page-settings" class="page">
+      <div class="card">
+        <h2>個人衝刺計畫設定</h2>
+        <div class="form-grid">
+          <label class="field">
+            目標考試日期
+            <input id="set-exam-date" type="date" class="input" />
+          </label>
+          <label class="field">
+            目前多益分數
+            <input id="set-current-score" type="number" min="10" max="990" step="5" class="input" />
+          </label>
+          <label class="field">
+            目標多益分數
+            <input id="set-target-score" type="number" min="10" max="990" step="5" class="input" />
+          </label>
+          <label class="field">
+            每天可讀書分鐘數（反推每日新字上限）
+            <input id="set-daily-minutes" type="number" min="15" max="480" step="5" class="input" />
+          </label>
+          <label class="field">
+            預設朗讀口音
+            <select id="set-accent" class="input">
+              <option value="mix">四國隨機（美加50% / 英澳50%）</option>
+              <option value="en-US">美式（US）</option>
+              <option value="en-GB">英式（UK）</option>
+              <option value="en-AU">澳式（AU）</option>
+              <option value="en-CA">加式（CA）</option>
+            </select>
+          </label>
+          <label class="field">
+            預設語速
+            <select id="set-tts-rate" class="input">
+              <option value="0.85">0.85x</option>
+              <option value="1">1.0x</option>
+              <option value="1.15">1.15x</option>
+              <option value="1.25">1.25x</option>
+            </select>
+          </label>
+        </div>
+        <button id="btn-save-settings" class="btn btn-primary mt-md">儲存設定並重新計算配額</button>
+
+        <!-- 每日新字與複習量試算卡片 -->
+        <div id="set-quota-preview" class="quota-box mt-md"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Edge 語音引擎狀態檢查</h2>
+          <button id="btn-test-voice" class="btn btn-outline">🔊 測試四國口音</button>
+        </div>
+        <p class="muted">
+          電腦版 Microsoft Edge 的 <strong>Natural 擬真語音需要連線網路</strong>；手機端則會自動呼叫 <strong>iOS（Apple 語音）</strong> 或 <strong>Android（Google 語音服務）</strong>。若手機僅有美式發音，可至手機系統設定下載英／澳語音包，離線也能順暢朗讀。
+        </p>
+        <div id="set-voice-list" class="voice-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>資料備份與還原（每週自動提醒）</h2>
+        <p id="set-last-backup" class="muted">最後備份日期：尚未備份</p>
+        <p class="muted">備份檔包含設定、所有單字記憶進度、題庫與模考紀錄（不含大型本機 MP3 音檔以維持備份檔輕量）。</p>
+        <div class="btn-group mt-sm">
+          <button id="btn-export-backup" class="btn btn-primary">匯出 JSON 備份檔</button>
+          <label class="btn btn-outline file-btn">
+            匯入 JSON 還原
+            <input id="backup-file-input" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="btn-reset-all" class="btn btn-danger">清除全部資料</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 頁尾版權與字表授權 ==================== -->
+  <footer class="app-footer">
+    <div>多益 900 衝刺 PWA · 作者：Alex Wang</div>
+    <div>核心字表來源：NGSL 1.2 &amp; TOEIC Service List 1.2 (newgeneralservicelist.com, CC BY-SA 4.0)</div>
+  </footer>
+
+  <!-- 右下角輕量提示訊息容器 -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- 依相依順序載入 6 支模組化 JavaScript（第 2–6 步陸續建立） -->
+  <script src="./db.js"></script>
+  <script src="./vocab.js"></script>
+  <script src="./flashcard.js"></script>
+  <script src="./exam.js"></script>
+  <script src="./stats.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
