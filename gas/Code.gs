@@ -1,20 +1,26 @@
 /* =========================================================
  * TOEIC 900 衝刺 — Google Apps Script 雲端同步後端 v7（Code.gs）
  * ---------------------------------------------------------
- * v7 升級：多使用者帳號 ＋ 邀請碼註冊 ＋ 每人獨立同步檔
+ * v7 升級：多使用者帳號 ＋ 一次性邀請碼註冊 ＋ 每人獨立同步檔
  *
  * 雲端硬碟資料夾「TOEIC900_Sync」內容：
  *   users.json          各使用者帳號、加鹽雜湊後的密碼、登入憑證（絕不存明碼）
+ *   invites.json        一次性邀請碼清單（每組只能註冊一個帳號，並記錄誰用掉）
  *   sync_<帳號>.json    每位使用者各自的同步檔（登入驗證通過後才會讀寫自己的那一份）
  *
- * 需要在「專案設定 → 指令碼屬性」設定：
- *   INVITE_CODE    註冊邀請碼（必填；沒設定時任何人都不能註冊）
- *   LEGACY_OWNER   （選填）舊版 toeic900_sync.json 要歸給哪個帳號；
- *                  沒設定時，由「第一個註冊成功的帳號」接收舊資料
+ * 產生邀請碼：在 Apps Script 編輯器選擇 makeInviteBatch 然後按「執行」，
+ *            新的邀請碼會顯示在「執行紀錄」，同時存進 invites.json。
+ *
+ * 「專案設定 → 指令碼屬性」（都是選填）：
+ *   INVITE_EXPIRE_DAYS  新產生的邀請碼幾天內有效；沒設定就是永不過期
+ *   LEGACY_OWNER        舊版 toeic900_sync.json 要歸給哪個帳號；
+ *                       沒設定時，由「第一個註冊成功的帳號」接收舊資料
  * ========================================================= */
 
 const FOLDER_NAME = 'TOEIC900_Sync';
 const USERS_FILE = 'users.json';
+const INVITES_FILE = 'invites.json';
+const INVITE_BATCH_SIZE = 10;                 // makeInviteBatch 一次產生幾組
 const LEGACY_FILE = 'toeic900_sync.json';   // v6 以前所有人共用的舊檔
 const META_PREFIX = 'TOEIC900_META_';        // 每位使用者各自的摘要快取
 const TOKEN_DAYS = 30;                        // 登入憑證有效天數
@@ -84,10 +90,6 @@ function handleRegister(req) {
   }
 
   const props = PropertiesService.getScriptProperties();
-  const realInvite = props.getProperty('INVITE_CODE');
-  if (!realInvite) {
-    return jsonOut({ ok: false, error: '管理者尚未設定邀請碼，目前無法註冊。' });
-  }
 
   // 邀請碼猜測次數限制（全站共用）
   const cache = CacheService.getScriptCache();
@@ -95,16 +97,30 @@ function handleRegister(req) {
   if (inviteFails >= 10) {
     return jsonOut({ ok: false, error: '邀請碼輸入錯誤次數過多，請 15 分鐘後再試。' });
   }
-  if (!safeEqual(invite, realInvite)) {
-    cache.put('fail_invite', String(inviteFails + 1), LOCK_SECONDS);
-    return jsonOut({ ok: false, error: '邀請碼不正確。' });
-  }
 
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
+    // 邀請碼一律轉小寫、去空白比對（手機輸入法常會自動大寫第一個字）
+    const inviteKey = invite.toLowerCase();
+    const invites = readInvites();
+    const entry = Object.prototype.hasOwnProperty.call(invites.codes, inviteKey) ? invites.codes[inviteKey] : null;
+
+    if (!entry) {
+      cache.put('fail_invite', String(inviteFails + 1), LOCK_SECONDS);
+      return jsonOut({ ok: false, error: '邀請碼不正確。' });
+    }
+    if (entry.usedBy) {
+      cache.put('fail_invite', String(inviteFails + 1), LOCK_SECONDS);
+      return jsonOut({ ok: false, error: '這組邀請碼已經被使用過了，請向管理者索取新的。' });
+    }
+    if (entry.expiresAt && Date.parse(entry.expiresAt) < Date.now()) {
+      return jsonOut({ ok: false, error: '這組邀請碼已經過期，請向管理者索取新的。' });
+    }
+
     const store = readUsers();
     if (store.users[username]) {
+      // 帳號名稱重複不會消耗邀請碼，可以換個名字再試
       return jsonOut({ ok: false, error: '這個帳號名稱已經有人使用，請換一個。' });
     }
 
@@ -126,6 +142,12 @@ function handleRegister(req) {
 
     const token = issueToken(store.users[username]);
     writeUsers(store);
+
+    // 帳號建立成功後才把邀請碼標記為已使用（同一把鎖內完成，不會被兩個人同時用掉）
+    entry.usedBy = username;
+    entry.usedAt = new Date().toISOString();
+    writeInvites(invites);
+
     return jsonOut({ ok: true, username: username, token: token, expiresInDays: TOKEN_DAYS });
   } finally {
     lock.releaseLock();
@@ -314,6 +336,71 @@ function writeUsers(store) {
   const text = JSON.stringify(store);
   if (files.hasNext()) files.next().setContent(text);
   else folder.createFile(USERS_FILE, text, MimeType.PLAIN_TEXT);
+}
+
+function readInvites() {
+  const folder = getFolder(false);
+  if (!folder) return { codes: {} };
+  const files = folder.getFilesByName(INVITES_FILE);
+  if (!files.hasNext()) return { codes: {} };
+  try {
+    const obj = JSON.parse(files.next().getBlob().getDataAsString('UTF-8'));
+    if (!obj.codes) obj.codes = {};
+    return obj;
+  } catch (e) {
+    return { codes: {} };
+  }
+}
+
+function writeInvites(invites) {
+  const folder = getFolder(true);
+  const files = folder.getFilesByName(INVITES_FILE);
+  const text = JSON.stringify(invites, null, 1);
+  if (files.hasNext()) files.next().setContent(text);
+  else folder.createFile(INVITES_FILE, text, MimeType.PLAIN_TEXT);
+}
+
+/* ---------- 產生邀請碼（由管理者在編輯器手動執行） ---------- */
+
+// 產生 INVITE_BATCH_SIZE 組一次性邀請碼，存進 invites.json，並印在「執行紀錄」
+function makeInviteBatch() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const invites = readInvites();
+    const days = Number(PropertiesService.getScriptProperties().getProperty('INVITE_EXPIRE_DAYS') || 0);
+    const now = Date.now();
+    const created = [];
+
+    while (created.length < INVITE_BATCH_SIZE) {
+      const hex = Utilities.getUuid().replace(/-/g, '').toLowerCase();
+      const code = 'toeic-' + hex.slice(0, 4) + '-' + hex.slice(4, 8) + '-' + hex.slice(8, 12);
+      if (invites.codes[code]) continue;
+      invites.codes[code] = {
+        createdAt: new Date(now).toISOString(),
+        expiresAt: days > 0 ? new Date(now + days * 86400000).toISOString() : null,
+        usedBy: null,
+        usedAt: null
+      };
+      created.push(code);
+    }
+
+    writeInvites(invites);
+    Logger.log('新增 ' + created.length + ' 組一次性邀請碼：\n' + created.join('\n'));
+    return created;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 查看目前有幾組還沒用（印在「執行紀錄」）
+function listInvites() {
+  const codes = readInvites().codes;
+  const lines = Object.keys(codes).map(function (c) {
+    const e = codes[c];
+    return c + '  ' + (e.usedBy ? '已被 ' + e.usedBy + ' 使用' : '未使用') + (e.expiresAt ? '（到期 ' + e.expiresAt + '）' : '');
+  });
+  Logger.log(lines.length ? lines.join('\n') : '目前沒有任何邀請碼，請先執行 makeInviteBatch。');
 }
 
 // 把 v6 的共用舊檔改名成指定帳號的專屬檔（只會執行一次）
