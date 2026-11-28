@@ -253,10 +253,26 @@ function handlePush(user, req) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
+    const file = findUserFile(user, true);
+
+    // 保護一：單字數量比雲端少一半以上時拒絕上傳（常見原因：新裝置本機還是空的）
+    const oldMeta = readMetaFast(user).meta;
+    const oldCount = oldMeta && oldMeta.counts ? Number(oldMeta.counts.vocab || 0) : 0;
+    const newCount = payload.vocab.length;
+    if (oldCount >= 200 && newCount < oldCount * 0.5) {
+      return jsonOut({
+        ok: false,
+        code: 'SHRINK',
+        error: '已擋下這次上傳：這台裝置的單字只有 ' + newCount + ' 個，但雲端有 ' + oldCount +
+               ' 個，上傳會蓋掉雲端資料。請先按「從雲端下載」；如果真的要縮減，請聯絡管理者。'
+      });
+    }
+
+    // 保護二：覆蓋前先把雲端舊版另存一份（sync_帳號.prev.json），出事時管理者可還原
+    backupPrevious(user, file);
+
     const updatedAt = payload.updatedAt || new Date().toISOString();
     payload.updatedAt = updatedAt;
-
-    const file = findUserFile(user, true);
     file.setContent(JSON.stringify(payload));
 
     const meta = buildMeta(payload, updatedAt);
@@ -265,6 +281,19 @@ function handlePush(user, req) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// 把目前雲端檔案複製成「上一版」；內容太小（空檔）就不要覆蓋掉好的備份
+function backupPrevious(user, file) {
+  try {
+    const text = file.getBlob().getDataAsString('UTF-8');
+    if (text.length < 200) return;
+    const folder = getFolder(true);
+    const name = 'sync_' + user + '.prev.json';
+    const files = folder.getFilesByName(name);
+    if (files.hasNext()) files.next().setContent(text);
+    else folder.createFile(name, text, MimeType.PLAIN_TEXT);
+  } catch (e) {}
 }
 
 function buildMeta(data, updatedAt) {
@@ -412,6 +441,80 @@ function migrateLegacyFile(targetName) {
   if (legacy.hasNext()) {
     legacy.next().setName(targetName);
     PropertiesService.getScriptProperties().deleteProperty('TOEIC900_SYNC_META');
+  }
+}
+
+/* ---------- 管理者工具（在編輯器選函式後按「執行」） ---------- */
+
+// 查看所有帳號（只顯示名稱、建立時間、目前登入裝置數；印在「執行紀錄」）
+function listUsers() {
+  const users = readUsers().users;
+  const lines = Object.keys(users).map(function (u) {
+    const now = Date.now();
+    const n = (users[u].tokens || []).filter(function (t) { return t.exp > now; }).length;
+    return u + '  建立於 ' + users[u].createdAt + '  登入中裝置 ' + n + ' 台';
+  });
+  Logger.log(lines.length ? lines.join('\n') : '目前沒有任何帳號。');
+}
+
+// 重設某個帳號的密碼：先改下面兩行，再按「執行」。新密碼會印在「執行紀錄」。
+// 重設後，這個帳號所有已登入的裝置都會被登出，也會解除「輸錯太多次」的鎖定。
+function resetPassword() {
+  const TARGET_USER = '在這裡填帳號';   // 例如 'amy'
+  const NEW_PASSWORD = '';              // 留空 = 自動產生 10 碼；想自己指定就填 8 碼以上
+
+  const username = normalizeUsername(TARGET_USER);
+  if (!username) throw new Error('請先把 TARGET_USER 改成要重設的帳號名稱（可先執行 listUsers 查看）。');
+  if (NEW_PASSWORD && (NEW_PASSWORD.length < 8 || NEW_PASSWORD.length > 100)) {
+    throw new Error('NEW_PASSWORD 長度需為 8–100 個字元，或留空讓系統自動產生。');
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const store = readUsers();
+    const rec = store.users[username];
+    if (!rec) throw new Error('找不到帳號 ' + username + '，目前有：' + Object.keys(store.users).join('、'));
+
+    var password = NEW_PASSWORD;
+    if (!password) {
+      const chars = 'abcdefghijkmnpqrstuvwxyz23456789';   // 不含容易看錯的 l、o、0、1
+      for (var i = 0; i < 10; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+    }
+
+    rec.salt = Utilities.getUuid();
+    rec.hash = hashPassword(rec.salt, password);
+    rec.tokens = [];
+    writeUsers(store);
+    CacheService.getScriptCache().remove('fail_' + username);
+
+    Logger.log('帳號 ' + username + ' 的新密碼是：' + password + '\n請私下傳給本人；他的雲端資料不受影響。');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 把某個帳號的雲端資料還原成「上一版」（sync_帳號.prev.json）。先改 TARGET_USER 再執行。
+function restorePrevious() {
+  const TARGET_USER = '在這裡填帳號';
+  const username = normalizeUsername(TARGET_USER);
+  if (!username) throw new Error('請先把 TARGET_USER 改成要還原的帳號名稱。');
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const folder = getFolder(false);
+    if (!folder) throw new Error('找不到雲端資料夾。');
+    const prev = folder.getFilesByName('sync_' + username + '.prev.json');
+    if (!prev.hasNext()) throw new Error('帳號 ' + username + ' 沒有上一版備份。');
+    const text = prev.next().getBlob().getDataAsString('UTF-8');
+    findUserFile(username, true).setContent(text);
+    PropertiesService.getScriptProperties().deleteProperty(META_PREFIX + username);
+    Logger.log('已把 ' + username + ' 的雲端資料還原成上一版。請在該帳號的裝置按「從雲端下載」。');
+  } finally {
+    lock.releaseLock();
   }
 }
 
