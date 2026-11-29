@@ -5,7 +5,7 @@
  * 讓閃卡、單字庫、已匯入題庫與本機 MP3 答案卡離線也能開啟。
  * ========================================================= */
 
-const CACHE_NAME = 'toeic900-cache-v10';
+const CACHE_NAME = 'toeic900-cache-v11';
 
 // 需要預先快取的核心靜態檔案清單（使用相對路徑以相容 GitHub Pages 子目錄）
 const CORE_ASSETS = [
@@ -24,7 +24,8 @@ const CORE_ASSETS = [
   './app.js',
   './vocab-data.csv',
   './questionsets/index.json',
-  './questionsets/part5_set01.json'
+  './questionsets/part5_set01.json',
+  './questionsets/part6_set01.json'
 ];
 
 // 安裝事件：預先快取核心檔案

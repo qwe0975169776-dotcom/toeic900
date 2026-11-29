@@ -1,0 +1,243 @@
+{
+  "setId": "part6_set01",
+  "title": "Part 6 段落填空（第 1 回）",
+  "type": "part6",
+  "groups": [
+    {
+      "groupId": "p6_g1",
+      "part": 6,
+      "isThreeSpeakers": false,
+      "hasGraphic": false,
+      "graphicHtml": "",
+      "imageKey": "",
+      "imageHint": "",
+      "passage": "To: All Full-Time Staff\nFrom: Nora Chen, Director of Human Resources\nSubject: Launch of Internal Mobility Program\n\nStarting November 1, our company will introduce an internal mobility portal to support career growth across departments. Employees who have completed at least twelve months of service are [131] ______ to apply for lateral transfers before external recruiting begins. [132] ______, staff members can request up to two job-shadowing sessions with another team each quarter. [133] ______ Supervisors will receive a brief guide next Tuesday explaining how to approve these requests without disrupting daily operations. Please submit any preliminary questions to HR [134] ______ October 25 so we can address them during the kickoff webinar.",
+      "speakers": [],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 131,
+          "prompt": "",
+          "question": "Select the best word for blank [131].",
+          "options": ["eligible", "reliable", "feasible", "adaptable"],
+          "answer": "A",
+          "tags": ["字彙", "商務字彙"],
+          "difficulty": "easy",
+          "explanation": "句中關鍵線索為「completed at least twelve months of service」與「to apply for lateral transfers」，be eligible to V 表示「符合資格做……」，故選 (A)。(B) reliable（可靠的）與 (D) adaptable（適應力強的）不表申請資格；(C) feasible（可行的）用於修飾計畫而非人。"
+        },
+        {
+          "qNum": 132,
+          "prompt": "",
+          "question": "Select the best word for blank [132].",
+          "options": ["Otherwise", "Nevertheless", "In addition", "Alternatively"],
+          "answer": "C",
+          "tags": ["文法", "轉承詞"],
+          "difficulty": "medium",
+          "explanation": "前句說明員工可優先申請內部平調，本句再補充另一項福利「每季可申請兩次跨部門見習」，屬遞進補充關係，故選 (C) In addition（此外）。(A) Otherwise（否則）表反面條件；(B) Nevertheless（儘管如此）表轉折讓步，與前後正面累加語意衝突；(D) Alternatively（或者）表二選一的替代方案，皆不合文意。"
+        },
+        {
+          "qNum": 133,
+          "prompt": "",
+          "question": "Select the best sentence for blank [133].",
+          "options": [
+            "Each department must also prepare a brief overview of its open roles for the portal.",
+            "Those trial visits will require written approval from a current manager.",
+            "Participants in last year's pilot reported higher satisfaction after switching teams.",
+            "Employees do not need permission from their supervisors to join the kickoff webinar."
+          ],
+          "answer": "B",
+          "tags": ["閱讀", "句子插入題"],
+          "difficulty": "hard",
+          "explanation": "前句提到每季可申請兩次跨部門見習（job-shadowing sessions），後句緊接「Supervisors will receive a brief guide... explaining how to approve these requests（主管將收到如何核准這些申請的指南）」。(B) 的 Those trial visits 精準回指前句見習，written approval from a current manager 直接銜接後句主管核准，故選 (B)。(A) 談各部門為入口網站準備職缺簡介，無法銜接後句的 these requests（核准申請）；(C) 時間順序矛盾，第一句明言 11 月 1 日才推出此系統，且未提及主管核准；(D) 重複 supervisors 與 kickoff webinar，但談的是參加線上說明會免核准，與後句「如何核准申請」邏輯相反。"
+        },
+        {
+          "qNum": 134,
+          "prompt": "",
+          "question": "Select the best word for blank [134].",
+          "options": ["during", "within", "by", "since"],
+          "answer": "C",
+          "tags": ["文法", "介系詞"],
+          "difficulty": "easy",
+          "explanation": "動詞 submit（提交）後方接明確截止日期 October 25，表示「最晚在 10 月 25 日前提交」須用介系詞 by，故選 (C)。(A) during 後須接一段期間或活動（如 during the webinar），不能接單一截止日期表達期限；(B) within 後應接時間長度（如 within five days）而非特定日期；(D) since 表「自從……以來」，須配過去起始點與完成式。"
+        }
+      ]
+    },
+    {
+      "groupId": "p6_g2",
+      "part": 6,
+      "isThreeSpeakers": false,
+      "hasGraphic": false,
+      "graphicHtml": "",
+      "imageKey": "",
+      "imageHint": "",
+      "passage": "MEMORANDUM: Q4 Expense Reimbursement Upgrade\nTo: All Regional Employees | From: Finance Department\nDate: September 18\n\nTo streamline quarterly closing and reduce approval times, the Finance Department [135] ______ a cloud-based reimbursement platform next month. Paper claim forms will no longer be accepted after October 15. [136] ______, any receipts dated before that deadline must still be scanned and uploaded as PDF files rather than stapled to printed sheets. [137] ______ Staff who travel frequently for client visits are encouraged to register their corporate cards early to avoid payout delays. If you encounter a technical [138] ______ during setup, please open a support ticket through the accounting help desk.",
+      "speakers": [],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 135,
+          "prompt": "",
+          "question": "Select the best word for blank [135].",
+          "options": ["has launched", "was launching", "will be launched", "will launch"],
+          "answer": "D",
+          "tags": ["文法", "時態"],
+          "difficulty": "medium",
+          "explanation": "時間副詞 next month 表示未來動作，且主詞 the Finance Department 為「主動」推出雲端平台，須用未來主動式 will launch，故選 (D)。(A) has launched 為現在完成式；(B) was launching 為過去進行式，兩者皆與 next month 衝突；(C) will be launched 為被動語態，與主詞及後方受詞 a cloud-based reimbursement platform 不符。"
+        },
+        {
+          "qNum": 136,
+          "prompt": "",
+          "question": "Select the best word for blank [136].",
+          "options": ["Previously", "Therefore", "Conversely", "Alternatively"],
+          "answer": "B",
+          "tags": ["文法", "轉承詞"],
+          "difficulty": "medium",
+          "explanation": "前句說明 10 月 15 日後不再受理紙本報銷單，本句承接此結果「因此，早於該截止日的收據仍須掃描上傳為 PDF」，屬明確因果關係，故選 (B) Therefore（因此）。(A) Previously（先前）表時間回溯；(C) Conversely（相反地）表對比；(D) Alternatively（或者）表替代方案，皆不合因果邏輯。"
+        },
+        {
+          "qNum": 137,
+          "prompt": "",
+          "question": "Select the best sentence for blank [137].",
+          "options": [
+            "Department heads will still need to sign paper summaries before the end of October.",
+            "Finance staff will review those scanned files once the monthly payroll cycle closes.",
+            "Employees who completed the pilot training last month already received their login details.",
+            "Uploaded files are automatically matched against corporate card statements."
+          ],
+          "answer": "D",
+          "tags": ["閱讀", "句子插入題"],
+          "difficulty": "hard",
+          "explanation": "前句提到收據須掃描成 PDF 上傳，後句緊接「經常出差的員工應儘早註冊公司卡，以免撥款延遲（register their corporate cards early）」。(D) 的 Uploaded files 承接前句上傳的 PDF，corporate card statements 直接點出為何後句要提早綁定公司卡，邏輯最緊密，故選 (D)。(A) 說十月底前仍須簽紙本總表，與前文「10 月 15 日後不再受理紙本」矛盾；(B) 雖提到 scanned files，但轉往薪資結算週期，無法引出後句公司卡註冊；(C) 談上月試辦訓練與登入資訊，與前後句收據核銷、公司卡無關。"
+        },
+        {
+          "qNum": 138,
+          "prompt": "",
+          "question": "Select the best word for blank [138].",
+          "options": ["issue", "complaint", "clearance", "burden"],
+          "answer": "A",
+          "tags": ["字彙", "熟詞僻義"],
+          "difficulty": "easy",
+          "explanation": "句中線索為 encounter a technical ______ during setup（設定時遇到技術上的……）與 open a support ticket（開立支援單），technical issue（技術問題）為多益 IT 與辦公場景的標準固定搭配，故選 (A)。(B) complaint（客訴／抱怨）多搭配 file 或 receive，不會說「在設定時遇到技術抱怨」；(C) clearance（許可／清關／出清）常用於安全許可或海關清關，放入 encounter a technical clearance 語意與搭配皆不自然；(D) burden（負擔）指財務或人力負荷，與開立技術支援單不符。"
+        }
+      ]
+    },
+    {
+      "groupId": "p6_g3",
+      "part": 6,
+      "isThreeSpeakers": false,
+      "hasGraphic": false,
+      "graphicHtml": "",
+      "imageKey": "",
+      "imageHint": "",
+      "passage": "HARBORLINE LOGISTICS OPENS AUTOMATED COLD-CHAIN HUB\n\nKAOHSIUNG — Harborline Logistics officially opened its temperature-controlled distribution center near Terminal 4 yesterday, marking a major milestone in the firm's regional [139] ______. Equipped with robotic sorting lanes, the facility can process 18,000 perishable crates per shift while keeping energy use low. [140] ______, rival carriers still rely heavily on manual transfers that slow down customs clearance. Chief Operating Officer Victor Hsu noted that same-day coastal deliveries have already cut spoilage rates by nearly half. [141] ______ Industry analysts expect the upgrade to attract several major pharmaceutical clients seeking [142] ______ cold-storage capacity across East Asia.",
+      "speakers": [],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 139,
+          "prompt": "",
+          "question": "Select the best word for blank [139].",
+          "options": ["expand", "expanded", "expansion", "expandable"],
+          "answer": "C",
+          "tags": ["文法", "詞性"],
+          "difficulty": "medium",
+          "explanation": "所有格 the firm's 與形容詞 regional 之後須接名詞作介系詞 in 的受詞，regional expansion（區域擴張）符合語法與商務語意，故選 (C)。(A) expand 為原形動詞；(B) expanded 為過去分詞／動詞；(D) expandable 為形容詞（可擴充的），皆不能作名詞受詞。"
+        },
+        {
+          "qNum": 140,
+          "prompt": "",
+          "question": "Select the best word for blank [140].",
+          "options": ["By contrast", "For instance", "As a result", "In particular"],
+          "answer": "A",
+          "tags": ["文法", "轉承詞"],
+          "difficulty": "medium",
+          "explanation": "前句強調 Harborline 採用自動化分揀線、效率高且節能，本句指出競爭對手（rival carriers）仍仰賴人工搬運導致清關緩慢，前後為鮮明對比，故選 (A) By contrast（相較之下）。(B) For instance（例如）表舉例；(C) As a result（結果）表因果；(D) In particular（特別是）表強調，皆不符對比語意。"
+        },
+        {
+          "qNum": 141,
+          "prompt": "",
+          "question": "Select the best sentence for blank [141].",
+          "options": [
+            "The facility will soon begin testing robotic sorting lanes for dry retail cargo.",
+            "Those savings have already persuaded three grocery chains to sign multi-year deals.",
+            "Several customs inspectors requested extra temperature logs during last month's site visit.",
+            "Harborline previously operated a much smaller warehouse near the central railway station."
+          ],
+          "answer": "B",
+          "tags": ["閱讀", "句子插入題"],
+          "difficulty": "hard",
+          "explanation": "前句營運長指出當日配送已將損耗率砍半（cut spoilage rates by nearly half），後句分析師預期此升級將吸引大型製藥客戶。(B) 的 Those savings 精準回指前句降低損耗帶來的效益，並自然從「已簽下三家連鎖超市」推進到後句「預期吸引製藥客戶」，故選 (B)。(A) 談乾貨測試，偏離冷鏈與損耗效益主軸；(C) 時間與語氣不合，該中心「昨天才正式啟用」，且上月海關要求溫控紀錄無法銜接損耗減半與分析師樂觀預期；(D) 回顧舊倉庫背景，打斷前句成果與後句商業前景的連貫性。"
+        },
+        {
+          "qNum": 142,
+          "prompt": "",
+          "question": "Select the best word for blank [142].",
+          "options": ["reliably", "reliability", "relied", "reliable"],
+          "answer": "D",
+          "tags": ["文法", "詞性"],
+          "difficulty": "medium",
+          "explanation": "動詞 seeking 後方的受詞為名詞片語 ______ cold-storage capacity，空格須填形容詞修飾 capacity，表示「可靠的冷鏈倉儲量能」，故選 (D) reliable。(A) reliably 為副詞；(B) reliability 為名詞；(C) relied 為動詞過去式／分詞，皆無法直接修飾名詞 capacity。"
+        }
+      ]
+    },
+    {
+      "groupId": "p6_g4",
+      "part": 6,
+      "isThreeSpeakers": false,
+      "hasGraphic": false,
+      "graphicHtml": "",
+      "imageKey": "",
+      "imageHint": "",
+      "passage": "Dear Ms. Watanabe,\n\nThank you for renewing Kyoto Roasters' annual corporate supply agreement with Verdant Packaging. Because your monthly order volume exceeded 20,000 compostable pouches last year, your [143] ______ now qualifies for our Platinum Tier pricing. As a complimentary member benefit, all standard print-setup fees will be [144] ______ on seasonal label revisions through December. [145] ______, you will receive priority production slots whenever you submit a rush order before Wednesday noon. Our fulfillment team has also reserved extra warehouse space in Osaka so your peak-season deliveries remain on schedule. I have attached your updated rate schedule for review. [146] ______\n\nWarm regards,\nOwen Lin, Senior Account Manager",
+      "speakers": [],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 143,
+          "prompt": "",
+          "question": "Select the best word for blank [143].",
+          "options": ["account", "receipt", "voucher", "statement"],
+          "answer": "A",
+          "tags": ["字彙", "熟詞僻義"],
+          "difficulty": "medium",
+          "explanation": "多益高頻熟詞僻義：account 在 B2B 客服與業務信件中指「企業客戶帳戶／往來戶」，搭配 qualifies for our Platinum Tier pricing（符合白金等級報價資格），故選 (A)。(B) receipt（收據）、(C) voucher（折價券）、(D) statement（對帳單／聲明）皆無法搭配「符合白金等級資格」。"
+        },
+        {
+          "qNum": 144,
+          "prompt": "",
+          "question": "Select the best word for blank [144].",
+          "options": ["quoted", "billed", "waived", "charged"],
+          "answer": "C",
+          "tags": ["字彙", "商務字彙"],
+          "difficulty": "hard",
+          "explanation": "句首明確線索為 As a complimentary member benefit（作為免費會員禮遇），因此季節性標籤改版的標準印刷製版費（print-setup fees）將會「免除」，waive a fee（免收費用）的被動式 will be waived 是唯一符合語意的動詞，故選 (C)。(A) quoted（報價）、(B) billed（開帳請款）、(D) charged（收費）皆與 complimentary（免費禮遇）直接矛盾。"
+        },
+        {
+          "qNum": 145,
+          "prompt": "",
+          "question": "Select the best word for blank [145].",
+          "options": ["Otherwise", "However", "Meanwhile", "Moreover"],
+          "answer": "D",
+          "tags": ["文法", "轉承詞"],
+          "difficulty": "medium",
+          "explanation": "前句說明免收季節性標籤改版製版費，本句再加碼另一項福利「週三中午前下急單可享優先排程」，屬遞進補充，故選 (D) Moreover（此外、而且）。(A) Otherwise（否則）表反面條件；(B) However（然而）表轉折；(C) Meanwhile（同時）用於並列進行的事件，不適合列舉額外會員權益。"
+        },
+        {
+          "qNum": 146,
+          "prompt": "",
+          "question": "Select the best sentence for blank [146].",
+          "options": [
+            "We will send your updated rate schedule once your annual renewal is finalized next month.",
+            "Please let me know by Friday if you would like to call and discuss these rates.",
+            "Your team can also visit our Osaka warehouse to inspect the new label printing equipment.",
+            "Standard print-setup fees will still apply to all rush orders placed after Wednesday noon."
+          ],
+          "answer": "B",
+          "tags": ["閱讀", "句子插入題"],
+          "difficulty": "hard",
+          "explanation": "前句表示「已附上更新後的價目表供您檢視（attached your updated rate schedule）」，作為業務信件結尾，(B) 的 these rates 直接回指前句價目表，並禮貌邀請對方於週五前約通話討論，故選 (B)。(A) 時間與事實矛盾，信件開頭已感謝對方完成續約，且前句已附上價目表；(C) 雖重複 Osaka warehouse 與 label，卻突兀地跳回倉庫參觀並提及未出現過的印刷設備，未承接前句價目表；(D) 聲稱週三中午後的急單仍收製版費，與前文「十二月前免收製版費」矛盾，也不適合當信末結語。"
+        }
+      ]
+    }
+  ]
+}
