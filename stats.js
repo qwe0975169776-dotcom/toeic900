@@ -571,7 +571,7 @@
     renderStatsPage(allVocab, examRecords);
 
     if ($('skimming-count')) {
-      $('skimming-count').textContent = String(skimmingCount);
+      $('skimming-count').textContent = String(Math.max(0, skimmingCount - (window.ToeicDictation ? 1 : 0)));
     }
   }
 

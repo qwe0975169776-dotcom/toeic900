@@ -1,0 +1,1063 @@
+{
+ "setId": "dictation_set01",
+ "title": "聽寫練習（第 1 回）",
+ "items": [
+  {
+   "id": "d1_001",
+   "level": 1,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "會議",
+   "text": "Let's review the agenda before the meeting starts.",
+   "zh": "我們在會議開始前先檢視一下議程吧。",
+   "focus": [
+    "字尾子音在子音前弱化（Let's review）",
+    "定冠詞 the 在子音前弱讀"
+   ],
+   "keywords": [
+    "review",
+    "agenda"
+   ]
+  },
+  {
+   "id": "d1_002",
+   "level": 1,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "出差",
+   "text": "Her flight to Chicago was delayed an hour.",
+   "zh": "她飛往芝加哥的班機延誤了一個小時。",
+   "focus": [
+    "英式口音字尾不捲舌（Her、hour）",
+    "連音 delayed an hour"
+   ],
+   "keywords": [
+    "flight",
+    "delay"
+   ]
+  },
+  {
+   "id": "d1_003",
+   "level": 1,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "人資",
+   "text": "Please submit your resume by Friday afternoon.",
+   "zh": "請在週五下午前提交您的履歷。",
+   "focus": [
+    "澳式口音母音特色（Friday 的 a 音）",
+    "字尾 t 弱化（submit）"
+   ],
+   "keywords": [
+    "submit",
+    "resume"
+   ]
+  },
+  {
+   "id": "d1_004",
+   "level": 1,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "採購",
+   "text": "We need to order more printer paper today.",
+   "zh": "我們今天需要再訂購更多印表機用紙。",
+   "focus": [
+    "連音與弱讀 need to",
+    "北美口音 t 的閃音（printer）"
+   ],
+   "keywords": [
+    "order",
+    "printer"
+   ]
+  },
+  {
+   "id": "d1_005",
+   "level": 1,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "物流",
+   "text": "The package arrived at the warehouse this morning.",
+   "zh": "那個包裹今天早上已經送達倉庫了。",
+   "focus": [
+    "連音 arrived at",
+    "介系詞 at 弱讀"
+   ],
+   "keywords": [
+    "package",
+    "warehouse"
+   ]
+  },
+  {
+   "id": "d1_006",
+   "level": 1,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "財務",
+   "text": "I'll send you the updated budget right away.",
+   "zh": "我會馬上把更新後的預算表寄給你。",
+   "focus": [
+    "縮寫弱讀 I'll",
+    "連音 right away"
+   ],
+   "keywords": [
+    "update",
+    "budget"
+   ]
+  },
+  {
+   "id": "d1_007",
+   "level": 1,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "客服",
+   "text": "Could you hold on for a quick moment?",
+   "zh": "可以請您稍候片刻嗎？",
+   "focus": [
+    "連音 Could you 與 hold on",
+    "弱讀 for a"
+   ],
+   "keywords": [
+    "hold",
+    "moment"
+   ]
+  },
+  {
+   "id": "d1_008",
+   "level": 1,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "維修",
+   "text": "The elevator is out of order right now.",
+   "zh": "電梯目前故障停用中。",
+   "focus": [
+    "連音 out of order",
+    "t 的閃音（elevator、out of）"
+   ],
+   "keywords": [
+    "elevator",
+    "order"
+   ]
+  },
+  {
+   "id": "d1_009",
+   "level": 1,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "行銷",
+   "text": "Our new ad campaign starts next week.",
+   "zh": "我們的新廣告活動下週開始。",
+   "focus": [
+    "同音字辨識 ad 與 add",
+    "同音字辨識 week 與 weak"
+   ],
+   "keywords": [
+    "campaign",
+    "ad"
+   ]
+  },
+  {
+   "id": "d1_010",
+   "level": 1,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "餐飲",
+   "text": "We'd like a quiet table near the window.",
+   "zh": "我們想要一張靠窗且安靜的桌子。",
+   "focus": [
+    "縮寫弱讀 We'd",
+    "連音 like a"
+   ],
+   "keywords": [
+    "table",
+    "quiet"
+   ]
+  },
+  {
+   "id": "d1_011",
+   "level": 2,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "會議",
+   "text": "Where should we hold the quarterly meeting if room four is full?",
+   "zh": "如果四號會議室滿了，我們應該在哪裡舉辦季度會議？",
+   "focus": [
+    "澳式口音不捲舌（Where、quarterly、four）",
+    "連音 four is"
+   ],
+   "keywords": [
+    "quarterly",
+    "hold"
+   ]
+  },
+  {
+   "id": "d1_012",
+   "level": 2,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "出差",
+   "text": "Did you remember to book a shuttle from the airport to the hotel?",
+   "zh": "你有記得預訂從機場到飯店的接駁車嗎？",
+   "focus": [
+    "連音 Did you 與 book a",
+    "t 的閃音（shuttle）"
+   ],
+   "keywords": [
+    "book",
+    "shuttle",
+    "airport"
+   ]
+  },
+  {
+   "id": "d1_013",
+   "level": 2,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "人資",
+   "text": "I'm going to interview two candidates for the accounting position this afternoon.",
+   "zh": "我今天下午要面試兩位應徵會計職位的候選人。",
+   "focus": [
+    "going to 連音弱讀近 gonna",
+    "美式口音 nt 連讀（interview、accounting）"
+   ],
+   "keywords": [
+    "interview",
+    "candidate",
+    "accounting"
+   ]
+  },
+  {
+   "id": "d1_014",
+   "level": 2,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "採購",
+   "text": "Why didn't the supplier include the extra cables in our latest shipment?",
+   "zh": "為什麼供應商在最新一批貨物裡沒有附上額外的傳輸線？",
+   "focus": [
+    "否定縮寫 didn't 的字尾 t 弱化",
+    "連音 in our"
+   ],
+   "keywords": [
+    "supplier",
+    "include",
+    "shipment"
+   ]
+  },
+  {
+   "id": "d1_015",
+   "level": 2,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "物流",
+   "text": "We can deliver those boxes by Tuesday if you confirm the address today.",
+   "zh": "如果您今天確認地址，我們可以在週二前把那些箱子送到。",
+   "focus": [
+    "助動詞 can 弱讀",
+    "子音連讀 confirm the"
+   ],
+   "keywords": [
+    "deliver",
+    "confirm",
+    "address"
+   ]
+  },
+  {
+   "id": "d1_016",
+   "level": 2,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "財務",
+   "text": "You'll need to attach all your receipts before submitting the expense report.",
+   "zh": "你在提交費用報銷單前，必須附上所有的收據。",
+   "focus": [
+    "receipt 的 p 不發音",
+    "t 的閃音（submitting）"
+   ],
+   "keywords": [
+    "attach",
+    "receipt",
+    "expense"
+   ]
+  },
+  {
+   "id": "d1_017",
+   "level": 2,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "客服",
+   "text": "Would you like me to transfer your call to our billing department?",
+   "zh": "您需要我幫您將電話轉接到帳務部門嗎？",
+   "focus": [
+    "連音 Would you",
+    "弱讀 to 與 our"
+   ],
+   "keywords": [
+    "transfer",
+    "billing",
+    "department"
+   ]
+  },
+  {
+   "id": "d1_018",
+   "level": 2,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "維修",
+   "text": "The technician said she'll replace the broken water filter after lunch.",
+   "zh": "技師說她午餐後會更換那個故障的濾水器。",
+   "focus": [
+    "英式口音 t 清晰發音（water、filter）",
+    "縮寫弱讀 she'll"
+   ],
+   "keywords": [
+    "technician",
+    "replace",
+    "filter"
+   ]
+  },
+  {
+   "id": "d1_019",
+   "level": 2,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "行銷",
+   "text": "Have you had a chance to look over the brochure before we print it?",
+   "zh": "在我們印刷之前，你有機會先看過這份宣傳冊嗎？",
+   "focus": [
+    "連音 had a 與 look over",
+    "連音 print it"
+   ],
+   "keywords": [
+    "brochure",
+    "print"
+   ]
+  },
+  {
+   "id": "d1_020",
+   "level": 2,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "餐飲",
+   "text": "Could we reserve a private dining room for fifteen guests on Saturday night?",
+   "zh": "我們可以預訂週六晚上容納十五位賓客的私人包廂嗎？",
+   "focus": [
+    "易混數字 fifteen 與 fifty 的重音差異",
+    "連音 reserve a"
+   ],
+   "keywords": [
+    "reserve",
+    "guest"
+   ]
+  },
+  {
+   "id": "d1_021",
+   "level": 3,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "會議",
+   "text": "Please note that Ms. Carter moved the product launch briefing from 2:00 P.M. to 3:30 P.M. in conference room B.",
+   "zh": "請注意，卡特女士已將產品發表簡報從下午兩點改至下午三點半，地點在 B 會議室。",
+   "focus": [
+    "連音 moved the 與字尾 d 弱化",
+    "時間資訊聽辨 2:00 P.M. 與 3:30 P.M."
+   ],
+   "keywords": [
+    "launch",
+    "briefing",
+    "conference"
+   ]
+  },
+  {
+   "id": "d1_022",
+   "level": 3,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "出差",
+   "text": "Mr. Patel will attend the regional trade show in London from March 14 through March 17 to meet potential clients.",
+   "zh": "帕特爾先生將於 3 月 14 日至 3 月 17 日前往倫敦參加區域貿易展，並拜會潛在客戶。",
+   "focus": [
+    "英式口音不捲舌（March、regional）",
+    "日期數字連讀 March 14 與 March 17"
+   ],
+   "keywords": [
+    "attend",
+    "regional",
+    "client"
+   ]
+  },
+  {
+   "id": "d1_023",
+   "level": 3,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "人資",
+   "text": "All new employees must complete the safety orientation with Sarah Chen before 5:00 P.M. on Friday to activate their security badges.",
+   "zh": "所有新進員工必須在週五下午五點前與陳莎拉完成安全職前訓練，以啟用他們的門禁識別證。",
+   "focus": [
+    "澳式口音母音特色（safety、activate）",
+    "弱讀 to 與 their"
+   ],
+   "keywords": [
+    "employee",
+    "orientation",
+    "activate"
+   ]
+  },
+  {
+   "id": "d1_024",
+   "level": 3,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "採購",
+   "text": "Since we ordered fifty ergonomic chairs instead of fifteen, the vendor offered us a 20 percent discount on the entire invoice.",
+   "zh": "因為我們訂購了五十張人體工學椅而非十五張，廠商針對整張發票給了我們八折優惠。",
+   "focus": [
+    "易混數字 fifty 與 fifteen 同句對比",
+    "連音 instead of 與 offered us a"
+   ],
+   "keywords": [
+    "vendor",
+    "discount",
+    "invoice"
+   ]
+  },
+  {
+   "id": "d1_025",
+   "level": 3,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "物流",
+   "text": "Due to heavy snow near Denver, the express cargo truck scheduled for 9:15 A.M. will now arrive around 11:45 A.M.",
+   "zh": "由於丹佛附近下大雪，原定上午九點十五分抵達的快遞貨車現在大約會在上午十一點四十五分到達。",
+   "focus": [
+    "連音 Due to 與 arrive around",
+    "時間數字聽辨 9:15 A.M. 與 11:45 A.M."
+   ],
+   "keywords": [
+    "cargo",
+    "schedule",
+    "arrive"
+   ]
+  },
+  {
+   "id": "d1_026",
+   "level": 3,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "財務",
+   "text": "According to David Brooks, our travel budget exceeded the limit by $250 last month because airfares rose unexpectedly.",
+   "zh": "根據大衛布魯克斯的說法，由於機票價格意外上漲，我們上個月的差旅預算超支了 250 美元。",
+   "focus": [
+    "金額聽辨 $250",
+    "英式口音不捲舌（airfares、According）"
+   ],
+   "keywords": [
+    "budget",
+    "exceed",
+    "airfare"
+   ]
+  },
+  {
+   "id": "d1_027",
+   "level": 3,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "客服",
+   "text": "If your membership renewal was charged $85 twice on April 6, please contact our support desk for an immediate refund.",
+   "zh": "如果您的會員續約在 4 月 6 日被重複扣款兩次 85 美元，請聯絡我們的客服中心辦理立即退款。",
+   "focus": [
+    "金額與日期聽辨 $85 與 April 6",
+    "連音 for an immediate"
+   ],
+   "keywords": [
+    "renewal",
+    "charge",
+    "refund"
+   ]
+  },
+  {
+   "id": "d1_028",
+   "level": 3,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "維修",
+   "text": "The building manager announced that power will be shut off on the third floor from 1:00 P.M. to 4:00 P.M. on May 9.",
+   "zh": "大樓管理員宣布，三樓將於 5 月 9 日下午一點至下午四點暫停供電。",
+   "focus": [
+    "連音 shut off 與 on the",
+    "時間區間聽辨 1:00 P.M. to 4:00 P.M."
+   ],
+   "keywords": [
+    "manager",
+    "announce",
+    "power"
+   ]
+  },
+  {
+   "id": "d1_029",
+   "level": 3,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "行銷",
+   "text": "After Lisa Park redesigned our website layout, online sales increased by 15 percent during the first two weeks of June.",
+   "zh": "在莉莎朴重新設計我們的網站版面後，六月前兩週的線上銷售額成長了百分之十五。",
+   "focus": [
+    "易混數字 15 percent（fifteen 與 fifty）",
+    "連音 increased by 與 weeks of"
+   ],
+   "keywords": [
+    "redesign",
+    "layout",
+    "increase"
+   ]
+  },
+  {
+   "id": "d1_030",
+   "level": 3,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "餐飲",
+   "text": "Chef Marco prepared a special vegetarian menu for the annual awards dinner, which costs $45 per person including dessert.",
+   "zh": "馬可主廚為年度頒獎晚宴準備了特別的素食菜單，每人費用為 45 美元，包含甜點。",
+   "focus": [
+    "金額聽辨 $45 與 per person 弱讀",
+    "英式口音不捲舌（prepared、dinner、dessert）"
+   ],
+   "keywords": [
+    "annual",
+    "prepare",
+    "include"
+   ]
+  },
+  {
+   "id": "d1_031",
+   "level": 1,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "訂房",
+   "text": "Is breakfast included with our hotel room?",
+   "zh": "我們的飯店房間有包含早餐嗎？",
+   "focus": [
+    "澳式口音母音特色（hotel）",
+    "連音 included with"
+   ],
+   "keywords": [
+    "breakfast",
+    "include"
+   ]
+  },
+  {
+   "id": "d1_032",
+   "level": 1,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "IT",
+   "text": "Please restart your laptop after the software update.",
+   "zh": "軟體更新後請重新啟動您的筆電。",
+   "focus": [
+    "字尾 t 弱化（restart）",
+    "連音 after the"
+   ],
+   "keywords": [
+    "restart",
+    "software",
+    "update"
+   ]
+  },
+  {
+   "id": "d1_033",
+   "level": 1,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "設施管理",
+   "text": "The parking garage closes at ten tonight.",
+   "zh": "停車場今晚十點關閉。",
+   "focus": [
+    "連音 closes at",
+    "介系詞 at 弱讀"
+   ],
+   "keywords": [
+    "parking",
+    "garage"
+   ]
+  },
+  {
+   "id": "d1_034",
+   "level": 1,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "會計",
+   "text": "We must balance the ledger before Friday.",
+   "zh": "我們必須在週五前完成帳本平帳。",
+   "focus": [
+    "英式口音不捲舌（ledger、before）",
+    "助動詞 must 弱讀"
+   ],
+   "keywords": [
+    "balance",
+    "ledger"
+   ]
+  },
+  {
+   "id": "d1_035",
+   "level": 1,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "業務拜訪",
+   "text": "I'll bring the product samples to your office.",
+   "zh": "我會把產品樣品帶到您的辦公室。",
+   "focus": [
+    "縮寫弱讀 I'll",
+    "介系詞 to 弱讀"
+   ],
+   "keywords": [
+    "sample",
+    "office"
+   ]
+  },
+  {
+   "id": "d1_036",
+   "level": 1,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "展覽",
+   "text": "Visitors can pick up maps near the entrance.",
+   "zh": "參觀者可以在入口附近領取地圖。",
+   "focus": [
+    "助動詞 can 弱讀",
+    "連音 pick up"
+   ],
+   "keywords": [
+    "visitor",
+    "entrance"
+   ]
+  },
+  {
+   "id": "d1_037",
+   "level": 1,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "訓練課程",
+   "text": "Every participant will receive a printed manual.",
+   "zh": "每位參加者都會收到一本紙本手冊。",
+   "focus": [
+    "連音 receive a",
+    "美式口音 nt 連讀（printed）"
+   ],
+   "keywords": [
+    "participant",
+    "manual"
+   ]
+  },
+  {
+   "id": "d1_038",
+   "level": 1,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "圖書館公告",
+   "text": "Please return all borrowed books to the counter.",
+   "zh": "請將所有借閱的書籍歸還至櫃檯。",
+   "focus": [
+    "英式口音不捲舌（return、counter）",
+    "字尾 d 弱化（borrowed books）"
+   ],
+   "keywords": [
+    "return",
+    "borrow",
+    "counter"
+   ]
+  },
+  {
+   "id": "d1_039",
+   "level": 1,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "機場廣播",
+   "text": "Passengers for Boston should proceed to gate twelve.",
+   "zh": "前往波士頓的旅客請至十二號登機門。",
+   "focus": [
+    "澳式口音不捲舌（Passengers、for）",
+    "介系詞 for 與 to 弱讀"
+   ],
+   "keywords": [
+    "passenger",
+    "proceed",
+    "gate"
+   ]
+  },
+  {
+   "id": "d1_040",
+   "level": 1,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "電話留言",
+   "text": "Please leave your name and number after the tone.",
+   "zh": "請在嗶聲後留下您的姓名與電話號碼。",
+   "focus": [
+    "連接詞 and 弱讀",
+    "連音 after the"
+   ],
+   "keywords": [
+    "leave",
+    "tone"
+   ]
+  },
+  {
+   "id": "d1_041",
+   "level": 2,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "訂房",
+   "text": "Would you prefer a room with a balcony or one overlooking the garden?",
+   "zh": "您比較喜歡附陽台的房間，還是面向花園的房間呢？",
+   "focus": [
+    "連音 Would you 與 with a",
+    "連接詞 or 弱讀"
+   ],
+   "keywords": [
+    "prefer",
+    "balcony",
+    "overlook"
+   ]
+  },
+  {
+   "id": "d1_042",
+   "level": 2,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "IT",
+   "text": "Have you tried clearing your browser cache since the network slowed down?",
+   "zh": "自從網路變慢以來，你有試過清除瀏覽器快取嗎？",
+   "focus": [
+    "字尾 d 弱化（tried clearing、slowed down）",
+    "英式口音不捲舌（browser、network）"
+   ],
+   "keywords": [
+    "browser",
+    "network"
+   ]
+  },
+  {
+   "id": "d1_043",
+   "level": 2,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "設施管理",
+   "text": "Who's responsible for locking the main lobby doors after the cleaning crew leaves?",
+   "zh": "清潔人員離開後，由誰負責鎖上主大廳的大門？",
+   "focus": [
+    "介系詞 for 弱讀",
+    "澳式口音不捲舌（doors、after）"
+   ],
+   "keywords": [
+    "responsible",
+    "lobby",
+    "crew"
+   ]
+  },
+  {
+   "id": "d1_044",
+   "level": 2,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "會計",
+   "text": "We're waiting for the tax auditor to approve our quarterly financial statement.",
+   "zh": "我們正在等稅務稽核員核准我們的季度財務報表。",
+   "focus": [
+    "t 的閃音（waiting、auditor）",
+    "連音 approve our"
+   ],
+   "keywords": [
+    "auditor",
+    "approve",
+    "statement"
+   ]
+  },
+  {
+   "id": "d1_045",
+   "level": 2,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "業務拜訪",
+   "text": "I'd love to visit your factory next Tuesday if your director is available.",
+   "zh": "如果貴公司主管有空，我很樂意下週二去拜訪你們的工廠。",
+   "focus": [
+    "縮寫弱讀 I'd",
+    "連音 director is available"
+   ],
+   "keywords": [
+    "factory",
+    "director",
+    "available"
+   ]
+  },
+  {
+   "id": "d1_046",
+   "level": 2,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "展覽",
+   "text": "Where can exhibitors store their extra display banners during the conference?",
+   "zh": "參展商在研討會期間可以把多餘的展示布條存放在哪裡？",
+   "focus": [
+    "助動詞 can 弱讀",
+    "英式口音不捲舌（Where、store、banners）"
+   ],
+   "keywords": [
+    "exhibitor",
+    "display",
+    "banner"
+   ]
+  },
+  {
+   "id": "d1_047",
+   "level": 2,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "訓練課程",
+   "text": "Should I register online for the leadership workshop or sign up in person?",
+   "zh": "我應該在網路上報名領導力工作坊，還是親自到現場報名？",
+   "focus": [
+    "連音 Should I 與 sign up in",
+    "介系詞 for 與連接詞 or 弱讀"
+   ],
+   "keywords": [
+    "register",
+    "leadership",
+    "workshop"
+   ]
+  },
+  {
+   "id": "d1_048",
+   "level": 2,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "社區公告",
+   "text": "Residents are reminded not to park along Oak Street while crews repave the road.",
+   "zh": "提醒居民在工程人員重鋪路面期間，請勿將車輛停放在橡樹街沿線。",
+   "focus": [
+    "同音字辨識 road 與 rode",
+    "連音 Residents are"
+   ],
+   "keywords": [
+    "resident",
+    "remind",
+    "repave"
+   ]
+  },
+  {
+   "id": "d1_049",
+   "level": 2,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "機場廣播",
+   "text": "Could all passengers with boarding passes for Seattle please line up at gate eight?",
+   "zh": "請所有持有前往西雅圖登機證的旅客在八號登機門排隊。",
+   "focus": [
+    "連音 line up at",
+    "美式口音 t 的閃音（Seattle）"
+   ],
+   "keywords": [
+    "boarding",
+    "pass",
+    "gate"
+   ]
+  },
+  {
+   "id": "d1_050",
+   "level": 2,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "電話留言",
+   "text": "I'm calling to check whether my prescription glasses are ready for pickup today.",
+   "zh": "我打電話來確認我的度數眼鏡今天是否已經可以取件了。",
+   "focus": [
+    "同音字辨識 whether 與 weather",
+    "英式口音不捲舌（whether、are、for）"
+   ],
+   "keywords": [
+    "prescription",
+    "pickup"
+   ]
+  },
+  {
+   "id": "d1_051",
+   "level": 3,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "訂房",
+   "text": "Guests who cancel their reservation at Grand Harbor Hotel before 6:00 P.M. on July 12 will avoid the $120 cancellation fee.",
+   "zh": "在 7 月 12 日下午六點前取消格蘭德海港飯店預訂的房客，可免除 120 美元的取消費用。",
+   "focus": [
+    "時間與金額聽辨 6:00 P.M. 與 $120",
+    "澳式口音不捲舌（Harbor、before）"
+   ],
+   "keywords": [
+    "reservation",
+    "cancel",
+    "fee"
+   ]
+  },
+  {
+   "id": "d1_052",
+   "level": 3,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "IT",
+   "text": "Our IT administrator, Hannah Kim, will upgrade forty office computers instead of fourteen between 8:00 P.M. and 10:30 P.M. tonight.",
+   "zh": "我們的資訊系統管理員金漢娜今晚八點至十點半之間，將升級四十台辦公室電腦而非十四台。",
+   "focus": [
+    "易混數字 forty 與 fourteen 同句對比",
+    "北美口音 t 的閃音（forty、computers）"
+   ],
+   "keywords": [
+    "administrator",
+    "upgrade",
+    "computer"
+   ]
+  },
+  {
+   "id": "d1_053",
+   "level": 3,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "設施管理",
+   "text": "Starting August 4, the rooftop solar panels are expected to cut our facility electricity bills by roughly 30 percent each year.",
+   "zh": "從 8 月 4 日起，屋頂太陽能板預計每年可將我們廠區的電費降低約百分之三十。",
+   "focus": [
+    "易混數字 30 percent（thirty 與 thirteen）",
+    "美式口音 t 的閃音（Starting、electricity）"
+   ],
+   "keywords": [
+    "panel",
+    "facility",
+    "electricity"
+   ]
+  },
+  {
+   "id": "d1_054",
+   "level": 3,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "會計",
+   "text": "Senior accountant Martin Bell noticed a $640 discrepancy in the payroll records from September 18 and asked for an immediate audit.",
+   "zh": "資深會計師馬丁貝爾在 9 月 18 日的薪資紀錄中發現了 640 美元的差額，並要求立即稽核。",
+   "focus": [
+    "連音 noticed a 與 for an immediate",
+    "金額與日期聽辨 $640 與 September 18"
+   ],
+   "keywords": [
+    "discrepancy",
+    "payroll",
+    "audit"
+   ]
+  },
+  {
+   "id": "d1_055",
+   "level": 3,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "業務拜訪",
+   "text": "Our sales representative, Rachel Gomez, will meet thirteen retail buyers in Melbourne on October 3 to demonstrate our new espresso machine.",
+   "zh": "我們的業務代表瑞秋戈麥斯將於 10 月 3 日在墨爾本與十三位零售採購人員會面，示範新款義式咖啡機。",
+   "focus": [
+    "易混數字 thirteen 與 thirty 的重音辨識",
+    "澳式口音不捲舌（buyers、October）"
+   ],
+   "keywords": [
+    "representative",
+    "retail",
+    "demonstrate"
+   ]
+  },
+  {
+   "id": "d1_056",
+   "level": 3,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "展覽",
+   "text": "Early bird passes for the Montreal design expo cost $75 through November 10, which saves attendees 25 percent off the regular price.",
+   "zh": "蒙特婁設計博覽會的早鳥通行證在 11 月 10 日前售價為 75 美元，可替參加者省下原價的百分之二十五。",
+   "focus": [
+    "金額與百分比聽辨 $75 與 25 percent",
+    "連音 saves attendees 與 off the"
+   ],
+   "keywords": [
+    "attendee",
+    "regular",
+    "expo"
+   ]
+  },
+  {
+   "id": "d1_057",
+   "level": 3,
+   "accent": "en-US",
+   "gender": "female",
+   "scene": "訓練課程",
+   "text": "Because sixty employees signed up instead of sixteen, instructor Owen Wright split the data security seminar into two sessions on Thursday.",
+   "zh": "因為報名員工有六十位而非十六位，講師歐文萊特將週四的資料安全研討會分成兩場舉行。",
+   "focus": [
+    "易混數字 sixty 與 sixteen 同句對比",
+    "連音 signed up 與 instead of"
+   ],
+   "keywords": [
+    "instructor",
+    "security",
+    "seminar"
+   ]
+  },
+  {
+   "id": "d1_058",
+   "level": 3,
+   "accent": "en-GB",
+   "gender": "male",
+   "scene": "圖書館公告",
+   "text": "The central public library will remain open until 9:00 P.M. starting December 2 so university students have extra quiet study space.",
+   "zh": "中央公共圖書館自 12 月 2 日起將延長開放至晚上九點，讓大學生有更多安靜的自習空間。",
+   "focus": [
+    "連音 remain open",
+    "英式口音不捲舌（starting、December、extra）"
+   ],
+   "keywords": [
+    "remain",
+    "public",
+    "extra"
+   ]
+  },
+  {
+   "id": "d1_059",
+   "level": 3,
+   "accent": "en-AU",
+   "gender": "female",
+   "scene": "機場廣播",
+   "text": "Attention travelers, flight 418 to Sydney has been moved to gate seventeen and will now begin boarding at 7:45 A.M.",
+   "zh": "各位旅客請注意，飛往雪梨的 418 號班機已更改至十七號登機門，將於上午七點四十五分開始登機。",
+   "focus": [
+    "易混數字 seventeen 與 seventy",
+    "弱讀 has been 與 at"
+   ],
+   "keywords": [
+    "traveler",
+    "boarding",
+    "attention"
+   ]
+  },
+  {
+   "id": "d1_060",
+   "level": 3,
+   "accent": "en-CA",
+   "gender": "male",
+   "scene": "電話留言",
+   "text": "Hello, this is Claire Bennett from Oakwood Dental calling to confirm your cleaning appointment at 10:15 A.M. on January 22.",
+   "zh": "您好，我是橡木牙醫診所的克萊兒班奈特，致電確認您 1 月 22 日上午十點十五分的洗牙預約。",
+   "focus": [
+    "連音 this is 與 appointment at",
+    "時間與日期聽辨 10:15 A.M. 與 January 22"
+   ],
+   "keywords": [
+    "confirm",
+    "appointment"
+   ]
+  }
+ ]
+}

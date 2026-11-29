@@ -855,12 +855,128 @@ fill out,extra,YT: 雪薇英文 - 多益聽力精聽對話題實戰,5005,phr.,�
    * 九、事件綁定與模組初始化
    * ========================================================= */
 
+  /* =========================================================
+   * 九之一、把英文句子裡的字對到單字庫，並排進今天複習
+   * （聽寫練習、錯題本共用）
+   * ========================================================= */
+  const REVIEW_STOPWORDS = new Set((
+    'a an the to of in on at for and or but nor so yet is are was were be been being am ' +
+    'i you he she it we they me him her us them my your his its our their mine yours ours theirs ' +
+    'this that these those with from by as if then than not no yes do does did done have has had ' +
+    'will would can could should may might must shall there here what when where who whom whose why how which ' +
+    'up out about into over off just also very really please thank thanks ok okay all any some more most ' +
+    'each every one two three four five six seven eight nine ten get got go going went let lets ' +
+    "i'm i'll i've i'd you're you'll you've we're we'll we've they're they'll it's that's there's " +
+    "don't doesn't didn't isn't aren't wasn't weren't can't won't wouldn't couldn't shouldn't haven't hasn't " +
+    'mr ms mrs dr am pm'
+  ).split(/\s+/));
+
+  let reviewIndex = null; // Map: 小寫字 → 詞頭紀錄（含衍生字對回詞頭）
+
+  async function buildReviewIndex() {
+    const all = await window.ToeicDB.getAll(window.ToeicDB.STORES.VOCAB);
+    const map = new Map();
+    all.forEach((r) => {
+      if (!r || !r.word || r.layer === 'derived') return;
+      map.set(r.word.toLowerCase(), r);
+    });
+    all.forEach((r) => {
+      (r && Array.isArray(r.derivedWords) ? r.derivedWords : []).forEach((d) => {
+        const k = String(d.word || '').toLowerCase();
+        if (k && !map.has(k)) map.set(k, r);
+      });
+    });
+    reviewIndex = map;
+    return map;
+  }
+
+  function lemmaCandidates(w) {
+    const out = [w];
+    const add = (x) => { if (x && x.length >= 2 && !out.includes(x)) out.push(x); };
+    if (w.endsWith("'s")) add(w.slice(0, -2));
+    if (w.endsWith('ies')) add(w.slice(0, -3) + 'y');
+    if (w.endsWith('es')) add(w.slice(0, -2));
+    if (w.endsWith('s') && !w.endsWith('ss')) add(w.slice(0, -1));
+    if (w.endsWith('ied')) add(w.slice(0, -3) + 'y');
+    if (w.endsWith('ed')) {
+      const b = w.slice(0, -2);
+      add(b); add(b + 'e');
+      if (/([b-df-hj-np-tv-z])\1$/.test(b)) add(b.slice(0, -1));
+    }
+    if (w.endsWith('ing')) {
+      const b = w.slice(0, -3);
+      add(b); add(b + 'e');
+      if (/([b-df-hj-np-tv-z])\1$/.test(b)) add(b.slice(0, -1));
+    }
+    if (w.endsWith('ly')) add(w.slice(0, -2));
+    if (w.endsWith('ier')) add(w.slice(0, -3) + 'y');
+    if (w.endsWith('er')) { add(w.slice(0, -2)); add(w.slice(0, -1)); }
+    return out;
+  }
+
+  /**
+   * 從一段英文找出單字庫裡有的字（略過最基本的功能字與太常見的字）
+   * @returns {Promise<Array<{surface:string, rec:object}>>} 依出現順序、每個詞頭只出現一次
+   */
+  async function matchWordsInText(text, { minRank = 150 } = {}) {
+    if (!reviewIndex) await buildReviewIndex();
+    const tokens = String(text || '').toLowerCase().replace(/[’]/g, "'").match(/[a-z][a-z'-]*/g) || [];
+    const seen = new Set();
+    const result = [];
+    tokens.forEach((t0) => {
+      const t = t0.replace(/^'+|'+$/g, '');
+      if (t.length < 3 || REVIEW_STOPWORDS.has(t)) return;
+      for (const c of lemmaCandidates(t)) {
+        const rec = reviewIndex.get(c);
+        if (rec) {
+          if (!seen.has(rec.id) && !(Number(rec.rank) && Number(rec.rank) <= minRank)) {
+            seen.add(rec.id);
+            result.push({ surface: t, rec });
+          }
+          break;
+        }
+      }
+    });
+    return result;
+  }
+
+  /**
+   * 把指定詞頭排進今天的複習（新字會轉成「學習中」並今天到期）
+   * @returns {Promise<number>} 實際更新的筆數
+   */
+  async function addWordsToReview(ids) {
+    const today = window.ToeicUtils.todayStr();
+    let n = 0;
+    for (const id of [...new Set(ids || [])]) {
+      const rec = await window.ToeicDB.get(window.ToeicDB.STORES.VOCAB, id);
+      if (!rec) continue;
+      if (rec.status === 'new') {
+        rec.status = 'learning';
+        rec.interval = 0;
+        rec.repetitions = 0;
+        if (!rec.firstStudiedAt) rec.firstStudiedAt = today;
+      }
+      rec.nextReviewDate = today;
+      rec.errorCount = (Number(rec.errorCount) || 0) + 1;
+      await window.ToeicDB.put(window.ToeicDB.STORES.VOCAB, rec);
+      const ci = vocabCache.findIndex((w) => w.id === rec.id);
+      if (ci >= 0) vocabCache[ci] = rec;
+      if (reviewIndex) {
+        reviewIndex.forEach((v, k) => { if (v.id === rec.id) reviewIndex.set(k, rec); });
+      }
+      n += 1;
+    }
+    if (n) notifyVocabChanged();
+    return n;
+  }
+
   function notifyVocabChanged() {
     window.dispatchEvent(new CustomEvent('toeic:vocab-updated'));
   }
 
   async function refresh() {
     vocabCache = await window.ToeicDB.getAll(window.ToeicDB.STORES.VOCAB);
+    reviewIndex = null;
     renderVocabTable();
     return vocabCache;
   }
@@ -1083,6 +1199,9 @@ fill out,extra,YT: 雪薇英文 - 多益聽力精聽對話題實戰,5005,phr.,�
     getPriorityNewWords,
     openPlacementPanel,
     getAllCached: () => vocabCache,
+    matchWordsInText,
+    addWordsToReview,
+    resetReviewIndex: () => { reviewIndex = null; },
     AI_VOCAB_PROMPT
   };
 })();

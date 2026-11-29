@@ -1905,8 +1905,75 @@
           ${e.reasons.length ? `｜錯因：${esc(e.reasons.join('、'))}` : ''}
         </div>
         ${e.explanation ? `<details class="mt-sm"><summary>看解析</summary><div class="muted">${esc(e.explanation)}</div></details>` : ''}
+        ${wordPickButtonHtml(e.setId, e.qNum)}
       </div>
     `).join('');
+  }
+
+  /* ---------- 錯題單字一鍵加入複習（錯題本與交卷結果共用） ---------- */
+  function wordPickButtonHtml(setId, qNum) {
+    return `<div class="mt-sm"><button type="button" class="btn btn-outline btn-sm wb-pick-btn" data-set="${window.ToeicUtils.escapeHtml(setId || '')}" data-q="${Number(qNum)}">挑這題的單字加入複習</button><div class="wb-pick-area"></div></div>`;
+  }
+
+  function findOriginalQuestion(setId, qNum) {
+    const setObj = questionSetsCache.find((s) => s.setId === setId);
+    if (!setObj) return null;
+    for (const g of setObj.groups || []) {
+      const q = (g.questions || []).find((x) => x.qNum === qNum);
+      if (q) return { g, q };
+    }
+    return null;
+  }
+
+  async function openWordPicker(btn) {
+    const area = btn.parentElement.querySelector('.wb-pick-area');
+    if (!area) return;
+    if (area.dataset.open === '1') { area.innerHTML = ''; area.dataset.open = ''; return; }
+    const found = findOriginalQuestion(btn.dataset.set, Number(btn.dataset.q));
+    if (!found) { area.innerHTML = '<div class="muted mt-sm">找不到這題的原題庫。</div>'; return; }
+    const { q } = found;
+    const quoted = (String(q.explanation || '').match(/"([^"]+)"/g) || []).join(' ');
+    const text = [q.prompt, q.question, ...(q.options || []), quoted].join(' ');
+    const words = await window.ToeicVocab.matchWordsInText(text);
+    const esc = window.ToeicUtils.escapeHtml;
+    area.dataset.open = '1';
+    if (words.length === 0) { area.innerHTML = '<div class="muted mt-sm">這題沒有單字庫裡的單字。</div>'; return; }
+    const statusLabel = { new: '新字', learning: '學習中', mastered: '已熟記' };
+    area.innerHTML = `
+      <div class="muted mt-sm">點選不熟的單字（可多選），再按下面的按鈕：</div>
+      <div class="wb-chip-row">
+        ${words.map(({ rec }) => `<button type="button" class="wb-chip" data-id="${esc(rec.id)}">
+          <strong>${esc(rec.word)}</strong> <span class="muted">${esc((rec.toeicMeaning || rec.zh || '').split(/[（(／/]/)[0])}</span>
+          <small class="muted">${statusLabel[rec.status] || ''}</small></button>`).join('')}
+      </div>
+      <button type="button" class="btn btn-primary btn-sm mt-sm wb-pick-add" disabled>加入今天複習（0）</button>`;
+  }
+
+  function bindWordPicker() {
+    document.addEventListener('click', async (ev) => {
+      const pick = ev.target.closest('.wb-pick-btn');
+      if (pick) { openWordPicker(pick); return; }
+      const chip = ev.target.closest('.wb-chip');
+      if (chip) {
+        chip.classList.toggle('selected');
+        const area = chip.closest('.wb-pick-area');
+        const n = area.querySelectorAll('.wb-chip.selected').length;
+        const addBtn = area.querySelector('.wb-pick-add');
+        addBtn.disabled = n === 0;
+        addBtn.textContent = `加入今天複習（${n}）`;
+        return;
+      }
+      const add = ev.target.closest('.wb-pick-add');
+      if (add) {
+        const area = add.closest('.wb-pick-area');
+        const sel = Array.from(area.querySelectorAll('.wb-chip.selected'));
+        const n = await window.ToeicVocab.addWordsToReview(sel.map((c) => c.dataset.id));
+        sel.forEach((c) => { c.classList.remove('selected'); c.classList.add('added'); c.disabled = true; });
+        add.disabled = true;
+        add.textContent = '加入今天複習（0）';
+        window.ToeicUtils.toast(`已把 ${n} 個單字排進今天的閃卡複習`, 2600);
+      }
+    });
   }
 
   /** 依目前列出的錯題，從原題庫取出完整題目，組成一份臨時練習 */
@@ -2006,6 +2073,7 @@
             </div>
             <div class="muted mt-sm">${window.ToeicUtils.escapeHtml(item.summary || '')}</div>
             ${item.explanation ? `<div class="muted">解析：${window.ToeicUtils.escapeHtml(item.explanation)}</div>` : ''}
+            ${item.setId && item.setId !== 'official_book' ? wordPickButtonHtml(item.setId, item.qNum) : ''}
             <div class="reason-chips">
               ${ERROR_REASONS.map((r) => `
                 <label class="reason-chip">
@@ -2230,6 +2298,7 @@
     $('wb-part-filter')?.addEventListener('change', renderWrongBook);
     $('wb-show-select')?.addEventListener('change', renderWrongBook);
     $('btn-wb-redo')?.addEventListener('click', startWrongBookRedo);
+    bindWordPicker();
     $('btn-load-sample-exam')?.addEventListener('click', async () => {
       const normalized = normalizeQuestionSet(SAMPLE_EXAM_SET);
       await window.ToeicDB.put(window.ToeicDB.STORES.QUESTION_SETS, normalized);

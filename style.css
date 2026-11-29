@@ -1250,3 +1250,29 @@ button, .btn, .nav-btn, .subnav-btn, .nav-dot, .bubble-btn {
 .pl-timer.over { color: var(--red); }
 .pl-bar-row { display: grid; grid-template-columns: 56px 1fr 40px; gap: 8px; align-items: center; margin: 6px 0; }
 .pl-bars { margin: 12px 0; }
+
+/* ===== 錯題單字挑選 ===== */
+.wb-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.wb-chip { border: 1px solid var(--border); background: var(--surface-alt, #f4f6fa); border-radius: 16px; padding: 5px 10px; font-size: 0.9rem; cursor: pointer; max-width: 100%; text-align: left; }
+.wb-chip.selected { border-color: var(--primary); background: var(--primary); color: #fff; }
+.wb-chip.selected .muted { color: rgba(255,255,255,0.85); }
+.wb-chip.added { opacity: 0.6; text-decoration: line-through; cursor: default; }
+
+/* ===== 聽寫練習 ===== */
+.dict-list { display: flex; flex-direction: column; gap: 6px; }
+.dict-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.dict-row .dict-one { margin-left: auto; }
+.dict-input { width: 100%; box-sizing: border-box; margin-top: 10px; font-size: 1.05rem; line-height: 1.5; resize: vertical; }
+.dict-hint { margin-top: 8px; padding: 8px 10px; background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; font-family: monospace; letter-spacing: 0.5px; word-break: break-word; }
+.dict-score { margin-top: 12px; font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+.dict-score.is-perfect { color: var(--green, #16a34a); }
+.dict-diff { margin-top: 8px; line-height: 2; font-size: 1.05rem; word-break: break-word; }
+.dw { padding: 1px 3px; border-radius: 4px; }
+.dw-ok { color: var(--green, #16a34a); }
+.dw-wrong { background: rgba(220, 38, 38, 0.12); color: var(--red, #dc2626); font-weight: 600; }
+.dw-typo { background: rgba(234, 179, 8, 0.2); color: #a16207; font-weight: 600; }
+.dw-missing { color: #c2410c; font-weight: 600; text-decoration: underline wavy #f97316; }
+.dw-extra { color: var(--muted, #888); text-decoration: line-through; }
+.dw s { opacity: 0.7; font-weight: 400; }
+.dict-legend { font-size: 0.85rem; margin-top: 4px; }
+.dict-answer { margin-top: 10px; }

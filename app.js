@@ -43,7 +43,8 @@
   function navigateTo(pageName) {
     // 離開目前頁面時停止單字朗讀（模擬考中不強行中斷，除非使用者手動停止）
     const activePage = document.querySelector('.page.active')?.id || '';
-    if (activePage === 'page-flashcard' && pageName !== 'flashcard') {
+    if ((activePage === 'page-flashcard' && pageName !== 'flashcard') ||
+        (activePage === 'page-dictation' && pageName !== 'dictation')) {
       window.ToeicTTS.stop();
     }
 
@@ -61,6 +62,8 @@
     } else if (pageName === 'skimming') {
       window.ToeicStats?.renderAll();
       window.ToeicSkimming?.onShow();
+    } else if (pageName === 'dictation') {
+      window.ToeicDictation?.onShow();
     } else if (pageName === 'settings') {
       renderSettingsPage();
     } else if (pageName === 'flashcard') {
@@ -991,6 +994,7 @@
       await window.ToeicExam.init();
       await window.ToeicStats.init();
       try { await window.ToeicSkimming?.init(); } catch (e) { console.error('略讀模組啟動失敗：', e); }
+      try { await window.ToeicDictation?.init(); } catch (e) { console.error('聽寫模組啟動失敗：', e); }
       try { await window.ToeicPlacement?.init(); } catch (e) { console.error('程度定位模組啟動失敗：', e); }
 
       bindGlobalEvents();
