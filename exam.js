@@ -1623,6 +1623,9 @@
         html += `<div class="q-passage q-passage-multi"><div class="q-passage-label">${esc(label)}</div>${esc(p.text)}</div>`;
       });
     } else if (group.passage) {
+      if (Number(group.part) === 7 && group.instruction) {
+        html += `<div class="q-multi-intro">${window.ToeicUtils.escapeHtml(group.instruction)}</div>`;
+      }
       html += `<div class="q-passage">${window.ToeicUtils.escapeHtml(group.passage)}</div>`;
     }
 

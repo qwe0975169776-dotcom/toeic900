@@ -1,0 +1,468 @@
+{
+  "setId": "part7_single_set01",
+  "title": "Part 7 單篇（第 1 回）",
+  "type": "part7",
+  "groups": [
+    {
+      "groupId": "p7_s1",
+      "part": 7,
+      "instruction": "Questions 147–148 refer to the following text-message chain.",
+      "passage": "Maya Lin (1:42 P.M.): Has the client signed off on the revised cereal box layout? The press run is booked for 4:00 P.M.\nTomas Vega (1:45 P.M.): Almost. They loved the matte finish, but they asked to enlarge the nutrition panel by ten percent.\nMaya Lin (1:47 P.M.): That means shifting the barcode too. Can we still make the four o'clock slot?\nElena Park (1:50 P.M.): I just updated the master file and sent a digital proof. If they approve within twenty minutes, we can upload it before the plates are burned.\nTomas Vega (1:52 P.M.): I'll call their brand manager right now.\nMaya Lin (1:53 P.M.): Please do. Otherwise we lose the press until Monday.",
+      "questions": [
+        {
+          "qNum": 147,
+          "question": "What change did the client request for the packaging?",
+          "options": [
+            "Replacing the matte coating with a glossier finish",
+            "Postponing the commercial print run until Monday morning",
+            "Making the nutrition table larger",
+            "Adding a brand-new barcode to the back panel"
+          ],
+          "answer": "C",
+          "tags": ["細節理解"],
+          "difficulty": "easy",
+          "explanation": "正確答案為 (C)。線索在 1:45 P.M. Tomas Vega 的訊息：\"they asked to enlarge the nutrition panel by ten percent\"（客戶要求將營養標示欄放大 10%），對應選項 (C) 的 \"Making the nutrition table larger\"。干擾項陷阱：(A) 訊息指出客戶非常喜歡霧面質感（loved the matte finish），並未要求改成亮面；(B) 延到週一是若趕不上四點印製檔期的風險，並非客戶要求；(D) 移動條碼（shifting the barcode）是放大營養標示後的連鎖調整，不是客戶要求新增條碼。"
+        },
+        {
+          "qNum": 148,
+          "question": "At 1:53 P.M., what does Ms. Lin most likely mean when she writes, \"Please do\"?",
+          "options": [
+            "She urges Mr. Vega to contact the client promptly.",
+            "She agrees to revise the digital proof before uploading it.",
+            "She confirms that the printing plates are ready for use.",
+            "She permits Mr. Vega to reschedule the 4:00 P.M. press slot."
+          ],
+          "answer": "A",
+          "tags": ["話語意圖"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (A)。線索在 1:52 P.M. Tomas Vega 說 \"I'll call their brand manager right now.\"（我現在就打給他們的品牌經理），Maya Lin 隨即回覆 \"Please do. Otherwise we lose the press until Monday.\"（請務必這麼做，否則我們要等到週一才有印刷機可用），意即催促 Mr. Vega 趕快聯繫客戶取得核准。干擾項陷阱：(B) 修改並寄出數位校樣的是 Elena Park，且已經完成；(C) 印版（plates）尚未製作，要等上傳檔案後才製版；(D) 她是希望趕上四點檔期，而非允許改期。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s2",
+      "part": 7,
+      "instruction": "Questions 149–150 refer to the following advertisement.",
+      "passage": "GreenLoop Business Park Shuttles\nTired of watching employees circle packed parking lots every morning? GreenLoop operates quiet, all-electric vans connecting downtown transit hubs directly to suburban office parks. Our corporate passes cover unlimited weekday rides, live GPS arrival tracking, and reserved seating during peak hours from 7:00 A.M. to 9:30 A.M.\n\nCompanies that enroll at least fifteen staff members receive a 20 percent discount on monthly billing and a dedicated pickup stop outside their main lobby. There are no long-term contracts—adjust your seat count online before the twenty-fifth of each month at no extra charge.\n\nSign up by May 31 to receive a complimentary one-week trial for your entire team. Visit greenloopcommute.com to view current routes or request a custom schedule.",
+      "questions": [
+        {
+          "qNum": 149,
+          "question": "What benefit is offered to businesses that register fifteen or more workers?",
+          "options": [
+            "Complimentary rides on both weekdays and weekends",
+            "Guaranteed parking spaces near downtown transit stations",
+            "Free route customization for the first full quarter",
+            "Lower monthly rates and a stop at their entrance"
+          ],
+          "answer": "D",
+          "tags": ["細節理解"],
+          "difficulty": "easy",
+          "explanation": "正確答案為 (D)。線索在第二段第一句：\"Companies that enroll at least fifteen staff members receive a 20 percent discount on monthly billing and a dedicated pickup stop outside their main lobby.\"（註冊至少 15 名員工的公司可享月費八折及主大廳外專屬上車點），同義改寫為 (D)。干擾項陷阱：(A) 企業通行證僅涵蓋平日無限次搭乘（unlimited weekday rides），不包含週末；(B) 廣告開頭提到停車場客滿是用來凸顯搭接駁車的好處，並未提供停車位；(C) 免費試用期為一週（one-week trial），且與 5 月 31 日前報名有關，並非免費客製路線一季。"
+        },
+        {
+          "qNum": 150,
+          "question": "What is implied about a company with twelve employees that signs up on May 20?",
+          "options": [
+            "It must sign a long-term contract to use peak-hour reserved seating.",
+            "It qualifies for a free trial but not the monthly discount.",
+            "It can request a dedicated lobby pickup stop at no extra charge.",
+            "It cannot change its seat count online after the trial week ends."
+          ],
+          "answer": "B",
+          "tags": ["推論判斷"],
+          "difficulty": "hard",
+          "explanation": "正確答案為 (B)。須結合第二段與第三段兩個線索推論：第三段指出於 5 月 31 日前報名（Sign up by May 31）即可獲得整組人員一週免費試用，因此 5 月 20 日報名符合免費試用資格；但第二段規定須註冊至少 15 名員工（at least fifteen staff members）才享有月費八折與主大廳專屬上車點，故僅有 12 名員工的公司不適用月費折扣。干擾項陷阱：(A) 第二段明言無長期合約（no long-term contracts）；(C) 專屬大廳上車點同樣須達 15 名員工門檻；(D) 文中說明每月 25 日前皆可於線上免費調整座位數，並未限制試用期後不得更動。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s3",
+      "part": 7,
+      "instruction": "Questions 151–152 refer to the following memorandum.",
+      "passage": "MEMORANDUM\nTo: All Laboratory and Facilities Personnel\nFrom: Dr. Hannah Okafor, Director of Operations\nDate: October 8\nSubject: Upgraded Access Badges\n\nBeginning Monday, October 19, all staff entering the cold-storage annex must use the new encrypted keycards. Standard photo IDs will still open the main entrance and cafeteria, but they will no longer unlock climate-controlled rooms.\n\nPlease observe the posted decontamination guidelines before scanning into Wing B, as unlogged door openings trigger an automated security alert. Replacement cards are ready for pickup at the ground-floor reception desk between 8:30 A.M. and 4:00 P.M. this week. Employees who are traveling on business should email security@verdanabio.com so their cards can be held until they return.",
+      "questions": [
+        {
+          "qNum": 151,
+          "question": "The word \"observe\" in the second paragraph is closest in meaning to",
+          "options": [
+            "follow",
+            "inspect",
+            "remark",
+            "witness"
+          ],
+          "answer": "A",
+          "tags": ["字意推敲"],
+          "difficulty": "hard",
+          "explanation": "正確答案為 (A)。第二段第一句 \"Please observe the posted decontamination guidelines before scanning into Wing B\" 中，受詞為 \"guidelines\"（準則、規範），因此 \"observe\" 在此並非字典第一義「觀察」，而是「遵守、遵循」之意，與 (A) follow 最接近。干擾項陷阱：(B) inspect（檢查）、(C) remark（評論，為 observe 的另一語義但不合語境）、(D) witness（目擊，接近第一義）皆無法與 guidelines 搭配表達「遵守規定」。"
+        },
+        {
+          "qNum": 152,
+          "question": "What is implied about employees who are away on business this week?",
+          "options": [
+            "Their replacement cards will be mailed directly to their home addresses.",
+            "They are exempt from using encrypted keycards when they return to work.",
+            "Their cards may not be kept for them unless they email security.",
+            "They must visit the ground-floor reception desk before 4:00 P.M. on October 19."
+          ],
+          "answer": "C",
+          "tags": ["推論判斷"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (C)。線索在第二段最後兩句：新感應卡於「本週」在一樓櫃檯開放領取，而「出差中的員工應寄信至 security@verdanabio.com，以便為其保留卡片直到返崗」（so their cards can be held until they return）。由此可推論，若未寄信通知保安部門，卡片可能不會為其保留。干擾項陷阱：(A) 文中未提及會將卡片郵寄至住家；(B) 第一段明言自 10 月 19 日起所有進入冷藏附樓的人員都必須使用新卡，出差人員並無豁免權；(D) 8:30 A.M. 至 4:00 P.M. 是本週的領卡時段，10 月 19 日則是新卡啟用日，兩者時間點混搭錯誤。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s4",
+      "part": 7,
+      "instruction": "Questions 153–154 refer to the following Web page.",
+      "passage": "Harborline Heritage Rail — Autumn Coastal Pass\nExperience 140 kilometers of rugged coastline aboard our restored 1950s observation cars. From September 15 through November 10, the Autumn Coastal Pass grants unlimited hop-on, hop-off travel across six seaside towns over three consecutive days.\n\nPass holders enjoy priority boarding at Port Haven Terminal and a 15 percent discount at participating harbor cafés. Bicycles may be stowed in the rear luggage car at no cost, though space is limited to twelve bikes per departure and cannot be reserved in advance.\n\nAdult passes cost $85 online or $95 at the station ticket window. Trains depart Port Haven daily at 8:15 A.M., 11:30 A.M., and 2:45 P.M. Because autumn departures frequently sell out on weekends, online purchase at least 48 hours ahead is strongly advised.",
+      "questions": [
+        {
+          "qNum": 153,
+          "question": "What is true about bringing a bicycle aboard the train?",
+          "options": [
+            "Riders must book a luggage-car spot 48 hours ahead.",
+            "Storage is free on a first-come, first-served basis.",
+            "Only folding bicycles are permitted during autumn weekends.",
+            "Pass holders receive a 15 percent discount on bike transport."
+          ],
+          "answer": "B",
+          "tags": ["細節理解"],
+          "difficulty": "easy",
+          "explanation": "正確答案為 (B)。線索在第二段第二句：\"Bicycles may be stowed in the rear luggage car at no cost, though space is limited to twelve bikes per departure and cannot be reserved in advance.\"（單車可免費置於後方行李車廂，但每班限 12 輛且無法提前預約），同義改寫為「免費且採先到先得制」。干擾項陷阱：(A) 提前 48 小時是針對線上購票的建議，單車車位明言無法預約；(C) 文中未限制僅能攜帶折疊車；(D) 15% 折扣適用於合作港邊咖啡館（participating harbor cafés），而非單車托運費（單車本身免費）。"
+        },
+        {
+          "qNum": 154,
+          "question": "What is most likely true about a traveler who buys a pass at Port Haven Terminal on a Saturday morning?",
+          "options": [
+            "The traveler will be unable to visit all six seaside towns in one day.",
+            "The traveler can board only the 2:45 P.M. departure from the terminal.",
+            "The traveler will not qualify for the café discount along the route.",
+            "The traveler will pay more and risk finding no available seats."
+          ],
+          "answer": "D",
+          "tags": ["推論判斷"],
+          "difficulty": "hard",
+          "explanation": "正確答案為 (D)。須結合第三段兩個線索：其一，成人票線上售價 85 美元，車站售票窗口為 95 美元，因此在車站現場買會付比較多錢；其二，秋季班次在週末經常售罄（frequently sell out on weekends），因此在週六早上現場購票有買不到座位的風險。干擾項陷阱：(A) 文中未提及一天內能否走完六個城鎮，且票券效期為連續三天；(B) 每日有三班發車，文中並未限制現場購票只能搭 2:45 P.M.；(C) 只要是持票者（Pass holders）皆享咖啡館折扣，與購票管道無關。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s5",
+      "part": 7,
+      "instruction": "Questions 155–157 refer to the following article.",
+      "passage": "Alder Creek Textiles to Repurpose Historic Mill\nBRISTOL — Regional outdoor-apparel maker Alder Creek Textiles announced yesterday that it will convert the vacant Cedarbrook Woolen Mill into a recycled-fiber research center. [1] Built in 1924, the brick facility closed six years ago after its previous owner moved operations overseas. [2]\n\nUnder the $4.2 million renovation plan, engineers will install machinery that turns discarded fishing nets and post-consumer nylon into waterproof jacket fabric. [3] Local officials welcomed the project, noting that it will create thirty-five technical positions while preserving a riverfront landmark. [4]\n\nConstruction is scheduled to begin in April, with the first test batches of fabric expected by November. Chief Executive Clara Mendez stated that the center will initially supply Alder Creek's own factories before licensing the material to partner brands next year.",
+      "questions": [
+        {
+          "qNum": 155,
+          "question": "What is the primary purpose of the new Cedarbrook facility?",
+          "options": [
+            "To develop weather-resistant fabric from reclaimed materials",
+            "To manufacture traditional woolen garments for overseas export",
+            "To train local fishermen in recycling damaged marine equipment",
+            "To serve as the main retail headquarters for Alder Creek Textiles"
+          ],
+          "answer": "A",
+          "tags": ["細節理解"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (A)。線索在第一段與第二段開頭：該廠將改建為再生纖維研究中心（recycled-fiber research center），並安裝設備將廢棄漁網與回收尼龍轉製成防水外套布料（waterproof jacket fabric），對應選項 (A) 的 \"weather-resistant fabric from reclaimed materials\"。干擾項陷阱：(B) 毛紡廠（Woolen Mill）與遷往海外（overseas）皆為前任業主的歷史，並非新廠用途；(C) 雖使用廢棄漁網，但並未提及訓練當地漁民；(D) 新設施是研發中心，非零售總部。"
+        },
+        {
+          "qNum": 156,
+          "question": "What is implied about Alder Creek Textiles?",
+          "options": [
+            "It previously operated the Cedarbrook Woolen Mill before moving overseas.",
+            "It received $4.2 million in public funding from Bristol city officials.",
+            "It operates manufacturing plants separate from the research center.",
+            "It plans to stop selling waterproof jackets under its own brand name."
+          ],
+          "answer": "C",
+          "tags": ["推論判斷"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (C)。須結合第一段與第三段兩個線索推論：第一段指出該公司將把舊毛紡廠改建為「再生纖維研究中心」（recycled-fiber research center），第三段執行長則表示該中心初期將先供應「Alder Creek 自家工廠」（initially supply Alder Creek's own factories），由此推論該公司在研究中心之外原本就營運著自己的製造工廠。干擾項陷阱：(A) 將業務遷往海外的是舊毛紡廠的前任業主（its previous owner），而非 Alder Creek；(B) 420 萬美元是翻修計畫金額，地方官員僅表示歡迎此案，並未提及提供公部門補助；(D) 文中提到授權給合作夥伴品牌是在供應自家工廠之後，並未表示要停止販售自有品牌防水外套。"
+        },
+        {
+          "qNum": 157,
+          "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Since then, the city has sought a buyer willing to restore the structure without altering its historic exterior.\"",
+          "options": ["[1]", "[2]", "[3]", "[4]"],
+          "answer": "B",
+          "tags": ["句子插入"],
+          "difficulty": "hard",
+          "explanation": "正確答案為 (B)。待插入句中的時間連接詞 \"Since then\"（從那時起）必須銜接前文明確的過去時間點，而 \"the structure\"（這棟建築物）則指代前文的建築物。[2] 之前提到 \"Built in 1924, the brick facility closed six years ago...\"（這棟磚造廠房於六年前關閉），\"Since then\" 精準承接「六年前關閉以來」，\"the structure\" 對應 \"the brick facility\"，並自然引出下一段 420 萬美元的翻修計畫。干擾項陷阱：[1] 前方尚未出現過去關閉的時間點，\"Since then\" 無所指；[3] 前方已進入未來的設備安裝計畫，時間順序不合；[4] 前方已描述地方官員歡迎這項新專案，若接「一直在尋找買家」會造成前後矛盾。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s6",
+      "part": 7,
+      "instruction": "Questions 158–160 refer to the following e-mail.",
+      "passage": "To: All Editorial Staff\nFrom: Martin Kowalski, Managing Editor\nDate: March 4\nSubject: Updated Citation Style for Spring Titles\n\nStarting with manuscripts entering copyediting on March 16, Meridian Press will adopt the ninth edition of the Academic Reference Guide. Projects already in final page layout do not need to be converted, as reformatting footnotes at that stage would delay our print schedule.\n\nPlease note that the revised manual requires authors to list digital archive links whenever an online source is cited. Editors should also flag any tables that carry footnotes longer than forty words so our design team can adjust column widths early.\n\nA summary of the main rule changes has been posted on the editorial intranet. If you have questions about how the new rules apply to a specific book, please attend the brief review session in Room 3B on March 11 at 2:00 P.M.",
+      "questions": [
+        {
+          "qNum": 158,
+          "question": "Which manuscripts are exempt from the new citation guidelines?",
+          "options": [
+            "Books that will enter the copyediting stage on March 16",
+            "Titles that have reached the final page-layout stage",
+            "Manuscripts that rely mainly on digital archive sources",
+            "Spring titles whose footnotes are shorter than forty words"
+          ],
+          "answer": "B",
+          "tags": ["細節理解"],
+          "difficulty": "easy",
+          "explanation": "正確答案為 (B)。線索在第一段第二句：\"Projects already in final page layout do not need to be converted\"（已進入最終排版階段的專案不需轉換），同義改寫為選項 (B)。干擾項陷阱：(A) 3 月 16 日起進入文字編輯（copyediting）的手稿正是必須採用新規範的對象；(C) 引用線上來源時須附上數位典藏連結，並非豁免條件；(D) 超過四十字的表格註腳須標記給設計團隊，少於四十字的手稿仍須遵守新引用格式。"
+        },
+        {
+          "qNum": 159,
+          "question": "The word \"carry\" in the second paragraph is closest in meaning to",
+          "options": [
+            "transport",
+            "support",
+            "approve",
+            "include"
+          ],
+          "answer": "D",
+          "tags": ["字意推敲"],
+          "difficulty": "hard",
+          "explanation": "正確答案為 (D)。第二段第二句 \"flag any tables that carry footnotes longer than forty words\" 中，主詞為 tables（表格），受詞為 footnotes（註腳），因此 \"carry\" 在此並非字典第一義「搬運、攜帶」，而是「包含、附有」之意，與 (D) include 最接近。干擾項陷阱：(A) transport（運送，接近第一義）、(B) support（支撐、支持）、(C) approve（核准）均無法合理描述表格與註腳之間的關係。"
+        },
+        {
+          "qNum": 160,
+          "question": "What is implied about the review session on March 11?",
+          "options": [
+            "Attendance is optional and occurs before the change begins.",
+            "All editorial staff must attend to receive the printed guide.",
+            "Design team members will demonstrate how to resize table columns.",
+            "Editors will convert final page layouts during the afternoon meeting."
+          ],
+          "answer": "A",
+          "tags": ["推論判斷"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (A)。須結合第一段與第三段兩個線索：第三段寫道「若對新規範如何套用於特定書籍有疑問，請參加 3 月 11 日的說明會」（If you have questions..., please attend），表示並非強制參加；而第一段明訂新規範自 3 月 16 日起實施，故 3 月 11 日的會議在變更生效前舉行。干擾項陷阱：(B) 變更摘要已張貼於內部網路，且會議僅供有疑問者參加，並非全體必到領取紙本手冊；(C) 調整欄寬是設計團隊收到標記後的工作，文中未說設計團隊會於會中示範；(D) 已在最終排版階段的書稿無須轉換。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s7",
+      "part": 7,
+      "instruction": "Questions 161–163 refer to the following notice.",
+      "passage": "SolBright Residential Solar — Annual Maintenance Notice\n\nTo keep rooftop solar arrays operating at peak output, SolBright recommends a professional cleaning and wiring check every twelve months. Our Standard Tune-Up package costs $180 for systems with up to 20 panels and includes panel washing, inverter diagnostics, and a written efficiency report. Homes with more than 20 panels are billed an additional $8 per extra panel.\n\nHomeowners who schedule an appointment before April 30 receive a $30 seasonal credit, provided the service visit is completed by May 15. Please note that technicians cannot perform roof inspections during heavy rain or winds exceeding 35 kilometers per hour; weather-related postponements are rescheduled at no fee and retain any promotional credit.\n\nBook online at solbrightcare.com or call 555-0192 Monday through Friday, 8:00 A.M. to 5:00 P.M.",
+      "questions": [
+        {
+          "qNum": 161,
+          "question": "What is included in the Standard Tune-Up package?",
+          "options": [
+            "Replacement of damaged rooftop wiring at no additional charge",
+            "Emergency weekend visits during severe spring weather events",
+            "Panel cleaning, inverter testing, and an efficiency summary",
+            "Unlimited solar panel maintenance for any size of rooftop array"
+          ],
+          "answer": "C",
+          "tags": ["細節理解"],
+          "difficulty": "easy",
+          "explanation": "正確答案為 (C)。線索在第一段第二句：\"includes panel washing, inverter diagnostics, and a written efficiency report\"（包含太陽能板清洗、變流器檢測與書面效能報告），同義改寫為選項 (C)。干擾項陷阱：(A) 第一句僅提到建議進行線路檢查（wiring check），並未包含免費更換受損線路；(B) 公告說明大雨或強風時技師無法上屋頂檢修，且電話服務僅限週一至週五；(D) 標準方案僅涵蓋 20 片以內的太陽能板，超過部分每片加收 8 美元。"
+        },
+        {
+          "qNum": 162,
+          "question": "How much would a homeowner with 25 panels pay if the appointment is booked on April 20 and completed on May 10?",
+          "options": ["$190", "$200", "$220", "$250"],
+          "answer": "A",
+          "tags": ["金額計算"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (A)。須結合第一段與第二段的計費條件計算：20 片以內基本費為 180 美元，25 片超出 5 片，每片加收 8 美元（5 × $8 = $40），小計 220 美元；又因於 4 月 30 日前預約（4 月 20 日）且於 5 月 15 日前完成（5 月 10 日），符合 30 美元季節折抵（seasonal credit），最終金額為 $220 - $30 = $190。干擾項陷阱：(B) 誤算片數或折抵金額；(C) 漏扣 30 美元季節折抵；(D) 將 30 美元折抵誤加而非扣除。"
+        },
+        {
+          "qNum": 163,
+          "question": "What is implied about a customer who books on April 25 for a May 14 visit that is delayed to May 18 due to heavy rain?",
+          "options": [
+            "The customer will forfeit the $30 credit because the visit occurs after May 15.",
+            "The technicians will complete only the inverter diagnostics on May 14.",
+            "The customer must pay a rescheduling fee to keep the promotional rate.",
+            "The customer will still receive the $30 credit at no extra fee."
+          ],
+          "answer": "D",
+          "tags": ["推論判斷"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (D)。須結合第二段兩個線索：客戶於 4 月 25 日預約 5 月 14 日的服務，原本完全符合「4 月 30 日前預約、5 月 15 日前完工」的 30 美元折抵條件；接著公告明確指出，因天候因素延期可免費改期且保留所有促銷折抵（weather-related postponements are rescheduled at no fee and retain any promotional credit）。因此即便改至 5 月 18 日，客戶仍享有 30 美元折抵且不須付改期費。干擾項陷阱：(A) 忽略了天候延期可保留優惠的例外規定；(B) 文中未提及會於 5 月 14 日拆分項目先行檢測；(C) 公告明言天候改期不收費用（at no fee）。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s8",
+      "part": 7,
+      "instruction": "Questions 164–167 refer to the following online chat discussion.",
+      "passage": "Nadia Chen (10:04 A.M.): The ceramic sculptures for Gallery 4 just cleared customs and should reach our loading dock by 1:00 P.M.\nDevon Brooks (10:06 A.M.): Great. My crew finished repainting the display pedestals yesterday, so we're ready as soon as the crates arrive.\nPriya Nair (10:08 A.M.): Hold on—has anyone checked the overhead track lights in Gallery 4? Two dimmers were flickering during Friday's walkthrough.\nOwen Sato (10:11 A.M.): I replaced both faulty dimmer switches this morning. The circuits are steady now, though I still need to aim the spotlights after the sculptures are placed.\nNadia Chen (10:13 A.M.): Good catch, Priya. Owen, could we wait to record the audio-guide numbers until the final layout is set?\nOwen Sato (10:15 A.M.): Sure thing. That way we won't have to redo the numbering if Devon moves any pedestals around.",
+      "questions": [
+        {
+          "qNum": 164,
+          "question": "What happened to the ceramic sculptures earlier today?",
+          "options": [
+            "They were unpacked on the loading dock by Devon's crew.",
+            "They passed through customs inspection.",
+            "They were placed on newly painted pedestals in Gallery 4.",
+            "They were assigned final numbers for the museum audio guide."
+          ],
+          "answer": "B",
+          "tags": ["細節理解"],
+          "difficulty": "easy",
+          "explanation": "正確答案為 (B)。線索在 10:04 A.M. Nadia Chen 的訊息：\"The ceramic sculptures for Gallery 4 just cleared customs\"（四號展廳的陶瓷雕塑剛通過海關查驗），同義改寫為選項 (B)。干擾項陷阱：(A) 貨箱預計下午一點才抵達裝卸碼頭，尚未拆箱；(C) 展示台昨天才漆好，雕塑要等貨箱到達後才會擺放；(D) 語音導覽編號已決定延後至最終擺設確定後才錄製。"
+        },
+        {
+          "qNum": 165,
+          "question": "At 10:15 A.M., what does Mr. Sato mean when he writes, \"Sure thing\"?",
+          "options": [
+            "He confirms that the overhead dimmer switches have been repaired.",
+            "He offers to help Mr. Brooks unload the crates at 1:00 P.M.",
+            "He agrees to delay recording the audio-guide numbers.",
+            "He promises to adjust the spotlights before the crates arrive."
+          ],
+          "answer": "C",
+          "tags": ["話語意圖"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (C)。線索在 10:13 A.M. Nadia Chen 詢問 Owen：\"could we wait to record the audio-guide numbers until the final layout is set?\"（我們可以等最終配置確定後再錄製語音導覽編號嗎？），Owen 在 10:15 A.M. 回覆 \"Sure thing\" 並補充理由「這樣若 Devon 移動展示台就不用重編」，表示他同意延後錄製導覽編號。干擾項陷阱：(A) 調光開關已修好是他在 10:11 A.M. 提過的事項；(B) 對話中並未提議協助卸貨；(D) 他在 10:11 A.M. 明說調整聚光燈角度必須等雕塑擺放完成之後，而非貨箱到達前。"
+        },
+        {
+          "qNum": 166,
+          "question": "Which task must be completed before Mr. Sato aims the spotlights?",
+          "options": [
+            "Mr. Brooks's team must position the sculptures.",
+            "Ms. Nair must complete another Friday walkthrough.",
+            "Mr. Brooks's crew must finish repainting the pedestals.",
+            "Ms. Chen must record the final audio-guide numbers."
+          ],
+          "answer": "A",
+          "tags": ["跨訊息整合"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (A)。須整合不同人的訊息：Owen Sato（10:11 A.M.）表示「我仍須等雕塑擺放好之後才能調整聚光燈角度」（after the sculptures are placed）；而 Devon Brooks（10:06 A.M.）說明他的團隊已經準備好在貨箱一抵達時進行擺設（ready as soon as the crates arrive），且 Owen（10:15 A.M.）也提及移動展示台的是 Devon。因此 Mr. Brooks 的團隊必須先將雕塑定位。干擾項陷阱：(B) 週五的場勘已經過去，文中未安排再一次場勘；(C) 重漆展示台已於昨天完工（finished repainting... yesterday）；(D) 語音導覽編號是由 Owen 負責且在最終配置確定後才錄製，並非調整聚光燈的前置條件。"
+        },
+        {
+          "qNum": 167,
+          "question": "Why did Ms. Nair bring up the track lights at 10:08 A.M.?",
+          "options": [
+            "She noticed that the newly installed dimmer switches were still flickering.",
+            "She did not know that Mr. Sato had already repaired the faulty dimmers.",
+            "She wanted Mr. Brooks's crew to replace the overhead bulbs before 1:00 P.M.",
+            "She believed the spotlights should be aimed before repainting the pedestals."
+          ],
+          "answer": "B",
+          "tags": ["推論判斷"],
+          "difficulty": "hard",
+          "explanation": "正確答案為 (B)。須整合 Priya（10:08 A.M.）與 Owen（10:11 A.M.）的對話：Priya 提醒大家週五場勘時有兩個調光器在閃爍，並詢問「有人檢查過軌道燈了嗎？」，隨即 Owen 回覆「我今早已經換掉兩個故障的調光開關，線路現在穩定了」。由此推論，Priya 提出此事是因為她不知道 Owen 當天早上已經修好故障調光器。干擾項陷阱：(A) 她說的是上週五場勘的狀況，而非新開關仍在閃爍；(C) 故障的是調光開關（dimmers），且負責的是 Owen 而非 Devon 的團隊；(D) 展示台昨天就已漆完，與她的提問無關。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s9",
+      "part": 7,
+      "instruction": "Questions 168–171 refer to the following article.",
+      "passage": "City Launches Electric Barge Route for Urban Deliveries\n\nAMSTERDAM — Municipal transport officials unveiled a zero-emission freight service yesterday using battery-powered barges to move wholesale groceries along the central canal ring. [1] Operated by logistics firm CanalLink, two shallow-draft vessels now make three daily round trips between the western port depot and four inner-city transfer piers. [2]\n\nFrom those piers, local couriers load the crates onto electric cargo bicycles for final delivery to neighborhood restaurants and grocers. [3] City planners estimate the initiative will remove roughly 120 diesel delivery vans from historic cobblestone streets each week, cutting both exhaust emissions and road wear. [4]\n\nBecause charging docks at the western depot take two hours to replenish a barge battery, CanalLink plans to add a third vessel in September so service can expand to evening hours without interrupting daytime runs.",
+      "questions": [
+        {
+          "qNum": 168,
+          "question": "What is the main subject of the article?",
+          "options": [
+            "A ban on diesel delivery vans across all regional highways",
+            "A repair program for damaged cobblestone streets in the city center",
+            "A municipal subsidy for neighborhood restaurants to buy cargo bikes",
+            "A low-emission waterway freight system for city deliveries"
+          ],
+          "answer": "D",
+          "tags": ["主旨大意"],
+          "difficulty": "easy",
+          "explanation": "正確答案為 (D)。全文標題與第一段開頭即點明主旨：市政府推出零排放水運貨運服務，利用電動駁船沿著運河運送批發食品雜貨至市中心配送點，同義改寫為選項 (D)。干擾項陷阱：(A) 文中僅預估能減少每週約 120 輛柴油貨車駛入歷史街道，並非全區高速公路禁令；(B) 減少道路磨損（road wear）是附帶效益，非道路修繕計畫；(C) 電動貨運腳踏車是由當地快遞員操作，文中未提及補助餐廳購車。"
+        },
+        {
+          "qNum": 169,
+          "question": "According to the article, what happens to grocery crates at the transfer piers?",
+          "options": [
+            "Couriers move them onto electric bikes for local drop-offs.",
+            "Port workers inspect them before loading them onto barges.",
+            "Restaurant owners pick them up directly using diesel delivery vans.",
+            "CanalLink staff store them overnight while barge batteries recharge."
+          ],
+          "answer": "A",
+          "tags": ["細節理解"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (A)。線索在第二段第一句：\"From those piers, local couriers load the crates onto electric cargo bicycles for final delivery to neighborhood restaurants and grocers.\"（當地快遞員在轉運碼頭將貨箱裝上電動貨運腳踏車，進行最後一哩配送），對應選項 (A)。干擾項陷阱：(B) 裝上駁船是在西港倉儲站（western port depot）而非轉運碼頭，且文中未提檢驗流程；(C) 並未由餐廳老闆開柴油貨車自取；(D) 駁船電池充電是在西港倉儲站進行，且僅需兩小時，並非在轉運碼頭過夜存放貨物。"
+        },
+        {
+          "qNum": 170,
+          "question": "What is implied about CanalLink's current fleet of barges?",
+          "options": [
+            "Its batteries can be recharged at any of the four inner-city transfer piers.",
+            "It lacks the capacity to run evening trips alongside daytime routes.",
+            "It will stop operating during daytime hours once the third barge arrives.",
+            "Its two existing barges will be retired from service in September."
+          ],
+          "answer": "B",
+          "tags": ["推論判斷"],
+          "difficulty": "hard",
+          "explanation": "正確答案為 (B)。須結合第一段與第三段兩個線索：目前船隊僅有兩艘船每日執行三次往返（two shallow-draft vessels now make three daily round trips），而第三段指出由於西港站充電需時兩小時，公司計畫在九月新增第三艘船「才能在不中斷日間班次的情況下將服務擴展至夜間時段」（so service can expand to evening hours without interrupting daytime runs）。由此推論，現有兩艘船的運能不足以同時負擔日間與夜間班次。干擾項陷阱：(A) 充電座位於西港倉儲站（western depot），非市中心四座轉運碼頭；(C) 新增第三艘船的目的正是不中斷日間營運，並非停駛日間班次；(D) 是「新增（add）」第三艘船，而非汰除現有兩艘。"
+        },
+        {
+          "qNum": 171,
+          "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"This two-stage handover allows heavy shipments to reach narrow alleys where full-sized trucks cannot maneuver.\"",
+          "options": ["[1]", "[2]", "[3]", "[4]"],
+          "answer": "C",
+          "tags": ["句子插入"],
+          "difficulty": "hard",
+          "explanation": "正確答案為 (C)。待插入句中的指示詞 \"This two-stage handover\"（這個兩階段交接模式）必須緊接在兩個階段都交代完畢之後：第一段後半說明第一階段（駁船從西港送至四座市中心轉運碼頭），第二段第一句接著說明第二階段（當地快遞員於碼頭將貨箱轉載至電動貨運腳踏車配送至餐廳與雜貨店）。因此放在 [3] 最為精準，並順暢銜接下一句「減少柴油貨車行駛於歷史鵝卵石街道」的效益說明。干擾項陷阱：[1] 尚未提及任何階段的交接流程；[2] 僅介紹完駁船階段，第二階段的腳踏車接駁尚未出現；[4] 前句已轉入城市規劃師對排氣與道路磨損的估算，再回頭指稱 \"This two-stage handover\" 會打斷邏輯連貫性。"
+        }
+      ]
+    },
+    {
+      "groupId": "p7_s10",
+      "part": 7,
+      "instruction": "Questions 172–175 refer to the following schedule.",
+      "passage": "Harborview Safety Institute — June Workplace Certification Schedule\n\nCourse Code | Course Title | Date | Duration | Standard Fee\nWS-101 | Basic First Aid | June 4 | 4 hours | $95\nWS-104 | Fire Extinguisher Lab | June 9 | 3 hours | $110\nWS-202 | Ergonomic Assessment | June 12 | 5 hours | $140\nWS-215 | Hazardous Spill Response | June 18 | 6 hours | $185\n\nAll sessions begin at 9:00 A.M. at our Bayside Training Annex. Registration closes five business days prior to each workshop date; walk-in enrollment is not accepted.\n\nCompanies enrolling three or more employees in the same course receive a 10 percent discount on the total tuition. For WS-104 and WS-215, participants must wear closed-toe boots and bring a photo ID; safety goggles and gloves are supplied on site. A digital certificate is emailed within two business days after course completion.",
+      "questions": [
+        {
+          "qNum": 172,
+          "question": "For which workshop must attendees bring closed-toe boots?",
+          "options": [
+            "Fire Extinguisher Lab",
+            "Basic First Aid",
+            "Ergonomic Assessment",
+            "Bayside Training Orientation"
+          ],
+          "answer": "A",
+          "tags": ["圖表整合"],
+          "difficulty": "easy",
+          "explanation": "正確答案為 (A)。須同時對照文字說明與表格：第二段文字指出參加 WS-104 與 WS-215 的學員必須穿著包頭靴（closed-toe boots）；回頭查閱表格，WS-104 對應的課程名稱為 Fire Extinguisher Lab。干擾項陷阱：(B) Basic First Aid 為 WS-101，無此規定；(C) Ergonomic Assessment 為 WS-202，無此規定；(D) Bayside Training Annex 是上課地點名稱，並非課程名稱。"
+        },
+        {
+          "qNum": 173,
+          "question": "How much will a company pay in total to enroll four employees in Ergonomic Assessment?",
+          "options": ["$378", "$420", "$496", "$504"],
+          "answer": "D",
+          "tags": ["金額計算", "圖表整合"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (D)。須結合表格費用與文字折扣條件計算：查表得知 Ergonomic Assessment（WS-202）標準費用為每人 140 美元，4 名員工原價為 4 × $140 = $560；文字說明指出同一課程報名 3 名以上員工享總學費九折（10 percent discount），故總額為 $560 × 0.9 = $504。干擾項陷阱：(A) 誤以 3 名員工計算九折（3 × $140 × 0.9）；(B) 誤以 3 名員工計算原價（3 × $140）；(C) 折扣計算錯誤（誤將折扣當作固定金額扣除）。"
+        },
+        {
+          "qNum": 174,
+          "question": "At what time does the Fire Extinguisher Lab session end?",
+          "options": ["10:00 A.M.", "11:00 A.M.", "12:00 P.M.", "12:30 P.M."],
+          "answer": "C",
+          "tags": ["時間推算", "圖表整合"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (C)。須結合文字與表格：第一段文字說明所有課程皆於上午 9:00 開始（All sessions begin at 9:00 A.M.），表格則顯示 Fire Extinguisher Lab（WS-104）的課程時長（Duration）為 3 小時，因此結束時間為中午 12:00（12:00 P.M.）。干擾項陷阱：(A)、(B)、(D) 均與 9:00 A.M. 加上 3 小時的正確推算結果不符。"
+        },
+        {
+          "qNum": 175,
+          "question": "What is implied about participants enrolled in Hazardous Spill Response?",
+          "options": [
+            "They must purchase their own protective gloves before June 18.",
+            "They do not need to bring their own safety goggles.",
+            "They can register at the Bayside Training Annex on June 18.",
+            "They will receive a printed certificate immediately after class."
+          ],
+          "answer": "B",
+          "tags": ["推論判斷", "圖表整合"],
+          "difficulty": "medium",
+          "explanation": "正確答案為 (B)。須結合表格與文字推論：查表得知 Hazardous Spill Response 的課程代碼為 WS-215；文字第二段說明參加 WS-104 與 WS-215 時，護目鏡與手套將由現場提供（safety goggles and gloves are supplied on site），由此推論學員不需自備護目鏡。干擾項陷阱：(A) 手套同樣由現場提供，不需自行購買；(C) 第一段文字明言各課程於開課前五個工作天截止報名，不接受現場報名（walk-in enrollment is not accepted）；(D) 結業後兩個工作天內是以電子郵件寄發數位證書（digital certificate），而非下課當場領取紙本證書。"
+        }
+      ]
+    }
+  ]
+}
