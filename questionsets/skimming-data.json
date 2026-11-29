@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "skim_001",
+      "title": "東翼大廳整修與員工研討會改期公告",
+      "category": "設施維護",
+      "genre": "內部公告",
+      "difficulty": 650,
+      "targetSeconds": 55,
+      "targetWords": ["renovation", "wing", "accommodate", "maintain", "reserve", "roof", "electricity", "post", "confirm"],
+      "passage": "NOTICE TO ALL HEADQUARTERS STAFF\nDate: Monday, October 12, 2026\n\nStarting next Monday, October 19, the east wing lobby and main auditorium will close for a two-week renovation. Contractors will waterproof the flat roof and inspect the backup electricity system to maintain building safety standards.\n\nBecause the auditorium cannot accommodate large groups during this period, the annual workplace safety seminar has been moved from Wednesday, October 21, to Wednesday, October 28. It will now take place in Conference Room 4B. Department managers should reserve seats for their teams through the staff portal and confirm attendance by Friday, October 16, at 5:00 P.M.\n\nUpdated floor maps will be posted near every elevator by Thursday afternoon. Please contact Facilities Director Hannah Wu at extension 4102 if your team needs temporary storage space while crews work nearby.",
+      "passageZh": "致全體總部員工公告\n日期：2026 年 10 月 12 日（週一）\n\n自下週一（10 月 19 日）起，東翼大廳與主禮堂將因進行為期兩週的整修工程而關閉。承包商將進行平屋頂防水工程，並檢修備用電力系統，以維持大樓安全標準。\n\n由於施工期間主禮堂無法容納大型團體，年度職場安全研討會將由 10 月 21 日（週三）改至 10 月 28 日（週三）舉行，地點改為 4B 會議室。各部門主管請於 10 月 16 日（週五）下午 5 點前透過員工入口網站為團隊預留座位並確認出席人數。\n\n更新後的樓層平面圖將於週四下午前張貼於各電梯旁。若施工人員在附近作業期間您的團隊需要臨時儲物空間，請撥分機 4102 聯繫設施總監 Hannah Wu。",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "What is the main purpose of the notice?",
+          "options": [
+            "To announce building repairs and a rescheduled seminar",
+            "To explain how managers can request temporary storage space",
+            "To introduce updated elevator maps for the east wing lobby",
+            "To remind staff to inspect backup electricity equipment soon"
+          ],
+          "answer": "A",
+          "evidenceQuote": "the east wing lobby and main auditorium will close for a two-week renovation",
+          "explanation": "公告主軸為東翼大廳與主禮堂關閉整修兩週，以及因此將安全研討會改期換場地，故選 (A)。(B) 臨時儲物空間僅為末段附帶提醒，非主旨；(C) 張貼樓層平面圖僅為輔助措施；(D) 檢修備用電力是承包商的工作，不是提醒員工去做。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "By when must department managers confirm their teams' seminar attendance?",
+          "options": [
+            "Thursday, October 15, in the afternoon",
+            "Monday, October 19, at the start of repairs",
+            "Friday, October 16, at 5:00 P.M.",
+            "Wednesday, October 21, before the original date"
+          ],
+          "answer": "C",
+          "evidenceQuote": "Department managers should reserve seats for their teams through the staff portal and confirm attendance by Friday, October 16, at 5:00 P.M.",
+          "explanation": "原文明確寫明各部門主管須於 10 月 16 日（週五）下午 5 點前確認出席，故選 (C)。(A) 週四下午是張貼樓層平面圖的時間；(B) 10 月 19 日是整修開工日；(D) 10 月 21 日是研討會原本日期，皆為文中其他日期干擾。"
+        },
+        {
+          "qNum": 3,
+          "type": "paraphrase",
+          "question": "Why has the workplace safety seminar been moved to October 28?",
+          "options": [
+            "Hannah Wu needs extra time to inspect the roof.",
+            "The original venue cannot hold large groups during repairs.",
+            "Conference Room 4B is already booked on October 21.",
+            "The staff portal will close for two weeks of maintenance."
+          ],
+          "answer": "B",
+          "evidenceQuote": "Because the auditorium cannot accommodate large groups during this period, the annual workplace safety seminar has been moved from Wednesday, October 21, to Wednesday, October 28.",
+          "explanation": "原文指出施工期間主禮堂無法容納大型團體（cannot accommodate large groups），選項 (B) 改寫為 cannot hold large groups during repairs，故選 (B)。(A) 屋頂防水是由承包商負責，非 Hannah Wu；(C) 文中未提 4B 會議室在 10 月 21 日已被預訂；(D) 關閉兩週的是東翼大廳與主禮堂，不是員工入口網站。"
+        }
+      ]
+    },
+    {
+      "id": "skim_002",
+      "title": "第三季預算審查與差旅報銷截止提醒",
+      "category": "財務預算",
+      "genre": "內部 Email",
+      "difficulty": 680,
+      "targetSeconds": 55,
+      "targetWords": ["quarter", "quarterly", "reimburse", "reimbursement", "invoice", "submit", "account", "board", "address", "minute"],
+      "passage": "From: Kenji Sato <ksato@harborline.com>\nTo: Regional Sales Managers\nSubject: Third-Quarter Expense Deadlines & Budget Review\n\nHi everyone,\n\nAs we wrap up the third quarter, please make sure your teams submit all outstanding travel receipts by Wednesday, September 30. Finance can only reimburse approved expenses that include original documentation and a completed reimbursement form. Any vendor invoice received after Friday, October 2, will be processed in the next billing cycle.\n\nOur quarterly budget review is set for Tuesday, October 6, at 10:00 A.M. During the session, we will address rising shipping costs across our major corporate accounts before presenting our forecast to the board of directors on Monday, October 12. I will share the meeting minutes from last month's finance call by tomorrow morning so everyone can review the action items in advance.\n\nBest regards,\nKenji",
+      "passageZh": "寄件者：Kenji Sato <ksato@harborline.com>\n收件者：區域業務經理\n主旨：第三季費用截止日與預算審查\n\n大家好：\n\n隨著第三季接近尾聲，請務必確認各團隊於 9 月 30 日（週三）前提交所有尚未核銷的差旅收據。財務部僅能報銷附有正本憑證與完整報銷申請單的經核准費用。凡於 10 月 2 日（週五）之後才收到的廠商請款單，將順延至下一個帳務週期處理。\n\n我們的每季預算審查訂於 10 月 6 日（週二）上午 10 點舉行。會議中我們將先處理幾個主要企業客戶運費上漲的問題，再於 10 月 12 日（週一）向董事會簡報財務預測。我會在明天早上前寄出上個月財務會議的會議紀錄，方便大家事先檢視待辦事項。\n\n祝好\nKenji",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "Why did Mr. Sato write this e-mail?",
+          "options": [
+            "To ask regional managers to revise last month's meeting minutes",
+            "To share Q3 billing deadlines and an upcoming budget review",
+            "To announce a new reimbursement policy approved by the board",
+            "To explain why several third-quarter vendor invoices were delayed"
+          ],
+          "answer": "B",
+          "evidenceQuote": "As we wrap up the third quarter, please make sure your teams submit all outstanding travel receipts by Wednesday, September 30.",
+          "explanation": "主旨與兩段內容分別提醒第三季報銷／請款截止日，以及 10 月 6 日的每季預算審查，故選 (B)。(A) Kenji 是要寄出上月會議紀錄供預覽，而非請主管修改；(C) 董事會是在 10 月 12 日聽取財務預測簡報，並非核准新報銷政策；(D) 文中未提及廠商請款單延誤。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "What happens to a vendor invoice received on Monday, October 5?",
+          "options": [
+            "It is reviewed directly at the October 6 budget meeting.",
+            "It must be returned with original travel documentation.",
+            "It requires extra approval from the board of directors.",
+            "It is handled during the following billing cycle."
+          ],
+          "answer": "D",
+          "evidenceQuote": "Any vendor invoice received after Friday, October 2, will be processed in the next billing cycle.",
+          "explanation": "10 月 5 日晚於截止日 10 月 2 日，依規定將順延至下一個帳務週期處理（processed in the next billing cycle），故選 (D)。(A) 10 月 6 日會議討論的是運費上漲與預測，不是審查逾期請款單；(B) 正本差旅憑證是員工報銷規定；(C) 文中未提及須經董事會額外核准。"
+        },
+        {
+          "qNum": 3,
+          "type": "paraphrase",
+          "question": "What will be discussed at the Tuesday, October 6 session?",
+          "options": [
+            "Higher delivery expenses for major business clients",
+            "New travel reimbursement forms for regional sales staff",
+            "Updated shipping deadlines for third-quarter vendor orders",
+            "Action items assigned by the board on October 12"
+          ],
+          "answer": "A",
+          "evidenceQuote": "During the session, we will address rising shipping costs across our major corporate accounts",
+          "explanation": "熟詞僻義與同義替換：address（處理問題）、rising shipping costs（higher delivery expenses）、major corporate accounts（major business clients，企業客戶而非帳號），故選 (A)。(B) 報銷單並非該會議議題；(C) 10 月 2 日是廠商請款截止日而非出貨日；(D) 10 月 12 日是未來才要向董事會簡報，並非董事會已指派的事項。"
+        }
+      ]
+    },
+    {
+      "id": "skim_003",
+      "title": "瑕疵商品退款與跨國補寄回覆函",
+      "category": "物流採購",
+      "genre": "客戶書信",
+      "difficulty": 700,
+      "targetSeconds": 60,
+      "targetWords": ["merchandise", "issue", "deeply", "supplier", "negotiate", "typically", "customs declaration", "fill out", "load", "assistance"],
+      "passage": "Dear Ms. Delgado,\n\nThank you for contacting Northstar Home Goods in Taipei regarding Order #88412. We deeply regret that three ceramic lamps in your overseas shipment arrived damaged. Our quality team has already notified our packaging supplier and is negotiating stricter protective wrapping standards for fragile exports.\n\nBecause you reported the defective merchandise within fourteen days of delivery, our billing department will issue a full refund to your original payment method within five business days. Express international replacements typically arrive within four business days, and our warehouse crew will load your replacement carton onto tomorrow morning's air-freight dispatch at no extra charge.\n\nSince your branch office is located in Vancouver, please fill out the enclosed customs declaration form and attach it to the return label if you decide to ship back the damaged lamps. Should you need further assistance, please reply directly to this message.\n\nSincerely,\nDaniel Park, Customer Care Lead",
+      "passageZh": "親愛的 Delgado 女士：\n\n感謝您就訂單編號 #88412 聯繫台北 Northstar Home Goods。對於您海外貨件中有三盞陶瓷燈在運送途中受損，我們深感抱歉。我們的品管團隊已通知包材供應商，目前正針對易碎出口商品協商更嚴格的防撞包裝標準。\n\n由於您在到貨後十四天內即通報瑕疵商品，帳務部門將於五個工作天內把全額款項退回您原本的付款方式。國際快捷補寄通常會在四個工作天內送達，我們的倉庫人員將於明早免費把您的補寄紙箱裝上空運班次寄出。\n\n因您的分公司位於溫哥華，若您決定寄回受損燈具，請填寫隨函附上的海關申報單並貼在退貨標籤旁。若您需要進一步協助，請直接回覆此封訊息。\n\n誠摯地\nDaniel Park，客服組長",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "What is the main purpose of Mr. Park's letter?",
+          "options": [
+            "To request customs paperwork before shipping a new order",
+            "To explain new packaging fees for overseas ceramic exports",
+            "To resolve a damaged overseas order via refund and replacement",
+            "To notify Vancouver branches of a four-day air-freight delay"
+          ],
+          "answer": "C",
+          "evidenceQuote": "We deeply regret that three ceramic lamps in your overseas shipment arrived damaged.",
+          "explanation": "全信針對海外訂單 #88412 燈具受損致歉，並說明退款與免費空運補寄安排，故選 (C)。(A) 海關申報單僅用於若客戶選擇寄回受損燈具時，並非補寄前置條件；(B) 補寄完全免費（at no extra charge），未提加收包裝費；(D) 四個工作天是標準國際快捷送達時間，不是班次延誤。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "How soon will the billing department issue Ms. Delgado's full refund?",
+          "options": [
+            "Within five business days",
+            "Within four business days",
+            "Within fourteen calendar days",
+            "By tomorrow morning's dispatch"
+          ],
+          "answer": "A",
+          "evidenceQuote": "our billing department will issue a full refund to your original payment method within five business days.",
+          "explanation": "原文明確寫出帳務部門將於五個工作天內核發全額退款，故選 (A)。(B) 四個工作天是國際快捷補寄送達時間；(C) 十四天是到貨後通報瑕疵的期限；(D) 明早空運班次是寄出補寄包裹的時間，皆為文中其他數字干擾。"
+        },
+        {
+          "qNum": 3,
+          "type": "paraphrase",
+          "question": "What is Northstar Home Goods doing to prevent similar shipping damage?",
+          "options": [
+            "Switching its Vancouver shipments from air freight to express trucks",
+            "Asking customers to return all damaged boxes to the Taipei warehouse",
+            "Negotiating stronger protective wrapping with its packaging vendor",
+            "Requiring billing staff to inspect every ceramic lamp before dispatch"
+          ],
+          "answer": "C",
+          "evidenceQuote": "Our quality team has already notified our packaging supplier and is negotiating stricter protective wrapping standards for fragile exports.",
+          "explanation": "同義替換：packaging supplier＝packaging vendor，negotiating stricter protective wrapping standards＝strengthen protection，fragile exports＝fragile goods，故選 (C)。(A) 文中是用空運補寄，未提改卡車；(B) 寄回受損燈具為選項（if you decide），並非防範措施；(D) 負責包裝標準的是品管團隊，不是帳務部門。"
+        }
+      ]
+    },
+    {
+      "id": "skim_004",
+      "title": "班機濃霧延誤改降與差旅行程協調",
+      "category": "旅遊差勤",
+      "genre": "即時通訊對話",
+      "difficulty": 660,
+      "targetSeconds": 70,
+      "targetWords": ["delay", "board", "itinerary", "accommodation", "reservation", "confirm", "schedule", "rack"],
+      "passage": "Maya Lin (2:14 P.M.): Quick update—heavy fog caused a major delay and forced our airline to land in Fukuoka instead of Osaka. We are waiting at Gate 12 before we can board a transfer coach.\nOwen Cho (2:16 P.M.): Thanks for letting me know. Does that mean you'll miss tonight's 7:00 P.M. client dinner?\nMaya Lin (2:18 P.M.): Unfortunately, yes. Could you call the Harbor View Hotel to confirm our late check-in? Our hotel accommodation is under my name, and I don't want them to cancel the reservation.\nOwen Cho (2:20 P.M.): On it. I'll also e-mail the client to move tomorrow's kick-off meeting from 9:00 A.M. to 11:00 A.M. and send you a revised travel itinerary tonight.\nMaya Lin (2:22 P.M.): Lifesaver! Also, the printed product brochures I left on the brochure rack next to my desk—could you bring ten copies to the rescheduled kick-off meeting?\nOwen Cho (2:23 P.M.): Already packed them in my briefcase.",
+      "passageZh": "Maya Lin（下午 2:14）：快速回報一下——濃霧造成嚴重延誤，迫使航空公司改降福岡而不是大阪。我們正在 12 號登機門等著搭接駁巴士。\nOwen Cho（下午 2:16）：謝謝你通知我。那代表你今晚會趕不上晚上 7 點的客戶晚宴嗎？\nMaya Lin（下午 2:18）：很遺憾，是的。你可以幫我打給海景飯店確認延遲入住嗎？我們的飯店住宿是用我的名字訂的，我不想他們把預訂取消。\nOwen Cho（下午 2:20）：馬上處理。我也會寄信給客戶把明早的啟動會議從 9 點改到 11 點，今晚再把更新後的差旅行程表寄給你。\nMaya Lin（下午 2:22）：救星！另外我放在我辦公桌旁展示架上的紙本產品手冊——你明天改期後的啟動會議能帶十份過去嗎？\nOwen Cho（下午 2:23）：我已經裝進公事包裡了。",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "Why did Ms. Lin message Mr. Cho at 2:14 P.M.?",
+          "options": [
+            "To ask him to attend tonight's 7:00 P.M. dinner in Osaka",
+            "To report a weather delay and adjust her travel plans",
+            "To request ten printed brochures from Harbor View Hotel",
+            "To confirm that her transfer coach departed from Gate 12"
+          ],
+          "answer": "B",
+          "evidenceQuote": "heavy fog caused a major delay and forced our airline to land in Fukuoka instead of Osaka.",
+          "explanation": "Maya 傳訊主因是班機遇濃霧延誤改降福岡，需要協調飯店延遲入住與隔日行程，故選 (B)。(A) 她並未請 Owen 代為出席今晚大阪晚宴；(C) 手冊是放在她辦公桌旁的架子上，非飯店；(D) 她還在 12 號登機門等接駁車，尚未出發。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "What time does Mr. Cho plan to move tomorrow's kick-off meeting to?",
+          "options": ["9:00 A.M.", "2:20 P.M.", "7:00 P.M.", "11:00 A.M."],
+          "answer": "D",
+          "evidenceQuote": "I'll also e-mail the client to move tomorrow's kick-off meeting from 9:00 A.M. to 11:00 A.M.",
+          "explanation": "Owen 在下午 2:20 表示會寫信將明日啟動會議由上午 9 點改至上午 11 點，故選 (D)。(A) 9:00 A.M. 是原訂時間；(B) 2:20 P.M. 是傳訊時間；(C) 7:00 P.M. 是今晚客戶晚宴時間，皆為對話中其他時間干擾。"
+        },
+        {
+          "qNum": 3,
+          "type": "paraphrase",
+          "question": "What does Mr. Cho mean when he writes, \"Already packed them in my briefcase\"?",
+          "options": [
+            "He already packed the brochures for tomorrow.",
+            "He plans to print ten extra brochures before leaving tonight.",
+            "He found the hotel reservation forms on Ms. Lin's desk.",
+            "He cannot carry the revised itinerary inside his briefcase."
+          ],
+          "answer": "A",
+          "evidenceQuote": "Already packed them in my briefcase.",
+          "explanation": "Maya 請他帶十份產品手冊，Owen 回覆已經裝進公事包，意指他早已準備好明天要帶去的手冊，故選 (A)。(B) 手冊已印好並打包，不需再印；(C) 公事包裡裝的是手冊不是飯店預訂單；(D) 語意與原文完全相反。"
+        }
+      ]
+    },
+    {
+      "id": "skim_005",
+      "title": "冷鏈物流收購案與中南部當日配送擴編新聞稿",
+      "category": "物流採購",
+      "genre": "企業新聞稿",
+      "difficulty": 720,
+      "targetSeconds": 50,
+      "targetWords": ["acquisition", "dominate", "coverage", "capacity", "warehouse", "regional", "expand", "facility", "delivery"],
+      "passage": "FOR IMMEDIATE RELEASE — Taipei, Wednesday, November 4, 2026\n\nPacific Green Foods announced today that its acquisition of SwiftCold Logistics is officially complete. The acquisition doubles Pacific Green's same-day cold-chain coverage across central and southern Taiwan, positioning the company to dominate the regional fresh-produce delivery market.\n\nAs part of the integration, Pacific Green will expand SwiftCold's temperature-controlled warehouse in Taichung starting in January 2027. The upgraded facility will add twelve automated loading bays and boost daily cold-storage capacity by 40 percent. According to Chief Operating Officer Claire Chen, combining both fleets will cut average transit times to coastal grocery chains from six hours to under three.\n\nAll existing SwiftCold commercial supermarket clients will experience no service interruption during the transition period, and consolidated regional routes will take effect on Monday, November 9.",
+      "passageZh": "即時新聞稿 — 台北，2026 年 11 月 4 日（週三）\n\nPacific Green Foods 今日宣布正式完成對 SwiftCold Logistics 的收購。此次收購使 Pacific Green 在台灣中南部的當日冷鏈配送覆蓋範圍翻倍，讓公司有望稱霸區域生鮮配送市場。\n\n作為整合計畫的一環，Pacific Green 將於 2027 年 1 月起擴建 SwiftCold 位於台中的溫控倉庫。升級後的設施將新增十二座自動化裝卸月台，並將每日冷鏈倉儲量能提升 40%。營運長 Claire Chen 表示，整合兩家車隊後，送往沿海連鎖超市的平均運輸時間將從六小時縮短至三小時以內。\n\n既有 SwiftCold 商業客戶在過渡期間不會面臨任何服務中斷，整併後的區域路線將於 11 月 9 日（週一）正式生效。",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "What is the press release mainly about?",
+          "options": [
+            "The closure of twelve coastal grocery chains in southern Taiwan",
+            "A cold-chain acquisition and regional warehouse expansion plan",
+            "A temporary delivery suspension for SwiftCold commercial clients",
+            "The appointment of Claire Chen as chief operating officer"
+          ],
+          "answer": "B",
+          "evidenceQuote": "Pacific Green Foods announced today that its acquisition of SwiftCold Logistics is officially complete.",
+          "explanation": "全篇單一主軸聚焦於 Pacific Green 完成收購 SwiftCold 冷鏈物流及台中溫控倉庫擴編計畫，故選 (B)。(A) 十二座是新增裝卸月台數，並非超市關閉；(C) 文末明言客戶不會有服務中斷；(D) Claire Chen 本來就是營運長，並非新任命消息。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "When will the consolidated regional delivery routes begin operating?",
+          "options": [
+            "On Wednesday, November 4",
+            "In January 2027",
+            "On Monday, November 9",
+            "Within six hours of the announcement"
+          ],
+          "answer": "C",
+          "evidenceQuote": "consolidated regional routes will take effect on Monday, November 9.",
+          "explanation": "文末明確指出整併後的區域路線將於 11 月 9 日（週一）生效，故選 (C)。(A) 11 月 4 日是發布新聞稿當天；(B) 2027 年 1 月是台中倉庫擴建動工時間；(D) 六小時是整合前的平均運輸時間。"
+        },
+        {
+          "qNum": 3,
+          "type": "paraphrase",
+          "question": "What benefit does Ms. Chen expect from merging the two delivery fleets?",
+          "options": [
+            "Cutting delivery times to coastal stores by over half",
+            "Cutting cold-storage warehouse operating costs by 40 percent",
+            "Doubling the number of automated loading bays in Taipei",
+            "Eliminating the need for temperature-controlled trucks in Taichung"
+          ],
+          "answer": "A",
+          "evidenceQuote": "combining both fleets will cut average transit times to coastal grocery chains from six hours to under three.",
+          "explanation": "從六小時降到三小時以內即「縮短超過一半」（by more than half），coastal grocery chains 同義改寫為 coastal supermarkets，故選 (A)。(B) 40% 是倉儲量能提升幅度而非成本下降；(C) 新增裝卸月台在台中不是台北；(D) 公司是擴建溫控冷鏈，並未淘汰溫控車。"
+        }
+      ]
+    },
+    {
+      "id": "skim_006",
+      "title": "第三季業績簡報彩排與投影片繳交備忘錄",
+      "category": "會議簡報",
+      "genre": "內部備忘錄",
+      "difficulty": 640,
+      "targetSeconds": 60,
+      "targetWords": ["presentation", "agenda", "brief", "submit", "rehearse", "projector", "feedback", "distribute", "handout"],
+      "passage": "INTERNAL MEMORANDUM\nTo: Regional Team Leads\nFrom: Grace Tsai, Strategy Office\nDate: Wednesday, November 18, 2026\nSubject: Q3 Executive Presentation Rehearsal\n\nOur quarterly executive presentation will take place on Tuesday, November 24, at 9:30 A.M. in the main boardroom. Each regional lead will have twelve minutes to deliver a brief performance summary, followed by five minutes of questions from the leadership panel.\n\nTo keep the agenda running smoothly, please submit your final slide deck to the shared drive by Friday, November 20, at 3:00 P.M. Our media technician will load every file onto the boardroom computer and test the projector before we rehearse on Monday morning. Printed handouts will be distributed by my office at the door, so presenters do not need to bring extra copies. After the rehearsal, I will send written feedback to each speaker before 4:00 P.M.",
+      "passageZh": "內部備忘錄\n收件者：各區團隊主管\n寄件者：策略辦公室 Grace Tsai\n日期：2026 年 11 月 18 日（週三）\n主旨：第三季高階主管簡報彩排\n\n我們的季度高階主管簡報將於 11 月 24 日（週二）上午 9:30 在主董事會議室舉行。每位區域主管將有十二分鐘進行簡短績效摘要，接著由高階主管小組提問五分鐘。\n\n為使議程流暢進行，請於 11 月 20 日（週五）下午 3:00 前將最終版投影片上傳至共用雲端硬碟。媒體技術人員會將所有檔案載入會議室電腦，並在我們週一早上彩排前測試投影機。紙本講義將由我們辦公室在門口分發，因此簡報者不需自備多餘份數。彩排結束後，我會在下午 4:00 前寄出書面回饋給每位講者。",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "What is the main purpose of this memorandum?",
+          "options": [
+            "To summarize third-quarter sales figures for regional leads",
+            "To share deadlines and logistics for an executive briefing",
+            "To invite leadership panel members to submit agenda topics",
+            "To report a projector malfunction inside the main boardroom"
+          ],
+          "answer": "B",
+          "evidenceQuote": "To keep the agenda running smoothly, please submit your final slide deck to the shared drive by Friday, November 20, at 3:00 P.M.",
+          "explanation": "備忘錄主要交代第三季高階簡報的時間、報告長度、投影片繳交截止日與彩排行政安排，故選 (B)。(A) 績效摘要是主管當天要報告的內容，非本備忘錄內容；(C) 高階主管小組是負責提問而非提案議程；(D) 技術人員是事前測試投影機，並未故障。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "How long is each regional lead's presentation slot, including questions?",
+          "options": ["Twelve minutes", "Five minutes", "Seventeen minutes", "Thirty minutes"],
+          "answer": "C",
+          "evidenceQuote": "Each regional lead will have twelve minutes to deliver a brief performance summary, followed by five minutes of questions from the leadership panel.",
+          "explanation": "12 分鐘簡報加上 5 分鐘提問共計 17 分鐘（Seventeen minutes），故選 (C)。(A) 12 分鐘未含提問時間；(B) 5 分鐘僅為提問時間；(D) 30 分鐘為干擾數字（9:30 的 30）。"
+        },
+        {
+          "qNum": 3,
+          "type": "not_mentioned",
+          "question": "What is NOT mentioned as part of the preparation for the presentation?",
+          "options": [
+            "Testing the boardroom projector in advance",
+            "Handing out printed copies at the entrance",
+            "Sending written comments after the Monday rehearsal",
+            "Recording the Tuesday presentation for remote staff"
+          ],
+          "answer": "D",
+          "evidenceQuote": "After the rehearsal, I will send written feedback to each speaker before 4:00 P.M.",
+          "explanation": "本題為 NOT 題，(A) 事前測試投影機、(B) 門口發紙本講義、(C) 週一彩排後寄書面回饋，三者皆在文中明確提及；唯獨 (D)「為遠距員工錄影週二簡報」通篇未提，故選 (D)。"
+        }
+      ]
+    },
+    {
+      "id": "skim_007",
+      "title": "秋季會員感謝祭與新品體驗邀請函",
+      "category": "客服行銷",
+      "genre": "活動邀請",
+      "difficulty": 620,
+      "targetSeconds": 55,
+      "targetWords": ["promotion", "discount", "register", "loyalty", "purchase", "voucher", "demonstration", "exclusive", "attend"],
+      "passage": "SOLARIS AUDIO — AUTUMN MEMBER APPRECIATION NIGHT\nSaturday, November 14, 2026 | 6:00 P.M. – 9:00 P.M.\nFlagship Showroom, 88 Zhongxiao East Road, Taipei\n\nAs a valued member of our Solaris Loyalty Club, you are invited to attend an exclusive evening preview of our new noise-canceling headphones. Audio engineers will host live product demonstrations every thirty minutes and answer technical questions.\n\nDuring this one-night promotion, guests will receive a 20 percent discount on all wireless speakers and a NT$500 accessory voucher with any headphone purchase over NT$6,000. Complimentary coffee and light pastries will be served in the lounge throughout the evening.\n\nBecause seating for the sound-lab workshop is limited to forty guests, please register online at solarisaudio.tw/autumn by Wednesday, November 11. Members who bring a colleague will earn double loyalty points on their first purchase.",
+      "passageZh": "SOLARIS AUDIO — 秋季會員感謝之夜\n2026 年 11 月 14 日（週六）｜晚上 6:00 – 9:00\n台北旗艦展示間（忠孝東路 88 號）\n\n身為 Solaris 會員俱樂部尊榮會員，誠摯邀請您出席新款降噪耳機專屬晚間搶先體驗會。聲學工程師將每三十分鐘主持一場現場產品示範並解答技術問題。\n\n在這個僅限一晚的促銷活動中，來賓購買全系列無線喇叭享八折優惠，凡購買超過新台幣 6,000 元之耳機即可獲贈 500 元配件折價券。整晚休息區皆免費供應咖啡與精緻點心。\n\n由於聲學實驗室工作坊座位僅限四十名，請於 11 月 11 日（週三）前至 solarisaudio.tw/autumn 線上報名。攜伴（同事）出席的會員於首筆消費可獲得雙倍會員點數。",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "Who is the intended audience for this invitation?",
+          "options": [
+            "Audio engineers applying for a showroom position",
+            "Existing members of the Solaris Loyalty Club",
+            "Wholesale distributors ordering wireless speakers",
+            "First-time visitors buying accessories online"
+          ],
+          "answer": "B",
+          "evidenceQuote": "As a valued member of our Solaris Loyalty Club, you are invited to attend an exclusive evening preview",
+          "explanation": "開頭直接點明邀請對象為 Solaris 會員俱樂部的既有會員，故選 (B)。(A) 聲學工程師是活動講者而非受邀來賓；(C) 對象為個人會員非批發商；(D) 活動是在實體旗艦展示間舉辦，非首次線上購物者。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "How can a guest qualify for the NT$500 accessory voucher?",
+          "options": [
+            "By registering online before November 11",
+            "By bringing a colleague to the showroom",
+            "By attending a live sound-lab demonstration",
+            "By spending over NT$6,000 on headphones"
+          ],
+          "answer": "D",
+          "evidenceQuote": "a NT$500 accessory voucher with any headphone purchase over NT$6,000.",
+          "explanation": "原文明確寫出購買超過 NT$6,000 的耳機即可獲得 NT$500 配件折價券，故選 (D)。(A) 11 月 11 日前報名是保留工作坊座位；(B) 攜伴同事是賺雙倍點數；(C) 參加產品示範並未贈送折價券。"
+        },
+        {
+          "qNum": 3,
+          "type": "not_mentioned",
+          "question": "Which of the following is NOT offered at the November 14 event?",
+          "options": [
+            "Free parking vouchers for showroom guests",
+            "Live demonstrations led by audio engineers",
+            "Complimentary beverages and light snacks",
+            "A twenty-percent price cut on wireless speakers"
+          ],
+          "answer": "A",
+          "evidenceQuote": "Complimentary coffee and light pastries will be served in the lounge throughout the evening.",
+          "explanation": "本題為 NOT 題，(B) 工程師現場示範、(C) 免費咖啡點心、(D) 無線喇叭八折皆有提供；文中只送配件折價券，並未提及 (A)「免費停車券」，故選 (A)。"
+        }
+      ]
+    },
+    {
+      "id": "skim_008",
+      "title": "週末 ERP 與雲端檔案系統安全升級停機通知",
+      "category": "設施維護",
+      "genre": "系統維護通知",
+      "difficulty": 710,
+      "targetSeconds": 55,
+      "targetWords": ["maintenance", "upgrade", "approve", "invoice", "access", "database", "restore", "security", "notify"],
+      "passage": "IT OPERATIONS NOTICE — SCHEDULED SYSTEM UPGRADE\nWindow: Saturday, November 14, 11:00 P.M. – Sunday, November 15, 5:00 A.M.\n\nThe Information Technology team will perform scheduled maintenance this weekend to apply critical security patches to our ERP billing database and cloud file server. Both platforms will remain completely offline for six hours while engineers run full data backups and verify encryption keys.\n\nCorporate e-mail and instant messaging will continue operating normally, though staff will not be able to access shared folders, approve purchase orders, or generate client invoices during the upgrade window. Employees working overseas shifts should download any files they need before Saturday at 10:30 P.M.\n\nOnce services are restored on Sunday morning, users will be prompted to reset their portal passwords at their next login. IT will notify all departments by e-mail as soon as testing concludes.",
+      "passageZh": "資訊維運通知 — 排定系統升級\n時段：2026 年 11 月 14 日（週六）晚上 11:00 – 11 月 15 日（週日）凌晨 5:00\n\n資訊技術團隊本週末將進行排定維護，為 ERP 帳務資料庫與雲端檔案伺服器安裝關鍵安全修補程式。在工程師執行完整資料備份並驗證加密金鑰期間，兩個平台將完全離線六小時。\n\n公司電子郵件與即時通訊將維持正常運作，但維護時段內員工將無法存取共用資料夾、核准採購單或開立客戶請款單。值海外班次的員工請於週六晚上 10:30 前先行下載所需檔案。\n\n週日早上服務恢復後，使用者於下次登入時系統將提示重設入口網站密碼。測試完成後，資訊部將立即以電子郵件通知各部門。",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "What is the main purpose of this IT notice?",
+          "options": [
+            "To ask overseas teams to approve purchase orders on Sunday",
+            "To announce that corporate e-mail will shut down for six hours",
+            "To instruct engineers on how to verify encryption keys",
+            "To announce a temporary system outage for security updates"
+          ],
+          "answer": "D",
+          "evidenceQuote": "The Information Technology team will perform scheduled maintenance this weekend to apply critical security patches",
+          "explanation": "通知主旨為預告週末因安全更新造成 ERP 與雲端檔案系統暫時停機六小時，故選 (D)。(A) 通知是提醒海外班員工先下載檔案，並非叫他們週日核准採購單；(B) 公司電子郵件維持正常運作不會停機；(C) 驗證金鑰是資訊工程師執行的工作，不是指示一般員工。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "Which service will stay available during the maintenance window?",
+          "options": [
+            "Purchase order approval",
+            "Shared cloud folders",
+            "Corporate e-mail",
+            "Client invoice generation"
+          ],
+          "answer": "C",
+          "evidenceQuote": "Corporate e-mail and instant messaging will continue operating normally",
+          "explanation": "第二段開頭明言公司電子郵件與即時通訊將維持正常運作，故選 (C)。(A) 核准採購單、(B) 共用資料夾、(D) 開立客戶請款單在維護時段內皆無法使用。"
+        },
+        {
+          "qNum": 3,
+          "type": "inference",
+          "question": "What can be inferred about employees logging into the portal for the first time after Sunday's upgrade?",
+          "options": [
+            "They will need to call IT to recover their missing files.",
+            "They will be required to set a new portal password.",
+            "They will not receive the IT testing confirmation e-mail.",
+            "They will still be blocked from using the ERP database."
+          ],
+          "answer": "B",
+          "evidenceQuote": "Once services are restored on Sunday morning, users will be prompted to reset their portal passwords at their next login.",
+          "explanation": "推論題：公告明言週日早上恢復服務後，使用者在「下次登入時」會被提示重設入口網站密碼，因此週日升級後首次登入的員工勢必需要設定新密碼，故選 (B)。(A) 系統有執行完整備份不會遺失檔案；(C) 公司電子郵件全程正常運作會收到通知；(D) 週日早上服務即已恢復，不會再被阻擋。"
+        }
+      ]
+    },
+    {
+      "id": "skim_009",
+      "title": "大宗鋁製外殼採購報價與交期協商信",
+      "category": "物流採購",
+      "genre": "供應商 Email",
+      "difficulty": 730,
+      "targetSeconds": 60,
+      "targetWords": ["contract", "quote", "bulk", "discount", "negotiate", "shipment", "deadline", "specification", "sample"],
+      "passage": "From: Trevor Kuo <tkuo@verve-electronics.tw>\nTo: Min-Ji Seo, Hanbit Metals <mjseo@hanbit-metals.kr>\nDate: Friday, November 20, 2026\nSubject: Bulk Quote Request — Model X9 Aluminum Casings\n\nDear Ms. Seo,\n\nThank you for sending the anodized aluminum samples earlier this week. Our engineering team tested all five units and confirmed that the finish meets our durability specifications.\n\nFor our Q1 production run, our procurement department plans to order 12,000 casings. Could you send an updated bulk quote by Tuesday, November 24, including any volume discount for orders exceeding 10,000 units? To stay on track for our February assembly schedule, we would need the first shipment of 4,000 units delivered to our Hsinchu plant no later than January 15.\n\nIf your factory can guarantee that initial deadline, we are prepared to negotiate a twelve-month supply contract covering all three upcoming audio models.\n\nBest regards,\nTrevor Kuo, Procurement Manager, Verve Electronics",
+      "passageZh": "寄件者：Trevor Kuo <tkuo@verve-electronics.tw>\n收件者：Hanbit Metals Min-Ji Seo <mjseo@hanbit-metals.kr>\n日期：2026 年 11 月 20 日（週五）\n主旨：X9 型鋁製外殼大宗採購報價詢問\n\n親愛的 Seo 女士：\n\n感謝您本週稍早寄來的陽極處理鋁製樣品。我們的工程團隊已測試全部五組樣品，確認表面處理符合我們的耐用度規格。\n\n針對第一季量產計畫，我們採購部門預計訂購 12,000 組外殼。您能否於 11 月 24 日（週二）前提供更新後的大宗報價單，並列出超過 10,000 組的大量折扣？為配合二月組裝排程，我們需要首批 4,000 組貨件最晚於 1 月 15 日前送達新竹廠。\n\n若貴廠能保證達成這項首批交期，我們願意洽談一份為期十二個月的供貨合約，涵蓋接下來三款新音響機型。\n\n祝好\nTrevor Kuo，Verve Electronics 採購經理",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "Why did Mr. Kuo send this e-mail to Ms. Seo?",
+          "options": [
+            "To request a bulk quote and confirm a delivery date",
+            "To report durability defects found in five aluminum samples",
+            "To cancel a twelve-month contract for three audio models",
+            "To delay the February assembly schedule at the Hsinchu plant"
+          ],
+          "answer": "A",
+          "evidenceQuote": "Could you send an updated bulk quote by Tuesday, November 24, including any volume discount for orders exceeding 10,000 units?",
+          "explanation": "信件主旨為樣品通過測試後，向供應商索取 12,000 組的大宗報價並確認 1 月 15 日首批交期，故選 (A)。(B) 工程團隊確認樣品「符合」規格而非有瑕疵；(C) 十二個月合約是未來願意洽談的長期合作，非取消；(D) 是為了「如期」配合二月排程，並非延後。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "How many casings must arrive at the Hsinchu plant by January 15?",
+          "options": ["5,000 units", "10,000 units", "12,000 units", "4,000 units"],
+          "answer": "D",
+          "evidenceQuote": "we would need the first shipment of 4,000 units delivered to our Hsinchu plant no later than January 15.",
+          "explanation": "原文明確寫出首批 4,000 組須於 1 月 15 日前送達新竹廠，故選 (D)。(A) 5 是樣品數量而非 5,000；(B) 10,000 是大量折扣門檻；(C) 12,000 是整個第一季總訂購量。"
+        },
+        {
+          "qNum": 3,
+          "type": "paraphrase",
+          "question": "Under what condition is Verve Electronics willing to discuss a year-long contract?",
+          "options": [
+            "If Hanbit Metals sends five more aluminum samples by Tuesday",
+            "If the supplier can meet the January 15 first-delivery date",
+            "If the volume discount applies to orders under 10,000 units",
+            "If Hanbit Metals lowers prices on all three previous models"
+          ],
+          "answer": "B",
+          "evidenceQuote": "If your factory can guarantee that initial deadline, we are prepared to negotiate a twelve-month supply contract",
+          "explanation": "原文 guarantee that initial deadline（保證首批交期）即指前一句的 1 月 15 日首批送達，twelve-month supply contract 同義改寫為 year-long contract，故選 (B)。(A) 樣品已測完不需重寄；(C) 折扣門檻是「超過」一萬組；(D) 合約涵蓋的是 upcoming（即將推出的）三款新機型而非舊機型。"
+        }
+      ]
+    },
+    {
+      "id": "skim_010",
+      "title": "資深營運協調專員徵才公告與申請須知",
+      "category": "人事招募",
+      "genre": "徵才廣告",
+      "difficulty": 740,
+      "targetSeconds": 50,
+      "targetWords": ["candidate", "coordinate", "qualification", "fluent", "benefit", "flexible", "resume", "submit", "interview"],
+      "passage": "NOW HIRING: SENIOR OPERATIONS COORDINATOR\nCompany: Meridian Green Energy (Taipei Office)\n\nMeridian Green Energy is seeking a detail-oriented candidate to coordinate solar-panel installations across our Asia-Pacific branches. The ideal applicant will manage vendor timelines, track equipment budgets, and prepare monthly progress summaries for executive directors.\n\nRequired qualifications include a bachelor's degree in business or engineering, at least four years of project management experience, and fluent written and spoken English. Familiarity with Japanese or Korean is an advantage but not mandatory. We offer competitive pay, comprehensive medical benefits, and flexible hybrid schedules after a three-month probation period.\n\nTo apply, please submit your resume and a one-page cover letter through our career portal by Friday, December 4, 2026. Shortlisted applicants will be contacted for a panel interview during the second week of December.",
+      "passageZh": "誠徵：資深營運協調專員\n公司：Meridian Green Energy（台北辦公室）\n\nMeridian Green Energy 正在尋找細心的候選人，負責協調亞太各分公司的太陽能板安裝專案。理想人選將管理廠商時程、追蹤設備預算，並為執行總監撰寫每月進度摘要。\n\n必備資格包含商學或工程學士學位、至少四年專案管理經驗，以及流利的英文讀寫與口說能力。熟悉日文或韓文為加分條件，但非必備。我們提供具競爭力的薪資、完善醫療福利，並於三個月試用期後提供彈性混合辦公制度。\n\n欲應徵者請於 2026 年 12 月 4 日（週五）前透過本公司招募網站提交履歷與一頁求職信。進入複選名單的應徵者將於十二月第二週收到小組面試通知。",
+      "questions": [
+        {
+          "qNum": 1,
+          "type": "main_idea",
+          "question": "What is the primary responsibility of the advertised position?",
+          "options": [
+            "Designing new solar panels at Asia-Pacific factories",
+            "Conducting panel interviews for Taipei office applicants",
+            "Translating monthly executive reports into Japanese and Korean",
+            "Managing regional solar installation timelines and budgets"
+          ],
+          "answer": "D",
+          "evidenceQuote": "coordinate solar-panel installations across our Asia-Pacific branches. The ideal applicant will manage vendor timelines, track equipment budgets",
+          "explanation": "第一段清楚說明核心職責為協調亞太區太陽能板安裝專案、管理廠商時程與追蹤設備預算，故選 (D)。(A) 非工廠研發設計；(B) 小組面試是徵才流程而非該職位職責；(C) 日韓文僅為加分項且報告非翻譯日韓文。"
+        },
+        {
+          "qNum": 2,
+          "type": "detail",
+          "question": "Which qualification is listed as optional rather than required?",
+          "options": [
+            "Four years of project management experience",
+            "Fluent written and spoken English skills",
+            "Knowledge of Japanese or Korean",
+            "A bachelor's degree in business or engineering"
+          ],
+          "answer": "C",
+          "evidenceQuote": "Familiarity with Japanese or Korean is an advantage but not mandatory.",
+          "explanation": "原文指出熟悉日文或韓文是加分但非必備（not mandatory → optional），故選 (C)。(A)、(B)、(D) 三項皆列在 Required qualifications（必備資格）中。"
+        },
+        {
+          "qNum": 3,
+          "type": "inference",
+          "question": "What is implied about newly hired coordinators during their first two months?",
+          "options": [
+            "They are not yet eligible for the hybrid work schedule.",
+            "They must submit a second cover letter to executive directors.",
+            "They do not receive medical insurance until December.",
+            "They are required to relocate to an overseas branch office."
+          ],
+          "answer": "A",
+          "evidenceQuote": "flexible hybrid schedules after a three-month probation period.",
+          "explanation": "推論題：公告明言彈性混合辦公制度是在「三個月試用期後（after a three-month probation period）」才享有，因此新人在前兩個月尚未符合混合辦公資格，故選 (A)。(B) 求職信是申請時提交；(C) 醫療福利並未限於十二月才開始；(D) 職缺位於台北辦公室，未要求外派搬遷。"
+        }
+      ]
+    }
+  ]
+}

@@ -56,8 +56,11 @@
     });
 
     // 切換到特定分頁時刷新最新數據
-    if (pageName === 'dashboard' || pageName === 'stats' || pageName === 'skimming') {
+    if (pageName === 'dashboard' || pageName === 'stats') {
       window.ToeicStats?.renderAll();
+    } else if (pageName === 'skimming') {
+      window.ToeicStats?.renderAll();
+      window.ToeicSkimming?.onShow();
     } else if (pageName === 'settings') {
       renderSettingsPage();
     } else if (pageName === 'flashcard') {
@@ -331,6 +334,7 @@
     await window.ToeicExam.refreshBank();
     await window.ToeicFlashcard.loadSession(false);
     await window.ToeicStats.renderAll();
+    try { await window.ToeicSkimming?.refresh(); } catch (e) { console.error(e); }
     await renderSettingsPage();
     updateBackupReminderBanner();
     renderCloudSyncUI();
@@ -685,6 +689,7 @@
         await window.ToeicExam.refreshBank();
         await window.ToeicFlashcard.loadSession(false);
         await window.ToeicStats.renderAll();
+        try { await window.ToeicSkimming?.refresh(); } catch (e) { console.error(e); }
         await renderSettingsPage();
         updateBackupReminderBanner();
         window.ToeicUtils.toast(
@@ -985,6 +990,7 @@
       await window.ToeicFlashcard.init();
       await window.ToeicExam.init();
       await window.ToeicStats.init();
+      try { await window.ToeicSkimming?.init(); } catch (e) { console.error('略讀模組啟動失敗：', e); }
 
       bindGlobalEvents();
       await renderSettingsPage();

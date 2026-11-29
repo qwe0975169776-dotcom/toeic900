@@ -680,16 +680,7 @@
 
     <!-- ========== 頁面 5：快速略讀（第一階段保留架構） ========== -->
     <section id="page-skimming" class="page">
-      <div class="card">
-        <h2>快速略讀訓練（第二階段擴充）</h2>
-        <p class="muted">
-          此頁籤與底層 <code>skimmingItems</code> IndexedDB 資料表已經預先建好，將在第二階段啟用「商務郵件／公告限時掃讀、關鍵字定位與閱讀速度（WPM）追蹤」功能。
-        </p>
-        <div class="skimming-preview">
-          <div>目前預留資料表筆數：<strong id="skimming-count">0</strong> 篇</div>
-          <div>支援欄位：文章類型、字數、目標 WPM、關鍵字清單、檢核問題、個人最佳速度</div>
-        </div>
-      </div>
+      <div id="sk-root"></div>
     </section>
 
     <!-- ========== 頁面 6：學習統計 ========== -->
@@ -887,6 +878,7 @@
   <script src="./flashcard.js"></script>
   <script src="./exam.js"></script>
   <script src="./stats.js"></script>
+  <script src="./skimming.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
