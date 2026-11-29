@@ -1218,3 +1218,12 @@ button, .btn, .nav-btn, .subnav-btn, .nav-dot, .bubble-btn {
 .sk-word { border-bottom: 2px dotted var(--primary); cursor: pointer; }
 .sk-wordcard { margin-top: 12px; border: 1px solid var(--primary); border-radius: 10px; padding: 12px; background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
 .sk-wordcard-head { display: flex; gap: 8px; align-items: center; }
+
+/* ===== 程度定位 (pl-*) ===== */
+.pl-card { max-width: 640px; }
+.pl-list { padding-left: 20px; line-height: 1.8; }
+.pl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.pl-timer { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary); }
+.pl-timer.over { color: var(--red); }
+.pl-bar-row { display: grid; grid-template-columns: 56px 1fr 40px; gap: 8px; align-items: center; margin: 6px 0; }
+.pl-bars { margin: 12px 0; }

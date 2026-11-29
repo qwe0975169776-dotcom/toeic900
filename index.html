@@ -172,6 +172,7 @@
           <div class="btn-group">
             <button id="btn-dash-go-flashcard" class="btn btn-primary">開始背單字</button>
             <button id="btn-dash-go-placement" class="btn btn-outline">做 NGSL 分級測驗</button>
+            <button class="btn btn-outline" data-pl-open>程度定位（約 8 分鐘）</button>
             <button id="btn-dash-go-exam" class="btn btn-outline">進入模擬考</button>
           </div>
         </div>
@@ -747,6 +748,10 @@
     <section id="page-settings" class="page">
       <div class="card">
         <h2>個人衝刺計畫設定</h2>
+        <div class="btn-group mb-sm">
+          <button class="btn btn-outline" data-pl-open>程度定位測驗（約 8 分鐘）</button>
+          <span id="pl-last-result" class="muted"></span>
+        </div>
         <div class="form-grid">
           <label class="field">
             目標考試日期
@@ -879,6 +884,7 @@
   <script src="./exam.js"></script>
   <script src="./stats.js"></script>
   <script src="./skimming.js"></script>
+  <script src="./placement.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

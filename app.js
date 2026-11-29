@@ -991,6 +991,7 @@
       await window.ToeicExam.init();
       await window.ToeicStats.init();
       try { await window.ToeicSkimming?.init(); } catch (e) { console.error('略讀模組啟動失敗：', e); }
+      try { await window.ToeicPlacement?.init(); } catch (e) { console.error('程度定位模組啟動失敗：', e); }
 
       bindGlobalEvents();
       await renderSettingsPage();
