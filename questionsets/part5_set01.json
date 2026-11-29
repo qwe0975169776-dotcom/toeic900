@@ -1,0 +1,561 @@
+{
+ "setId": "part5_set01",
+ "title": "Part 5 單句填空高頻文法專訓（第 1 回）",
+ "type": "part5",
+ "groups": [
+  {
+   "groupId": "p5_g1",
+   "part": 5,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "imageKey": "",
+   "imageHint": "",
+   "passage": "",
+   "speakers": [],
+   "script": [],
+   "questions": [
+    {
+     "qNum": 1,
+     "prompt": "",
+     "question": "______ to unexpected customs inspections, several containers of seasonal apparel were held at Kaohsiung Port.",
+     "options": [
+      "Because",
+      "Owing",
+      "According",
+      "Regarding"
+     ],
+     "answer": "B",
+     "tags": [
+      "文法",
+      "介系詞"
+     ],
+     "difficulty": "medium",
+     "explanation": "空格與後方的 to 搭配構成介系詞片語 Owing to（由於），後接名詞片語 unexpected customs inspections 說明貨櫃被扣留的原因，故選 (B)。(A) Because 為連接詞，須配 of 才能當介系詞（Because of），不可接 to；(C) According to 表「根據（消息來源或規定）」，不表因果；(D) Regarding 本身即為介系詞「關於」，後方不加 to。"
+    },
+    {
+     "qNum": 2,
+     "prompt": "",
+     "question": "Applicants must remain ______ during high-volume product launches to resolve urgent vendor inquiries.",
+     "options": [
+      "adapt",
+      "adaptably",
+      "adaptable",
+      "adaptability"
+     ],
+     "answer": "C",
+     "tags": [
+      "文法",
+      "詞性"
+     ],
+     "difficulty": "medium",
+     "explanation": "連綴動詞 remain 後方須接形容詞作主詞補語，說明應徵者必須「保持彈性與適應力」，故選 (C) adaptable。(A) adapt 為動詞；(B) adaptably 為副詞，無法作 remain 的補語；(D) adaptability 為名詞，放在 remain 後不合語法。"
+    },
+    {
+     "qNum": 3,
+     "prompt": "",
+     "question": "The accounting director reviewed the quarterly ledger ______ before sending it to the external auditors.",
+     "options": [
+      "herself",
+      "she",
+      "hers",
+      "themselves"
+     ],
+     "answer": "A",
+     "tags": [
+      "文法",
+      "代名詞"
+     ],
+     "difficulty": "easy",
+     "explanation": "主詞 the accounting director 為單數，句意強調「親自」審閱帳冊，須用反身代名詞 herself 作強調語，故選 (A)。(B) she 為主格，不能接在受詞後；(C) hers 為所有格代名詞；(D) themselves 為複數反身代名詞，與單數主詞不一致。"
+    },
+    {
+     "qNum": 4,
+     "prompt": "",
+     "question": "The marketing team postponed the product demo ______ the venue's projector malfunctioned.",
+     "options": [
+      "despite",
+      "therefore",
+      "however",
+      "because"
+     ],
+     "answer": "D",
+     "tags": [
+      "文法",
+      "連接詞"
+     ],
+     "difficulty": "easy",
+     "explanation": "空格後接完整子句（the venue's projector malfunctioned）說明延期原因，須用從屬連接詞 because，故選 (D)。(A) despite 為介系詞，後只能接名詞或動名詞；(B) therefore 與 (C) however 皆為連接副詞，無法直接連接兩個獨立子句。"
+    },
+    {
+     "qNum": 5,
+     "prompt": "",
+     "question": "Since the new automated cooling system was installed last June, energy consumption at the warehouse ______ by twenty percent.",
+     "options": [
+      "is declining",
+      "has declined",
+      "will decline",
+      "was declining"
+     ],
+     "answer": "B",
+     "tags": [
+      "文法",
+      "時態"
+     ],
+     "difficulty": "medium",
+     "explanation": "從屬子句為 Since + 過去時間點（last June），表示從過去持續至今的結果，主要子句必須搭配現在完成式 has declined，故選 (B)。(A) is declining 為現在進行式；(C) will decline 為未來式；(D) was declining 為過去進行式，皆無法與 Since 引導的過去起始時間搭配。"
+    },
+    {
+     "qNum": 6,
+     "prompt": "",
+     "question": "Our warehouse staff handled the sudden surge in holiday orders very ______.",
+     "options": [
+      "calmly",
+      "calmness",
+      "calmed",
+      "calmingly"
+     ],
+     "answer": "A",
+     "tags": [
+      "文法",
+      "詞性"
+     ],
+     "difficulty": "easy",
+     "explanation": "空格位於程度副詞 very 之後，用來修飾動詞片語 handled the sudden surge，須選副詞 calmly（冷靜地），故選 (A)。(B) calmness 為名詞；(C) calmed 為過去式／過去分詞；(D) calmingly 意為「令人平靜地」，多用於形容聲音或語氣，不適用於處理訂單的態度。"
+    },
+    {
+     "qNum": 7,
+     "prompt": "",
+     "question": "Please confirm your hotel ______ at least forty-eight hours prior to your arrival in Sapporo.",
+     "options": [
+      "regulation",
+      "observation",
+      "reservation",
+      "compensation"
+     ],
+     "answer": "C",
+     "tags": [
+      "字彙",
+      "商務字彙"
+     ],
+     "difficulty": "medium",
+     "explanation": "搭配 hotel 與 confirm（確認），表示「飯店預訂」須用 reservation，故選 (C)。(A) regulation 為規定；(B) observation 為觀察；(D) compensation 為補償、薪酬，皆不合差旅語境。"
+    },
+    {
+     "qNum": 8,
+     "prompt": "",
+     "question": "______ the minor delay in customs clearance, all promotional displays arrived ahead of the trade show.",
+     "options": [
+      "Although",
+      "Whereas",
+      "Because",
+      "Despite"
+     ],
+     "answer": "D",
+     "tags": [
+      "文法",
+      "介系詞"
+     ],
+     "difficulty": "medium",
+     "explanation": "空格後為名詞片語（the minor delay in customs clearance）而非完整子句，且前後為讓步語意「儘管清關稍有延誤，展示架仍提早送達」，須用介系詞 Despite，故選 (D)。(A) Although、(B) Whereas、(C) Because 皆為連接詞，後方須接主詞與動詞。"
+    },
+    {
+     "qNum": 9,
+     "prompt": "",
+     "question": "Revenue from our enterprise software division grew by 14 percent during the second ______.",
+     "options": [
+      "portion",
+      "quarter",
+      "fraction",
+      "segment"
+     ],
+     "answer": "B",
+     "tags": [
+      "字彙",
+      "熟詞僻義"
+     ],
+     "difficulty": "medium",
+     "explanation": "多益高頻熟詞僻義：quarter 除「四分之一」外，在財報中專指「季度（三個月）」，the second quarter 即「第二季」，故選 (B)。(A) portion（一份）、(C) fraction（一小部分）、(D) segment（區段）皆無法與序數搭配表達財務季度。"
+    },
+    {
+     "qNum": 10,
+     "prompt": "",
+     "question": "The operations lead will ______ the recent supply bottlenecks during tomorrow's town hall.",
+     "options": [
+      "address",
+      "deliver",
+      "perform",
+      "conduct"
+     ],
+     "answer": "A",
+     "tags": [
+      "字彙",
+      "熟詞僻義"
+     ],
+     "difficulty": "medium",
+     "explanation": "熟詞僻義考點：address 當動詞在多益中常考「處理（問題）」或「針對……發表演說」，address the bottlenecks（處理瓶頸）最貼切，故選 (A)。(B) deliver（遞送／發表）、(C) perform（執行任務）、(D) conduct（進行調查／會議）皆不能直接接「瓶頸／問題」作受詞。"
+    },
+    {
+     "qNum": 11,
+     "prompt": "",
+     "question": "All confidential client contracts must ______ in the locked archive room after review.",
+     "options": [
+      "be storing",
+      "have stored",
+      "be stored",
+      "been stored"
+     ],
+     "answer": "C",
+     "tags": [
+      "文法",
+      "語態"
+     ],
+     "difficulty": "medium",
+     "explanation": "主詞 contracts（合約）與動詞 store（存放）為被動關係，且助動詞 must 後須接原形動詞，故用 be stored，選 (C)。(A) be storing 為主動進行式；(B) have stored 為主動完成式；(D) been stored 缺少助動詞 have，且接在 must 後語法錯誤。"
+    },
+    {
+     "qNum": 12,
+     "prompt": "",
+     "question": "Applicants ______ portfolios include bilingual copywriting samples will advance to the final interview.",
+     "options": [
+      "who",
+      "whom",
+      "which",
+      "whose"
+     ],
+     "answer": "D",
+     "tags": [
+      "文法",
+      "關係代名詞"
+     ],
+     "difficulty": "medium",
+     "explanation": "先行詞為人（Applicants），空格後緊接名詞 portfolios（作品集），表示「申請者的作品集」，須用所有格關係代名詞 whose，故選 (D)。(A) who 為主格；(B) whom 為受格；(C) which 先行詞須為事物，皆無法修飾名詞 portfolios。"
+    },
+    {
+     "qNum": 13,
+     "prompt": "",
+     "question": "Safety auditors inspected the Taichung assembly ______ to verify compliance with new ventilation rules.",
+     "options": [
+      "garden",
+      "plant",
+      "branch",
+      "ground"
+     ],
+     "answer": "B",
+     "tags": [
+      "字彙",
+      "熟詞僻義"
+     ],
+     "difficulty": "medium",
+     "explanation": "熟詞僻義考點：plant 在多益職場常考「工廠、發電廠」，assembly plant 即「組裝工廠」，故選 (B)。(A) garden（花園）與 (D) ground（地面）不符語境；(C) branch（分店／分公司）不與 assembly 搭配。"
+    },
+    {
+     "qNum": 14,
+     "prompt": "",
+     "question": "Any shipment ______ after 3:00 P.M. will be dispatched on the following business morning.",
+     "options": [
+      "logged",
+      "logging",
+      "was logged",
+      "to logging"
+     ],
+     "answer": "A",
+     "tags": [
+      "文法",
+      "分詞"
+     ],
+     "difficulty": "medium",
+     "explanation": "本句已有主要動詞 will be dispatched，空格須用分詞片語修飾主詞 Any shipment；貨件是「被登錄（logged）」，屬被動關係，故用過去分詞 logged，選 (A)。(B) logging 為主動；(C) was logged 會造成一句雙動詞；(D) to logging 結構錯誤。"
+    },
+    {
+     "qNum": 15,
+     "prompt": "",
+     "question": "Customer feedback indicates that the redesigned checkout screen is far more ______ than the previous version.",
+     "options": [
+      "intuit",
+      "intuition",
+      "intuitive",
+      "intuitively"
+     ],
+     "answer": "C",
+     "tags": [
+      "文法",
+      "詞性"
+     ],
+     "difficulty": "medium",
+     "explanation": "be 動詞 is 與比較級標記 far more 之後須接形容詞作主詞補語，形容新版結帳畫面「更直覺」，故選 (C) intuitive。(A) intuit 為動詞；(B) intuition 為名詞；(D) intuitively 為副詞，皆無法作 is 的補語。"
+    },
+    {
+     "qNum": 16,
+     "prompt": "",
+     "question": "By the time the trade delegation reaches Frankfurt, the booth setup crew ______ the exhibition hall.",
+     "options": [
+      "has been preparing",
+      "had prepared",
+      "will have been prepared",
+      "will have prepared"
+     ],
+     "answer": "D",
+     "tags": [
+      "文法",
+      "時態"
+     ],
+     "difficulty": "medium",
+     "explanation": "By the time + 現在式（表未來時間點），主要子句須用未來完成式 will have + p.p.，且主詞 crew 為「主動」佈展，故選 (D) will have prepared。(A) has been preparing 為現在完成進行式；(B) had prepared 為過去完成式；(C) will have been prepared 為未來完成被動語態，與主動主詞 crew 不符。"
+    },
+    {
+     "qNum": 17,
+     "prompt": "",
+     "question": "A complete list of approved office supply vendors ______ posted on the internal wiki yesterday.",
+     "options": [
+      "were",
+      "was",
+      "have been",
+      "are being"
+     ],
+     "answer": "B",
+     "tags": [
+      "文法",
+      "主詞動詞一致"
+     ],
+     "difficulty": "medium",
+     "explanation": "真正主詞是單數名詞 A complete list（而非介系詞片語裡的 vendors），加上時間副詞 yesterday，須配過去單數被動 was，故選 (B)。(A) were、(C) have been、(D) are being 皆為複數或非過去簡單式。"
+    },
+    {
+     "qNum": 18,
+     "prompt": "",
+     "question": "Ms. Lin was appointed to take the ______ during Friday's quarterly board meeting and distribute them afterward.",
+     "options": [
+      "minutes",
+      "seconds",
+      "intervals",
+      "durations"
+     ],
+     "answer": "A",
+     "tags": [
+      "字彙",
+      "熟詞僻義"
+     ],
+     "difficulty": "medium",
+     "explanation": "多益 800+ 必考熟詞僻義與固定搭配：take the minutes 意為「做會議紀錄」，且後方代名詞 them（複數）亦呼應複數名詞 minutes，故選 (A)。(B) seconds（秒）、(C) intervals（間隔）、(D) durations（持續時間）皆僅指時間概念，沒有「會議紀錄」的語意。"
+    },
+    {
+     "qNum": 19,
+     "prompt": "",
+     "question": "The CFO emphasized the need for greater ______ in how travel allowances are allocated across teams.",
+     "options": [
+      "transparent",
+      "transparently",
+      "clarity",
+      "clarifying"
+     ],
+     "answer": "C",
+     "tags": [
+      "文法",
+      "詞性"
+     ],
+     "difficulty": "medium",
+     "explanation": "形容詞比較級 greater 之後須接名詞作介系詞 for 的受詞，clarity（清晰度、明確性）符合語意與詞性，故選 (C)。(A) transparent 為形容詞；(B) transparently 為副詞；(D) clarifying 為動名詞／分詞，無法直接接在 greater 後當抽象名詞。"
+    },
+    {
+     "qNum": 20,
+     "prompt": "",
+     "question": "All fragile laboratory instruments must be packed strictly ______ the carrier's safety guidelines.",
+     "options": [
+      "in addition to",
+      "in spite of",
+      "in favor of",
+      "in line with"
+     ],
+     "answer": "D",
+     "tags": [
+      "文法",
+      "介系詞"
+     ],
+     "difficulty": "medium",
+     "explanation": "句意為「易碎儀器必須嚴格依照貨運商的安全規範包裝」，in line with（符合、依照）最貼切，故選 (D)。(A) in addition to（除了……之外）；(B) in spite of（儘管）；(C) in favor of（支持、贊成），皆不符語意。"
+    },
+    {
+     "qNum": 21,
+     "prompt": "",
+     "question": "New hires become eligible for the dental plan ______ they complete their ninety-day probation period.",
+     "options": [
+      "once",
+      "during",
+      "until",
+      "unless"
+     ],
+     "answer": "A",
+     "tags": [
+      "文法",
+      "連接詞"
+     ],
+     "difficulty": "medium",
+     "explanation": "句意為「新進人員一旦完成九十天試用期，即符合牙科保險資格」，once（一旦）引導時間條件子句最恰當，故選 (A)。(B) during 為介系詞不可接子句；(C) until（直到）與肯定句 become eligible 語意矛盾；(D) unless（除非）會讓句意顛倒。"
+    },
+    {
+     "qNum": 22,
+     "prompt": "",
+     "question": "______ any water leakage occur in the basement archive, please notify the building supervisor immediately.",
+     "options": [
+      "Provided",
+      "Were",
+      "Should",
+      "Had"
+     ],
+     "answer": "C",
+     "tags": [
+      "文法",
+      "假設語氣"
+     ],
+     "difficulty": "hard",
+     "explanation": "此為省略 if 的條件句倒裝：原句為 If any water leakage should occur...，省略 If 後將助動詞 Should 提前，後方動詞維持原形 occur，故選 (C)。(A) Provided 雖可表條件，但後方單數主詞 leakage 須配三單動詞 occurs；(B) Were 後須接 to occur；(D) Had 後須接過去分詞 occurred。"
+    },
+    {
+     "qNum": 23,
+     "prompt": "",
+     "question": "Rising raw-material prices ______ for nearly sixty percent of the factory's quarterly cost increase.",
+     "options": [
+      "allocate",
+      "account",
+      "settle",
+      "register"
+     ],
+     "answer": "B",
+     "tags": [
+      "字彙",
+      "熟詞僻義"
+     ],
+     "difficulty": "hard",
+     "explanation": "多益 850+ 高頻片語：account for 表示「佔（一定比例）」或「解釋……的原因」，句意為原料漲價佔了本季成本增幅近六成，故選 (B)。(A) allocate（分配，為及物動詞不直接接 for）；(C) settle for（勉強接受）；(D) register（登記／報名），皆不合語意。"
+    },
+    {
+     "qNum": 24,
+     "prompt": "",
+     "question": "The loyalty program rewards ______ refers three verified subscribers before the end of November.",
+     "options": [
+      "whom",
+      "whomever",
+      "whose",
+      "whoever"
+     ],
+     "answer": "D",
+     "tags": [
+      "文法",
+      "關係代名詞"
+     ],
+     "difficulty": "hard",
+     "explanation": "空格引導名詞子句當動詞 rewards 的受詞，且在子句內擔任動詞 refers 的主詞，意為「任何推薦三位會員的人」，須用主格 whoever，故選 (D)。(A) whom 與 (B) whomever 皆為受格，不能當 refers 的主詞；(C) whose 後須接名詞。"
+    },
+    {
+     "qNum": 25,
+     "prompt": "",
+     "question": "The supplier agreed to waive the rush fee, ______ we place a minimum order of five hundred units.",
+     "options": [
+      "provided",
+      "regarding",
+      "concerning",
+      "including"
+     ],
+     "answer": "A",
+     "tags": [
+      "文法",
+      "連接詞"
+     ],
+     "difficulty": "hard",
+     "explanation": "provided (that) 為多益高階條件連接詞，意為「只要、前提是」，連接條件子句 we place a minimum order...，故選 (A)。(B) regarding（關於）、(C) concerning（關於）、(D) including（包含）皆為介系詞，不能連接完整子句。"
+    },
+    {
+     "qNum": 26,
+     "prompt": "",
+     "question": "The legal counsel recommended that the revised partnership terms ______ before Friday's signing.",
+     "options": [
+      "are reviewed",
+      "were reviewed",
+      "be reviewed",
+      "being reviewed"
+     ],
+     "answer": "C",
+     "tags": [
+      "文法",
+      "假設語氣"
+     ],
+     "difficulty": "hard",
+     "explanation": "建議／要求類動詞（recommend, suggest, insist, demand）後的 that 子句須用「(should) + 原形動詞」，且條款是「被審閱」，故用 be reviewed，選 (C)。(A) are reviewed 與 (B) were reviewed 皆未使用原形 be；(D) being reviewed 缺少主要動詞。"
+    },
+    {
+     "qNum": 27,
+     "prompt": "",
+     "question": "______ with severe snowfall at Narita Airport, the airline rerouted two charter flights to Nagoya.",
+     "options": [
+      "Facing",
+      "Faced",
+      "To face",
+      "Having faced"
+     ],
+     "answer": "B",
+     "tags": [
+      "文法",
+      "分詞"
+     ],
+     "difficulty": "hard",
+     "explanation": "多益常考固定結構 be faced with（面臨……），改寫成分詞構句時省略 be 動詞保留過去分詞 Faced，故選 (B)。(A) Facing、(C) To face、(D) Having faced 皆為主動用法，後方直接接受詞（如 Facing severe snowfall），不加介系詞 with。"
+    },
+    {
+     "qNum": 28,
+     "prompt": "",
+     "question": "The board will ______ the amended remote-work policy next month after reviewing legal counsel's final draft.",
+     "options": [
+      "conform",
+      "comply",
+      "adhere",
+      "enact"
+     ],
+     "answer": "D",
+     "tags": [
+      "字彙",
+      "商務字彙"
+     ],
+     "difficulty": "hard",
+     "explanation": "空格後方直接接名詞受詞 the amended remote-work policy，須選及物動詞 enact（正式頒布、實施政策），故選 (D)。(A) conform（須配 to）、(B) comply（須配 with）、(C) adhere（須配 to）皆為不及物動詞，不能直接接受詞，為多益高階常考的及物／不及物陷阱。"
+    },
+    {
+     "qNum": 29,
+     "prompt": "",
+     "question": "Ms. Alvarez was promoted to senior analyst in ______ of her consistent accuracy in market forecasting.",
+     "options": [
+      "recognition",
+      "reputation",
+      "realization",
+      "recommendation"
+     ],
+     "answer": "A",
+     "tags": [
+      "字彙",
+      "熟詞僻義"
+     ],
+     "difficulty": "hard",
+     "explanation": "多益 850+ 必背片語：in recognition of 意為「為了表揚、肯定……」，與升遷語境完全吻合，故選 (A)。(B) reputation（名聲）、(C) realization（體悟／實現）、(D) recommendation（推薦）皆不構成 in ... of 表「表揚」的固定搭配。"
+    },
+    {
+     "qNum": 30,
+     "prompt": "",
+     "question": "Not only did the loyalty campaign boost repeat orders, ______ it also lowered customer acquisition costs.",
+     "options": [
+      "while",
+      "but",
+      "nor",
+      "since"
+     ],
+     "answer": "B",
+     "tags": [
+      "文法",
+      "連接詞"
+     ],
+     "difficulty": "hard",
+     "explanation": "固定對等連接詞組 Not only ... but (also) ...，前半句因 Not only 置於句首而採助動詞倒裝（did ... boost），後半句須以 but 呼應，故選 (B)。(A) while 與 (D) since 皆為從屬連接詞，無法與 Not only 配對；(C) nor 須與 neither 搭配，不可與 Not only 連用。"
+    }
+   ]
+  }
+ ]
+}

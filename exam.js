@@ -12,6 +12,9 @@
  *    Part 1–7 的 100% 原創體驗題組與「AI 原創題庫 JSON 提示詞」。
  * 3. 交卷後計算各 Part 正確率與粗估分數（明示非官方換算），支援六大錯因
  *    標記並存入 IndexedDB，供統計頁與首頁分析最弱 Part 與錯因。
+ * 4. v10：以 App 自己畫的確認視窗（inAppConfirm）取代原生 confirm()；
+ *    內建題庫自動載入（questionsets/index.json）；userEdited 旗標預留；
+ *    圖表 HTML 改用 DOMParser 白名單淨化。
  * 作者：Alex Wang
  * ========================================================= */
 
@@ -604,12 +607,163 @@
   }
 
   /**
-   * 簡易淨化圖表 HTML（保留 table/strong/br 等結構，移除 script 與事件屬性）
+   * 圖表 HTML 淨化（v10：DOMParser 白名單）
+   * 只保留表格與基本排版標籤，屬性只留 colspan / rowspan / class，
+   * script、style、iframe、on* 事件與其他一切都不保留。
    */
+  const GRAPHIC_ALLOWED_TAGS = new Set([
+    'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD', 'DIV', 'P', 'SPAN', 'BR',
+    'STRONG', 'B', 'EM', 'I', 'UL', 'OL', 'LI', 'H3', 'H4', 'CAPTION'
+  ]);
+  const GRAPHIC_ALLOWED_ATTRS = new Set(['colspan', 'rowspan', 'class']);
+
   function sanitizeGraphicHtml(html) {
-    return String(html || '')
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
-      .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    const src = String(html || '');
+    if (!src) return '';
+    const doc = new DOMParser().parseFromString('<!doctype html><body>' + src, 'text/html');
+
+    const cleanNode = (node, outParent) => {
+      node.childNodes.forEach((child) => {
+        if (child.nodeType === 3) { // 文字節點
+          outParent.appendChild(document.createTextNode(child.nodeValue));
+        } else if (child.nodeType === 1) { // 元素節點
+          const tag = child.tagName.toUpperCase();
+          if (GRAPHIC_ALLOWED_TAGS.has(tag)) {
+            const el = document.createElement(tag.toLowerCase());
+            Array.from(child.attributes).forEach((attr) => {
+              const name = attr.name.toLowerCase();
+              if (GRAPHIC_ALLOWED_ATTRS.has(name)) el.setAttribute(name, attr.value);
+            });
+            cleanNode(child, el);
+            outParent.appendChild(el);
+          } else if (tag !== 'SCRIPT' && tag !== 'STYLE' && tag !== 'IFRAME' && tag !== 'OBJECT' && tag !== 'EMBED') {
+            // 不在白名單的標籤：丟掉標籤本身，只保留裡面的純文字／允許的子元素
+            cleanNode(child, outParent);
+          }
+        }
+      });
+    };
+
+    const box = document.createElement('div');
+    cleanNode(doc.body, box);
+    return box.innerHTML;
+  }
+
+  /* =========================================================
+   * 五之一、App 內建確認視窗（取代原生 confirm()，v10）
+   * ---------------------------------------------------------
+   * 原因：內建瀏覽器窗格的 confirm() 會立刻回傳 false，按鈕看起來像失效。
+   * 用法：const ok = await inAppConfirm({ message, title, okText, cancelText, danger });
+   * 可按 Esc、點視窗外或按「取消」＝取消；按「確定」＝確認。
+   * ========================================================= */
+
+  let confirmModalState = null;
+
+  function injectConfirmStyles() {
+    if (document.getElementById('toeic-confirm-style')) return;
+    const style = document.createElement('style');
+    style.id = 'toeic-confirm-style';
+    style.textContent = `
+      .toeic-confirm-backdrop { position: fixed; inset: 0; z-index: 100000; background: rgba(15,23,42,.55);
+        display: flex; align-items: center; justify-content: center; padding: 16px; }
+      .toeic-confirm-box { background: var(--card, #fff); color: var(--text, #1f2937); width: 100%; max-width: 420px;
+        border-radius: 14px; padding: 20px 18px 16px; box-shadow: 0 12px 40px rgba(0,0,0,.35);
+        max-height: calc(100vh - 32px); overflow-y: auto; }
+      .toeic-confirm-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 10px; }
+      .toeic-confirm-msg { font-size: .98rem; line-height: 1.6; margin: 0 0 18px; white-space: pre-line; word-break: break-word; }
+      .toeic-confirm-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+      .toeic-confirm-actions button { min-height: 44px; min-width: 96px; padding: 8px 16px; border-radius: 10px;
+        font-size: 1rem; font-weight: 600; cursor: pointer; border: 1px solid #9ca3af; background: #f3f4f6; color: #111827; }
+      .toeic-confirm-actions button.toeic-confirm-ok { background: #2563eb; border-color: #2563eb; color: #fff; }
+      .toeic-confirm-actions button.toeic-confirm-ok.is-danger { background: #dc2626; border-color: #dc2626; }
+      .toeic-confirm-actions button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+      @media (max-width: 480px) {
+        .toeic-confirm-actions { flex-direction: column-reverse; }
+        .toeic-confirm-actions button { width: 100%; }
+      }`;
+    document.head.appendChild(style);
+  }
+
+  function closeConfirmModal(result) {
+    const st = confirmModalState;
+    if (!st) return;
+    confirmModalState = null;
+    document.removeEventListener('keydown', st.onKey, true);
+    st.backdrop.remove();
+    try { if (st.prevFocus && st.prevFocus.focus) st.prevFocus.focus(); } catch (e) { /* 忽略 */ }
+    st.resolve(result);
+  }
+
+  function inAppConfirm(options) {
+    const opts = typeof options === 'string' ? { message: options } : (options || {});
+    // 若已有一個視窗開著，先把它視為取消
+    if (confirmModalState) closeConfirmModal(false);
+    injectConfirmStyles();
+
+    return new Promise((resolve) => {
+      const backdrop = document.createElement('div');
+      backdrop.className = 'toeic-confirm-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+
+      const box = document.createElement('div');
+      box.className = 'toeic-confirm-box';
+
+      const title = document.createElement('h3');
+      title.className = 'toeic-confirm-title';
+      title.textContent = opts.title || '請確認';
+
+      const msg = document.createElement('p');
+      msg.className = 'toeic-confirm-msg';
+      msg.textContent = opts.message || '';
+
+      const actions = document.createElement('div');
+      actions.className = 'toeic-confirm-actions';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'toeic-confirm-cancel';
+      cancelBtn.textContent = opts.cancelText || '取消';
+
+      const okBtn = document.createElement('button');
+      okBtn.type = 'button';
+      okBtn.className = 'toeic-confirm-ok' + (opts.danger ? ' is-danger' : '');
+      okBtn.textContent = opts.okText || '確定';
+
+      actions.appendChild(cancelBtn);
+      actions.appendChild(okBtn);
+      box.appendChild(title);
+      box.appendChild(msg);
+      box.appendChild(actions);
+      backdrop.appendChild(box);
+
+      const onKey = (ev) => {
+        if (ev.key === 'Escape') {
+          ev.preventDefault();
+          ev.stopPropagation();
+          closeConfirmModal(false);
+        } else if (ev.key === 'Tab') {
+          // 簡易焦點鎖定：只在兩顆按鈕之間循環
+          const items = [cancelBtn, okBtn];
+          const idx = items.indexOf(document.activeElement);
+          ev.preventDefault();
+          const next = ev.shiftKey ? (idx <= 0 ? items.length - 1 : idx - 1) : (idx + 1) % items.length;
+          items[next].focus();
+        }
+      };
+
+      cancelBtn.addEventListener('click', () => closeConfirmModal(false));
+      okBtn.addEventListener('click', () => closeConfirmModal(true));
+      backdrop.addEventListener('click', (ev) => {
+        if (ev.target === backdrop) closeConfirmModal(false);
+      });
+      document.addEventListener('keydown', onKey, true);
+
+      confirmModalState = { backdrop, onKey, resolve, prevFocus: document.activeElement };
+      document.body.appendChild(backdrop);
+      // 預設聚焦在「取消」，避免誤按 Enter 就刪除／交卷
+      cancelBtn.focus();
+    });
   }
 
   /**
@@ -691,6 +845,10 @@
       title: raw.title || '未命名自訂題庫',
       type: raw.type || 'custom',
       createdAt: raw.createdAt || new Date().toISOString(),
+      // v10：userEdited 旗標預留（目前不影響任何同步行為）；內建題庫標記由載入流程另外寫入
+      userEdited: raw.userEdited === true,
+      builtin: raw.builtin === true,
+      builtinVersion: raw.builtinVersion !== undefined ? raw.builtinVersion : '',
       groups: cleanedGroups
     };
   }
@@ -727,6 +885,143 @@
     if (qNum <= 130) return 5;
     if (qNum <= 146) return 6;
     return 7;
+  }
+
+  /* =========================================================
+   * 五之二、內建題庫自動載入與 userEdited 預留（v10）
+   * ---------------------------------------------------------
+   * - 啟動時讀取 questionsets/index.json（網路優先；離線時用 Service Worker 快取）
+   * - 本機沒有該 setId → 匯入；本機是內建題庫且 version 較新、且使用者沒改過 → 更新題庫內容
+   * - 只寫入「單一題庫」：絕不呼叫 importBackupObject，不碰單字、作答紀錄與其他題庫
+   * - 內建題庫匯入不算「使用者新進度」（會還原本機修改時間，不會讓同步按鈕誤報有新進度）
+   * - 使用者刪除內建題庫後，記錄在本機清單，之後不再自動補回
+   * ========================================================= */
+
+  const BUILTIN_INDEX_URL = './questionsets/index.json';
+  let builtinIndexCache = null;   // 本次開啟 App 期間已讀到的 index.json
+  let builtinBusy = false;
+
+  function builtinTombstoneKey() {
+    const suffix = (window.ToeicAccount && window.ToeicAccount.suffix) ? window.ToeicAccount.suffix() : '';
+    return 'toeic900_builtin_removed' + suffix;
+  }
+
+  function readBuiltinTombstones() {
+    try {
+      const list = JSON.parse(localStorage.getItem(builtinTombstoneKey()) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+
+  function addBuiltinTombstone(setId) {
+    try {
+      const list = readBuiltinTombstones();
+      if (!list.includes(setId)) list.push(setId);
+      localStorage.setItem(builtinTombstoneKey(), JSON.stringify(list));
+    } catch (e) { /* 忽略 */ }
+  }
+
+  /** 版本比較：支援數字或 1.2.3 形式；a 比 b 新回傳 true */
+  function isNewerVersion(a, b) {
+    const pa = String(a === undefined || a === null ? '' : a).split('.').map((x) => parseInt(x, 10) || 0);
+    const pb = String(b === undefined || b === null || b === '' ? '0' : b).split('.').map((x) => parseInt(x, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const x = pa[i] || 0;
+      const y = pb[i] || 0;
+      if (x !== y) return x > y;
+    }
+    return false;
+  }
+
+  /** 網路優先；失敗時改讀 Service Worker 的快取 */
+  async function fetchJsonNetworkFirst(url) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (res && res.ok) return await res.json();
+    } catch (e) { /* 走快取 */ }
+    if (typeof caches !== 'undefined') {
+      const hit = await caches.match(url);
+      if (hit) return await hit.json();
+    }
+    return null;
+  }
+
+  /**
+   * 檢查並載入內建題庫；回傳是否有新增或更新（呼叫端據此重畫清單）。
+   * 任何失敗都只在主控台記錄，不影響 App 正常使用。
+   */
+  async function ensureBuiltinQuestionSets() {
+    if (builtinBusy) return false;
+    builtinBusy = true;
+    let changed = false;
+    try {
+      const index = await fetchJsonNetworkFirst(BUILTIN_INDEX_URL);
+      if (index && Array.isArray(index.sets)) builtinIndexCache = index;
+      const entries = (builtinIndexCache && builtinIndexCache.sets) || [];
+      if (entries.length === 0) return false;
+
+      const tombstones = readBuiltinTombstones();
+      const prevModified = window.ToeicDB.getLocalModifiedAt();
+
+      for (const entry of entries) {
+        try {
+          const id = String(entry && entry.id || '');
+          const file = String(entry && entry.file || '');
+          if (!id || !/^[A-Za-z0-9_.-]+\.json$/.test(file)) continue; // 檔名只允許安全字元，避免路徑跳脫
+          if (tombstones.includes(id)) continue;
+
+          const local = await window.ToeicDB.get(window.ToeicDB.STORES.QUESTION_SETS, id);
+          const version = entry.version !== undefined ? entry.version : 1;
+
+          if (local) {
+            // 本機已有：只有「內建題庫、版本較新、使用者沒改過」才更新內容
+            if (!local.builtin) continue;
+            if (local.userEdited === true) continue;
+            if (!isNewerVersion(version, local.builtinVersion)) continue;
+          }
+
+          const raw = await fetchJsonNetworkFirst('./questionsets/' + file);
+          if (!raw || typeof raw !== 'object') continue;
+          raw.setId = id;
+          if (entry.title && !raw.title) raw.title = entry.title;
+          const normalized = normalizeQuestionSet(raw);
+          normalized.builtin = true;
+          normalized.builtinVersion = version;
+          normalized.userEdited = false;
+          if (local && local.createdAt) normalized.createdAt = local.createdAt;
+          if (countQuestionsInSet(normalized) === 0) continue;
+
+          await window.ToeicDB.put(window.ToeicDB.STORES.QUESTION_SETS, normalized);
+          changed = true;
+          window.ToeicUtils.toast(local
+            ? `內建題庫「${normalized.title}」已更新到新版`
+            : `已自動載入內建題庫「${normalized.title}」（${countQuestionsInSet(normalized)} 題）`, 3600);
+        } catch (err) {
+          console.warn('內建題庫載入失敗：', entry, err);
+        }
+      }
+
+      // 內建題庫不算使用者進度：還原本機修改時間，避免雲端同步按鈕誤報「有新進度」
+      if (changed) window.ToeicDB.setLocalModifiedExact(prevModified);
+    } catch (err) {
+      console.warn('內建題庫檢查失敗（不影響使用）：', err);
+    } finally {
+      builtinBusy = false;
+    }
+    return changed;
+  }
+
+  /**
+   * userEdited 預留：未來有「編輯題目／解析」功能時，在儲存處呼叫這個函式，
+   * 該題庫就不會再被內建更新覆蓋。目前沒有任何畫面呼叫它，也不改變現有同步行為。
+   */
+  async function markQuestionSetUserEdited(setId) {
+    const set = await window.ToeicDB.get(window.ToeicDB.STORES.QUESTION_SETS, setId);
+    if (!set || set.userEdited === true) return false;
+    set.userEdited = true;
+    await window.ToeicDB.put(window.ToeicDB.STORES.QUESTION_SETS, set);
+    return true;
   }
 
   /* =========================================================
@@ -1690,11 +1985,18 @@
    * 十一、子分頁切換與全部事件綁定
    * ========================================================= */
 
-  function switchExamSubView(viewName) {
+  async function switchExamSubView(viewName) {
     // 離開作答中或結果頁時確保語音停止
     if (activeRun) {
-      if (!confirm('測驗正在進行中，切換分頁將結束本次作答，確定嗎？')) return;
-      stopActiveRun();
+      const ok = await inAppConfirm({
+        title: '離開測驗？',
+        message: '測驗正在進行中，切換分頁將結束本次作答，確定嗎？',
+        okText: '結束作答並切換',
+        cancelText: '繼續作答',
+        danger: true
+      });
+      if (!ok) return;
+      if (activeRun) stopActiveRun();
     }
     $('exam-runner')?.classList.add('hidden');
     $('exam-result')?.classList.add('hidden');
@@ -1746,11 +2048,24 @@
     });
 
     // 作答區控制按鈕
-    $('btn-submit-exam')?.addEventListener('click', () => {
-      if (confirm('確定要立即交卷並計算成績嗎？')) submitActiveExam();
+    $('btn-submit-exam')?.addEventListener('click', async () => {
+      const ok = await inAppConfirm({
+        title: '交卷',
+        message: '確定要立即交卷並計算成績嗎？',
+        okText: '交卷',
+        cancelText: '繼續作答'
+      });
+      if (ok && activeRun) submitActiveExam();
     });
-    $('btn-abort-exam')?.addEventListener('click', () => {
-      if (confirm('確定要放棄本次作答並返回大廳嗎？')) {
+    $('btn-abort-exam')?.addEventListener('click', async () => {
+      const ok = await inAppConfirm({
+        title: '放棄作答',
+        message: '確定要放棄本次作答並返回大廳嗎？',
+        okText: '放棄並返回',
+        cancelText: '繼續作答',
+        danger: true
+      });
+      if (ok) {
         stopActiveRun();
         switchExamSubView('lobby');
       }
@@ -1853,8 +2168,18 @@
     $('exam-bank-list')?.addEventListener('click', async (e) => {
       const delBtn = e.target.closest('.btn-del-set');
       if (!delBtn) return;
-      if (!confirm('確定要刪除這組題庫嗎？')) return;
-      await window.ToeicDB.delete(window.ToeicDB.STORES.QUESTION_SETS, delBtn.dataset.id);
+      const delId = delBtn.dataset.id;
+      const delSet = questionSetsCache.find((x) => x.setId === delId);
+      const ok = await inAppConfirm({
+        title: '刪除題庫',
+        message: `確定要刪除這組題庫嗎？${delSet ? '\n「' + delSet.title + '」' : ''}\n（作答紀錄不會被刪除）`,
+        okText: '刪除',
+        cancelText: '取消',
+        danger: true
+      });
+      if (!ok) return;
+      if (delSet && delSet.builtin) addBuiltinTombstone(delId); // 內建題庫被刪後不再自動補回
+      await window.ToeicDB.delete(window.ToeicDB.STORES.QUESTION_SETS, delId);
       await refreshBank();
       window.ToeicUtils.toast('已刪除題庫');
     });
@@ -1922,11 +2247,21 @@
     buildAnswerSheetGrid();
     bindEvents();
     await refreshBank();
+    // v10：背景檢查內建題庫（不阻擋啟動；有新增或更新才重畫清單）
+    ensureBuiltinQuestionSets().then((changed) => { if (changed) refreshBank(); });
+  }
+
+  /** 供 app.js 在雲端下載／還原備份後呼叫：重畫清單，並補回被覆蓋掉的內建題庫 */
+  async function refreshBankAndBuiltin() {
+    await refreshBank();
+    if (await ensureBuiltinQuestionSets()) await refreshBank();
   }
 
   window.ToeicExam = {
     init,
-    refreshBank,
+    refreshBank: refreshBankAndBuiltin,
+    markQuestionSetUserEdited,
+    confirm: inAppConfirm,
     stopActiveRun,
     forceStopAudio,
     PART_NAMES,
