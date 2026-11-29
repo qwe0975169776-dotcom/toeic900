@@ -37,6 +37,77 @@
   }
 
   /* =========================================================
+   * 一之二、App 版本檢查與強制更新（加到主畫面的 App 沒有重新整理鈕時使用）
+   * ========================================================= */
+
+  async function getInstalledVersion() {
+    if (!('caches' in window)) return null;
+    try {
+      const keys = await caches.keys();
+      const nums = keys.map((k) => (k.match(/^toeic900-cache-v(\d+)$/) || [])[1]).filter(Boolean).map(Number);
+      return nums.length ? Math.max(...nums) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function getLatestVersion() {
+    const res = await fetch('./sw.js?check=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const m = text.match(/toeic900-cache-v(\d+)/);
+    return m ? Number(m[1]) : null;
+  }
+
+  async function checkForUpdate({ silent = false } = {}) {
+    const info = $('app-version-info');
+    if (!silent && info) info.textContent = '檢查中…';
+    try {
+      const [installed, latest] = await Promise.all([getInstalledVersion(), getLatestVersion()]);
+      const hasUpdate = latest !== null && installed !== null && latest > installed;
+      if (info) {
+        info.textContent = installed === null
+          ? `最新版本是 v${latest}。這台裝置還沒有離線版快取，重新整理一次就會是最新版。`
+          : hasUpdate
+            ? `目前是 v${installed}，最新是 v${latest}：有新版本，請按「重新整理到最新版」。`
+            : `目前是 v${installed}，已經是最新版。`;
+      }
+      if (hasUpdate && silent) {
+        window.ToeicUtils.toast(`有新版本 v${latest}！到「設定與備份」最上方按「重新整理到最新版」。`, 6000);
+      }
+      return { installed, latest, hasUpdate };
+    } catch (err) {
+      if (!silent && info) info.textContent = '檢查失敗：目前可能沒有網路，請連上網路後再試一次。';
+      return null;
+    }
+  }
+
+  async function forceUpdate() {
+    if (!navigator.onLine) {
+      window.ToeicUtils.toast('目前沒有網路，連上網路後再更新。', 3500);
+      return;
+    }
+    const info = $('app-version-info');
+    if (info) info.textContent = '正在更新，畫面會自動重新載入…';
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter((k) => k.startsWith('toeic900-cache')).map((k) => caches.delete(k)));
+      }
+    } catch (err) {
+      console.warn('清除舊版快取失敗：', err);
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', String(Date.now()));
+    window.location.replace(url.toString());
+  }
+  window.ToeicAppUpdate = { checkForUpdate, forceUpdate, getInstalledVersion, getLatestVersion };
+
+  /* =========================================================
    * 二、分頁導覽控制
    * ========================================================= */
 
@@ -66,6 +137,7 @@
       window.ToeicDictation?.onShow();
     } else if (pageName === 'settings') {
       renderSettingsPage();
+      checkForUpdate({ silent: false });
     } else if (pageName === 'flashcard') {
       window.ToeicFlashcard?.loadSession(false);
     }
@@ -554,6 +626,8 @@
     });
 
     // 首頁三大快速入口按鈕
+    $('btn-check-update')?.addEventListener('click', () => checkForUpdate());
+    $('btn-force-update')?.addEventListener('click', forceUpdate);
     $('btn-dash-go-flashcard')?.addEventListener('click', () => navigateTo('flashcard'));
     $('btn-dash-go-exam')?.addEventListener('click', () => navigateTo('exam'));
     $('btn-dash-go-placement')?.addEventListener('click', () => {
@@ -1001,6 +1075,8 @@
       await renderSettingsPage();
       updateBackupReminderBanner();
       startAutoStudyTimer();
+      // 開啟 App 幾秒後在背景檢查一次是否有新版本，有的話跳出提醒
+      setTimeout(() => { if (navigator.onLine) checkForUpdate({ silent: true }); }, 4000);
     } catch (err) {
       console.error('應用程式初始化失敗：', err);
       alert('程式初始化失敗，請確認所有檔案（db.js, vocab.js, flashcard.js, exam.js, stats.js, app.js）都已正確存入同一個資料夾。錯誤訊息：' + err.message);
