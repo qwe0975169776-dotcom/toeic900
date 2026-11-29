@@ -31,6 +31,7 @@ const CORE_ASSETS = [
   './questionsets/part7_double_set01.json',
   './questionsets/part7_triple_set01.json',
   './questionsets/part7_single_set01.json',
+  './questionsets/part2_set01.json',
   './questionsets/skimming-data.json',
   './questionsets/placement.json'
 ];

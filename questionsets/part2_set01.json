@@ -1,0 +1,957 @@
+{
+  "setId": "part2_set01",
+  "title": "Part 2 應答問題（第 1 回）",
+  "type": "part2",
+  "groups": [
+    {
+      "groupId": "p2_1",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q1",
+          "accent": "en-US",
+          "gender": "female"
+        },
+        {
+          "id": "A1",
+          "accent": "en-GB",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 7,
+          "prompt": "Where did you put the spare toner cartridges for the third-floor printer?",
+          "question": "",
+          "options": [
+            "We printed fifty extra copies for this afternoon's seminar.",
+            "On the top shelf inside the supply closet.",
+            "He ordered two new cartridges from the vendor yesterday."
+          ],
+          "answer": "B",
+          "tags": [
+            "Wh問句",
+            "重複字陷阱",
+            "疑問詞錯置"
+          ],
+          "difficulty": "easy",
+          "explanation": "問句詢問備用碳粉匣放在哪裡（Where），(B) 直接回答「在儲藏室最上層的架子上」，完全符合地點提問。(A) 重複字陷阱（printer 對應 printed），答非所問；(C) 重複 cartridges 且為對象錯置與疑問詞錯置，回答訂購行為而非擺放地點。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_2",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q2",
+          "accent": "en-AU",
+          "gender": "male"
+        },
+        {
+          "id": "A2",
+          "accent": "en-CA",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 8,
+          "prompt": "Who is leading the onboarding orientation for our new summer interns?",
+          "question": "",
+          "options": [
+            "Hannah from human resources volunteered to run it.",
+            "They completed their onboarding paperwork before the deadline.",
+            "I think the orientation starts right after the lunch break."
+          ],
+          "answer": "A",
+          "tags": [
+            "Wh問句",
+            "重複字陷阱",
+            "時態陷阱",
+            "對象錯置",
+            "疑問詞錯置"
+          ],
+          "difficulty": "medium",
+          "explanation": "問句詢問誰（Who）負責帶領暑期實習生的新人訓練，(A) 明確指出人資部的 Hannah 自願負責，直接回答人選。(B) 重複字陷阱（onboarding），同時為對象錯置與時態陷阱，轉為描述實習生已完成報到文件，未回答帶領者是誰；(C) 重複 orientation 且為疑問詞錯置，回答了時間（When）而非人選。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_3",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q3",
+          "accent": "en-GB",
+          "gender": "female"
+        },
+        {
+          "id": "A3",
+          "accent": "en-AU",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 9,
+          "prompt": "Did the freight carrier confirm delivery of the ceramic tiles?",
+          "question": "",
+          "options": [
+            "Yes, they arrived at the loading dock at nine.",
+            "I'm carrying the sample box to the showroom now.",
+            "The tile floor in the lobby was polished last weekend."
+          ],
+          "answer": "A",
+          "tags": [
+            "Yes/No問句",
+            "相似音陷阱",
+            "重複字陷阱"
+          ],
+          "difficulty": "easy",
+          "explanation": "問句以 Did 詢問貨運公司是否已確認磁磚送達，(A) 以 Yes 正面回應並補充九點已送抵卸貨碼頭。(B) 相似音／同字根陷阱（carrier 對應 carrying），話題偏離；(C) 重複字陷阱（tiles 對應 tile），談論大廳地板打蠟，與送貨無關。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_4",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q4",
+          "accent": "en-CA",
+          "gender": "male"
+        },
+        {
+          "id": "A4",
+          "accent": "en-US",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 10,
+          "prompt": "When will the revised quarterly budget be ready for the board?",
+          "question": "",
+          "options": [
+            "We already boarded the early express train to Manchester.",
+            "In the main conference room on the fourth floor.",
+            "Claire is still waiting on the final sales figures."
+          ],
+          "answer": "C",
+          "tags": [
+            "Wh問句",
+            "間接回答",
+            "重複字陷阱",
+            "疑問詞錯置"
+          ],
+          "difficulty": "hard",
+          "explanation": "問句詢問修訂後的季度預算何時（When）會準備好提交給董事會，(C) 屬於間接回答，說明 Claire 還在等最終銷售數據，隱含目前無法確定完成時間。(A) 重複字／一字多義陷阱（board 董事會 對應 boarded 登車）且時態錯誤；(B) 疑問詞錯置，回答了地點（Where）而非時間。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_5",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q5",
+          "accent": "en-US",
+          "gender": "male"
+        },
+        {
+          "id": "A5",
+          "accent": "en-AU",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 11,
+          "prompt": "Would you prefer the window booth or a table near the patio?",
+          "question": "",
+          "options": [
+            "The catering menu includes three vegetarian appetizers.",
+            "Let's sit by the patio while the breeze is nice.",
+            "They installed new glass windows along the patio yesterday."
+          ],
+          "answer": "B",
+          "tags": [
+            "選擇問句",
+            "重複字陷阱",
+            "聯想字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "medium",
+          "explanation": "選擇問句讓對方在靠窗卡座與露台旁桌位間二選一，(B) 明確選擇露台旁並給出理由（微風很舒服）。(A) 聯想字陷阱，由餐廳座位聯想到外燴菜單；(C) 重複 window 與 patio 且為時態陷阱，描述昨天裝修窗戶的過去事件。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_6",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q6",
+          "accent": "en-GB",
+          "gender": "male"
+        },
+        {
+          "id": "A6",
+          "accent": "en-CA",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 12,
+          "prompt": "How long does the shuttle take from the airport to our hotel?",
+          "question": "",
+          "options": [
+            "It's about twenty kilometers south of the downtown area.",
+            "The hotel lobby stays open twenty-four hours a day.",
+            "Roughly twenty-five minutes without heavy traffic."
+          ],
+          "answer": "C",
+          "tags": [
+            "Wh問句",
+            "重複字陷阱",
+            "疑問詞錯置"
+          ],
+          "difficulty": "medium",
+          "explanation": "問句以 How long 詢問機場到飯店的接駁車程需要多久，(C) 直接回答「不塞車的話大約 25 分鐘」。(A) 疑問詞錯置，回答距離（How far）而非時間；(B) 重複 hotel 且搭配數字時間（24 hours）做聯想誘答，實際說的是大廳開放時間。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_7",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q7",
+          "accent": "en-AU",
+          "gender": "female"
+        },
+        {
+          "id": "A7",
+          "accent": "en-US",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 13,
+          "prompt": "The server update caused our billing dashboard to freeze twice this morning.",
+          "question": "",
+          "options": [
+            "I'll submit an urgent ticket to the IT desk right away.",
+            "You should bring a heavier coat if it's freezing outside today.",
+            "The client paid the monthly bill by wire transfer yesterday."
+          ],
+          "answer": "A",
+          "tags": [
+            "直述句",
+            "重複字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "medium",
+          "explanation": "直述句反映系統更新導致帳務儀表板當機（freeze）的問題，(A) 提出立即向 IT 部門提交緊急報修單的解決行動，回應自然。(B) 一字多義／重複字陷阱（電腦當機 freeze 對應天氣極冷 freezing）；(C) 重複字陷阱（billing 對應 bill）且時態為昨天已付款，與系統故障無關。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_8",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q8",
+          "accent": "en-CA",
+          "gender": "female"
+        },
+        {
+          "id": "A8",
+          "accent": "en-GB",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 14,
+          "prompt": "Have the external auditors finished reviewing our payroll records yet?",
+          "question": "",
+          "options": [
+            "The new audio equipment was delivered to the studio.",
+            "Not quite, they asked for a few more receipts.",
+            "She recorded the entire keynote speech on her tablet."
+          ],
+          "answer": "B",
+          "tags": [
+            "Yes/No問句",
+            "相似音陷阱",
+            "重複字陷阱"
+          ],
+          "difficulty": "medium",
+          "explanation": "問句詢問外部稽核人員是否已審完薪資紀錄，(B) 以 Not quite 委婉否定，並說明他們還要幾張收據。(A) 相似音陷阱（auditors 對應 audio）；(C) 一字多義／重複字陷阱（名詞紀錄 records 對應動詞錄音 recorded），與薪資稽核無關。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_9",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q9",
+          "accent": "en-US",
+          "gender": "female"
+        },
+        {
+          "id": "A9",
+          "accent": "en-CA",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 15,
+          "prompt": "Why did procurement switch to a different packaging supplier this quarter?",
+          "question": "",
+          "options": [
+            "The light switch near the entrance needs to be replaced.",
+            "Didn't you see the memo about the price hike?",
+            "They will ship the remaining packages on Friday afternoon."
+          ],
+          "answer": "B",
+          "tags": [
+            "Wh問句",
+            "反問",
+            "間接回答",
+            "重複字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "hard",
+          "explanation": "問句詢問採購部為何（Why）更換包裝供應商，(B) 以反問句「你沒看到漲價通知的備忘錄嗎？」間接點出原因是原供應商漲價。(A) 一字多義／重複字陷阱（動詞更換 switch 對應名詞電燈開關 switch）；(C) 重複字陷阱（packaging 對應 packages）且為未來時態，未解釋更換原因。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_10",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q10",
+          "accent": "en-GB",
+          "gender": "male"
+        },
+        {
+          "id": "A10",
+          "accent": "en-US",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 16,
+          "prompt": "Didn't the maintenance crew fix the leaking pipe in the basement?",
+          "question": "",
+          "options": [
+            "Yes, we need to maintain a strict safety checklist.",
+            "He placed the heavy toolbox right beside the elevator.",
+            "They're waiting for a replacement valve to arrive."
+          ],
+          "answer": "C",
+          "tags": [
+            "附加問句",
+            "間接回答",
+            "相似音陷阱",
+            "聯想字陷阱",
+            "對象錯置"
+          ],
+          "difficulty": "hard",
+          "explanation": "否定問句確認維修組是否還沒修好地下室漏水水管，(C) 以間接回答說明他們還在等替換閥門送達，意即尚未修好。(A) 相似音／同字根陷阱（maintenance 對應 maintain），話題轉向安全清單；(B) 聯想字陷阱（維修聯想到 toolbox）且對象錯置（the crew 變成單數 he）。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_11",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q11",
+          "accent": "en-AU",
+          "gender": "male"
+        },
+        {
+          "id": "A11",
+          "accent": "en-GB",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 17,
+          "prompt": "Could you move Thursday's design review to three o'clock instead?",
+          "question": "",
+          "options": [
+            "Sure, I'll send out an updated calendar invite.",
+            "The design team moved into the east wing last month.",
+            "I really enjoyed reading the positive customer reviews."
+          ],
+          "answer": "A",
+          "tags": [
+            "請求提議",
+            "重複字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "easy",
+          "explanation": "請求句詢問能否將週四的設計審查改至三點，(A) 爽快答應並表示會寄出更新後的行事曆邀請。(B) 重複 design 與 move（改期變成搬遷）且為過去時態；(C) 重複字陷阱（design review 審查會議 對應 customer reviews 顧客評價）。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_12",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q12",
+          "accent": "en-CA",
+          "gender": "female"
+        },
+        {
+          "id": "A12",
+          "accent": "en-AU",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 18,
+          "prompt": "What did the marketing agency propose for our autumn product launch?",
+          "question": "",
+          "options": [
+            "The launch event is scheduled for the second week of October.",
+            "We hired the same agency for last spring's campaign.",
+            "A short video series featuring our loyal customers."
+          ],
+          "answer": "C",
+          "tags": [
+            "Wh問句",
+            "重複字陷阱",
+            "疑問詞錯置",
+            "時態陷阱"
+          ],
+          "difficulty": "medium",
+          "explanation": "問句詢問行銷公司針對秋季新品發表提出了什麼方案（What），(C) 直接以名詞片語回答提案內容「一系列以忠實顧客為主角的短片」。(A) 重複 launch 且為疑問詞錯置，回答了活動舉辦時間（When）而非提案內容；(B) 重複 agency 且為時態／情境錯置，談論去年春季曾聘請同一家公司，未說明本次提案。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_13",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q13",
+          "accent": "en-US",
+          "gender": "male"
+        },
+        {
+          "id": "A13",
+          "accent": "en-GB",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 19,
+          "prompt": "Is the legal department ready to sign off on the lease agreement?",
+          "question": "",
+          "options": [
+            "Please leave your signature at the bottom of the page.",
+            "Marcus is still checking the renewal clause.",
+            "They leased a larger warehouse near the harbor last year."
+          ],
+          "answer": "B",
+          "tags": [
+            "Yes/No問句",
+            "間接回答",
+            "重複字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "hard",
+          "explanation": "問句詢問法務部是否準備好核准租約，(B) 間接表示尚未完成，因為 Marcus 仍在檢查續約條款。(A) 重複字／同字根陷阱（sign off 核准 對應 signature 簽名），變成指示對方簽名；(C) 重複 lease 且為過去時態，談論去年租倉庫的事。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_14",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q14",
+          "accent": "en-AU",
+          "gender": "female"
+        },
+        {
+          "id": "A14",
+          "accent": "en-CA",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 20,
+          "prompt": "Should we print the event brochures in-house or hire a local press?",
+          "question": "",
+          "options": [
+            "Our color printer has been jamming all morning.",
+            "Yes, the local press will cover the opening ceremony.",
+            "We already handed out the brochures at the front desk."
+          ],
+          "answer": "A",
+          "tags": [
+            "選擇問句",
+            "間接回答",
+            "重複字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "hard",
+          "explanation": "選擇問句詢問活動手冊要公司內印還是外包給當地印刷廠（local press），(A) 間接回答公司彩色印表機一整個早上都在卡紙，暗示應該外包印刷。(B) 用 Yes 回答選擇問句，且落入一字多義陷阱（印刷廠 press 對應新聞媒體 press）；(C) 重複 brochures 且時態衝突，稱已發完手冊。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_15",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q15",
+          "accent": "en-GB",
+          "gender": "female"
+        },
+        {
+          "id": "A15",
+          "accent": "en-AU",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 21,
+          "prompt": "How often does the assembly line undergo a full safety inspection?",
+          "question": "",
+          "options": [
+            "The inspector spent two hours checking the conveyor belt.",
+            "We assembled the display booths before the doors opened.",
+            "Once every two weeks, right before the night shift."
+          ],
+          "answer": "C",
+          "tags": [
+            "Wh問句",
+            "重複字陷阱",
+            "疑問詞錯置",
+            "時態陷阱"
+          ],
+          "difficulty": "easy",
+          "explanation": "問句以 How often 詢問組裝線多久進行一次全面安全檢查，(C) 直接回答頻率「每兩週一次，就在夜班開始前」。(A) 重複字根（inspection 對應 inspector）且疑問詞錯置，回答花了多久（How long）；(B) 重複字根（assembly 對應 assembled）且為過去時態。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_16",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q16",
+          "accent": "en-CA",
+          "gender": "male"
+        },
+        {
+          "id": "A16",
+          "accent": "en-US",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 22,
+          "prompt": "I can't seem to find the updated price list for the winter collection.",
+          "question": "",
+          "options": [
+            "The winter jacket won first prize at the fashion show.",
+            "They listed the store hours on the front glass door.",
+            "Have you checked the shared folder on the drive?"
+          ],
+          "answer": "C",
+          "tags": [
+            "直述句",
+            "反問",
+            "間接回答",
+            "相似音陷阱",
+            "重複字陷阱"
+          ],
+          "difficulty": "hard",
+          "explanation": "直述句表示找不到冬季系列更新後的價目表，(C) 以反問句建議對方查看雲端硬碟的共用資料夾，提供具體找尋線索。(A) 相似音陷阱（price 對應 prize）並重複 winter；(B) 重複字陷阱（price list 對應動詞 listed），談論門口營業時間。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_17",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q17",
+          "accent": "en-US",
+          "gender": "female"
+        },
+        {
+          "id": "A17",
+          "accent": "en-AU",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 23,
+          "prompt": "Are you attending the keynote workshop on sustainable packaging tomorrow?",
+          "question": "",
+          "options": [
+            "The workshop is located in Hall B on the mezzanine.",
+            "I'd love to, but I have a client call then.",
+            "He forgot to leave the spare room key at reception."
+          ],
+          "answer": "B",
+          "tags": [
+            "Yes/No問句",
+            "重複字陷阱",
+            "相似音陷阱",
+            "疑問詞錯置",
+            "對象錯置"
+          ],
+          "difficulty": "medium",
+          "explanation": "問句詢問對方明天是否參加永續包裝主題工作坊，(B) 禮貌婉拒並說明屆時有客戶電話會議。(A) 重複 workshop 且疑問詞錯置，回答地點而非是否參加；(C) 相似音陷阱（keynote 對應 key）且對象錯置（you 變成 he）。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_18",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q18",
+          "accent": "en-GB",
+          "gender": "male"
+        },
+        {
+          "id": "A18",
+          "accent": "en-CA",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 24,
+          "prompt": "How much will it cost to renovate the reception lounge?",
+          "question": "",
+          "options": [
+            "The contractor hasn't sent the final estimate yet.",
+            "We hosted a welcome reception for the visiting delegates.",
+            "The lounge chairs are much more comfortable than before."
+          ],
+          "answer": "A",
+          "tags": [
+            "Wh問句",
+            "間接回答",
+            "重複字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "hard",
+          "explanation": "問句詢問翻修接待大廳需要多少費用（How much），(A) 屬於「尚不確定但提供線索」的間接回答，說明包商還沒寄出最終估價單。(B) 重複字／一字多義陷阱（reception 接待櫃檯 對應歡迎酒會）且為過去時態；(C) 重複 lounge 與 much，評論椅子舒適度，答非所問。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_19",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q19",
+          "accent": "en-AU",
+          "gender": "male"
+        },
+        {
+          "id": "A19",
+          "accent": "en-US",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 25,
+          "prompt": "Why don't we carpool to the regional trade show on Friday?",
+          "question": "",
+          "options": [
+            "She rented a compact car for her trip last Friday.",
+            "That sounds great, I can drive my sedan.",
+            "The trade show attracted over five hundred visitors last year."
+          ],
+          "answer": "B",
+          "tags": [
+            "請求提議",
+            "重複字陷阱",
+            "對象錯置",
+            "時態陷阱"
+          ],
+          "difficulty": "medium",
+          "explanation": "Why don't we... 是提出「週五一起共乘去區域商展」的提議句，(B) 欣然接受並提議開自己的房車。(A) 重複 car（對應 carpool）與 Friday，但為對象錯置（we 變成 she）與時態陷阱（上週五已租車）；(C) 重複 trade show 且為過去時態，敘述去年參觀人數，未回應共乘提議。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_20",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q20",
+          "accent": "en-CA",
+          "gender": "female"
+        },
+        {
+          "id": "A20",
+          "accent": "en-GB",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 26,
+          "prompt": "You've already backed up the patient appointment database, haven't you?",
+          "question": "",
+          "options": [
+            "My back has been aching since I moved those boxes.",
+            "We rescheduled three afternoon appointments for next Tuesday.",
+            "Actually, it's still running in the background."
+          ],
+          "answer": "C",
+          "tags": [
+            "附加問句",
+            "重複字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "medium",
+          "explanation": "附加問句確認對方是否已經備份完病患預約資料庫，(C) 以 Actually 溫和更正，表示備份程序仍在背景執行中。(A) 一字多義／重複字陷阱（backed up 備份 對應身體部位 back 背部）；(B) 重複字陷阱（appointment 對應 appointments），同屬診所行政情境，但談論的是改期預約而非資料庫備份進度。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_21",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q21",
+          "accent": "en-US",
+          "gender": "male"
+        },
+        {
+          "id": "A21",
+          "accent": "en-CA",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 27,
+          "prompt": "Will the lab samples be stored in Building A or Building C?",
+          "question": "",
+          "options": [
+            "In Building C, where the refrigeration units are.",
+            "The new storage cabinets will be delivered next Monday.",
+            "They collected twenty water samples from the river earlier."
+          ],
+          "answer": "A",
+          "tags": [
+            "選擇問句",
+            "重複字陷阱",
+            "疑問詞錯置",
+            "時態陷阱"
+          ],
+          "difficulty": "easy",
+          "explanation": "選擇問句詢問實驗室樣本將存放在 A 棟還是 C 棟，(A) 直接選出 C 棟並補充那裡有冷藏設備。(B) 同字根／重複字陷阱（stored 對應 storage）且為疑問詞錯置，回答新儲物櫃何時送達（When），未選擇棟別；(C) 重複 samples 且為過去時態，描述先前採樣而非存放位置。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_22",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q22",
+          "accent": "en-GB",
+          "gender": "female"
+        },
+        {
+          "id": "A22",
+          "accent": "en-US",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 28,
+          "prompt": "Who authorized the overtime hours for the weekend warehouse crew?",
+          "question": "",
+          "options": [
+            "The warehouse crew worked six extra hours on Saturday.",
+            "You'd have to ask the operations manager.",
+            "The author signed copies of her new business book."
+          ],
+          "answer": "B",
+          "tags": [
+            "Wh問句",
+            "間接回答",
+            "重複字陷阱",
+            "相似音陷阱",
+            "疑問詞錯置"
+          ],
+          "difficulty": "medium",
+          "explanation": "問句詢問是誰（Who）核准週末倉儲人員的加班時數，(B) 屬於「自己不清楚但提供對象線索」的間接回答，建議去問營運經理。(A) 重複 warehouse、crew 與 hours，且為疑問詞錯置，只陳述週六加班了幾小時，未回答核准者是誰；(C) 相似音陷阱（authorized 核准 對應 author 作者）。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_23",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q23",
+          "accent": "en-AU",
+          "gender": "female"
+        },
+        {
+          "id": "A23",
+          "accent": "en-GB",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 29,
+          "prompt": "Does this security badge grant access to the rooftop terrace?",
+          "question": "",
+          "options": [
+            "The research grant was approved by the committee.",
+            "Only senior staff have clearance for that floor.",
+            "We hired a new security guard for the front gate."
+          ],
+          "answer": "B",
+          "tags": [
+            "Yes/No問句",
+            "間接回答",
+            "重複字陷阱",
+            "聯想字陷阱"
+          ],
+          "difficulty": "hard",
+          "explanation": "問句詢問這張門禁卡是否能通往頂樓露台，(B) 間接回答「只有資深員工有該樓層的通行權限」，藉此回應權限限制。(A) 一字多義／重複字陷阱（動詞准許 grant 對應名詞補助款 grant）；(C) 重複 security 並聯想到保安人員，與門禁卡權限無關。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_24",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q24",
+          "accent": "en-CA",
+          "gender": "male"
+        },
+        {
+          "id": "A24",
+          "accent": "en-AU",
+          "gender": "female"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 30,
+          "prompt": "Ms. Nakamura's flight from Osaka has been delayed by two hours.",
+          "question": "",
+          "options": [
+            "She usually prefers a window seat on long flights.",
+            "The luggage carousel is right around the corner.",
+            "Then I'll push her airport pickup back to five."
+          ],
+          "answer": "C",
+          "tags": [
+            "直述句",
+            "間接回答",
+            "重複字陷阱",
+            "聯想字陷阱"
+          ],
+          "difficulty": "hard",
+          "explanation": "直述句告知中村女士從大阪起飛的班機延誤兩小時，(C) 立即做出對應調整「那我把她的接機時間延後到五點」，邏輯連貫。(A) 重複 flight 但只談個人座位偏好，未回應班機延誤；(B) 聯想字陷阱，由搭機聯想到行李轉盤，與延誤無關。"
+        }
+      ]
+    },
+    {
+      "groupId": "p2_25",
+      "part": 2,
+      "speakers": [
+        {
+          "id": "Q25",
+          "accent": "en-US",
+          "gender": "female"
+        },
+        {
+          "id": "A25",
+          "accent": "en-GB",
+          "gender": "male"
+        }
+      ],
+      "script": [],
+      "questions": [
+        {
+          "qNum": 31,
+          "prompt": "Would you mind proofreading my presentation slides before the client arrives?",
+          "question": "",
+          "options": [
+            "Can it wait until I finish this expense report?",
+            "I don't mind sitting in the back row during the talk.",
+            "The clients were really impressed by your slides yesterday."
+          ],
+          "answer": "A",
+          "tags": [
+            "請求提議",
+            "反問",
+            "間接回答",
+            "重複字陷阱",
+            "時態陷阱"
+          ],
+          "difficulty": "hard",
+          "explanation": "請求句拜託對方在客戶抵達前幫忙校對簡報投影片，(A) 以反問句「可以等我做完這份費用報告嗎？」表示願意幫忙但需稍等。(B) 重複 mind 並由簡報聯想到演講座位，答非所問；(C) 重複 client 與 slides 且時態衝突，變成昨天已經簡報完畢。"
+        }
+      ]
+    }
+  ]
+}
