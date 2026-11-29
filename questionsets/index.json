@@ -47,6 +47,12 @@
       "title": "Part 4 簡短獨白（第 1 回，10 段 30 題）",
       "version": 1,
       "file": "part4_set01.json"
+    },
+    {
+      "id": "part1_set01",
+      "title": "Part 1 照片描述（第 1 回，6 題）",
+      "version": 1,
+      "file": "part1_set01.json"
     }
   ]
 }

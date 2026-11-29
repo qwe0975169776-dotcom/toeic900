@@ -1,0 +1,224 @@
+{
+ "setId": "part1_set01",
+ "title": "Part 1 照片描述（第 1 回）",
+ "type": "part1",
+ "groups": [
+  {
+   "groupId": "p1_1",
+   "part": 1,
+   "imageKey": "p1s1_01",
+   "imageHint": "一位穿著白袍與護目鏡的女性研究員站在實驗室工作台前，手持滴管將液體滴入玻璃燒杯中，一旁放著顯微鏡，後方架上排列著玻璃燒瓶。",
+   "script": [],
+   "questions": [
+    {
+     "qNum": 1,
+     "prompt": "",
+     "question": "",
+     "options": [
+      "She is looking through a microscope.",
+      "She is transferring liquid into a container.",
+      "She is wiping down a laboratory counter.",
+      "She is putting on a pair of gloves."
+     ],
+     "answer": "B",
+     "tags": [
+      "單人動作",
+      "實驗室",
+      "上下義替換"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確答案為 (B)：照片中研究員正用滴管將液體滴入玻璃燒杯，多益常以上位詞 container（容器）替換具體的 beaker（燒杯）。\n(A) 陷阱：畫面中確實有顯微鏡（microscope），但她並沒有透過顯微鏡觀察，屬於「有物但動作錯」。\n(C) 陷阱：她正在操作滴管，並未擦拭（wiping down）實驗台。\n(D) 陷阱：她已經戴著手套，並非正在「戴上」（putting on）手套，屬於動作與狀態混淆。"
+    }
+   ],
+   "passage": "",
+   "speakers": [
+    {
+     "id": "N1",
+     "accent": "en-US",
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "groupId": "p1_2",
+   "part": 1,
+   "imageKey": "p1s1_02",
+   "imageHint": "一位穿著白色圍裙的男廚師站在餐廳廚房的不鏽鋼工作台旁，拿著主廚刀在木砧板上切新鮮蔬菜，上方金屬架掛著鍋具。",
+   "script": [],
+   "questions": [
+    {
+     "qNum": 2,
+     "prompt": "",
+     "question": "",
+     "options": [
+      "A chef is washing pots in a sink.",
+      "A man is hanging cookware from a rack.",
+      "A worker is shopping for fresh vegetables.",
+      "A cook is slicing produce on a board."
+     ],
+     "answer": "D",
+     "tags": [
+      "單人動作",
+      "餐廳廚房",
+      "相似音陷阱"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確答案為 (D)：照片中廚師（cook）正在砧板（board）上切（slicing）新鮮蔬果（produce）。\n(A) 陷阱：畫面中有鍋子（pots），但廚師在切菜而非在水槽洗鍋，屬於「有物但動作錯」。\n(B) 陷阱：鍋具（cookware）已經掛在架子上了，他並沒有正在「掛上去」（is hanging），屬於狀態誤用為進行動作。\n(C) 陷阱：shopping（購物）與 chopping（切碎）發音相似，屬於相似音干擾陷阱。"
+    }
+   ],
+   "passage": "",
+   "speakers": [
+    {
+     "id": "N2",
+     "accent": "en-GB",
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "groupId": "p1_3",
+   "part": 1,
+   "imageKey": "p1s1_03",
+   "imageHint": "在機場報到櫃檯，一位穿深藍色制服的女性地勤人員面帶微笑，隔著櫃檯將一張空白登機證遞給男性旅客，旅客身旁地板上放著一個登機箱。",
+   "script": [],
+   "questions": [
+    {
+     "qNum": 3,
+     "prompt": "",
+     "question": "",
+     "options": [
+      "A staff member is handing a document to a traveler.",
+      "A passenger is lifting a suitcase onto a scale.",
+      "Two people are boarding an airplane together.",
+      "A clerk is folding a jacket behind a desk."
+     ],
+     "answer": "A",
+     "tags": [
+      "多人互動",
+      "機場報到",
+      "場景聯想陷阱"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確答案為 (A)：照片中地勤人員（staff member）正隔著櫃檯將登機證（document）遞給旅客（traveler）。\n(B) 陷阱：旅客身旁確實有行李箱（suitcase），但行李箱立在地上，他並未將行李搬上磅秤（lifting onto a scale），屬於「有物但動作錯」。\n(C) 陷阱：利用機場與登機證（boarding pass）聯想出登機（boarding an airplane），但兩人明明在報到櫃檯前。\n(D) 陷阱：旅客穿著外套（jacket），但櫃檯人員並沒有在摺外套（folding a jacket），屬於無中生有的動作。"
+    }
+   ],
+   "passage": "",
+   "speakers": [
+    {
+     "id": "N3",
+     "accent": "en-AU",
+     "gender": "male"
+    }
+   ]
+  },
+  {
+   "groupId": "p1_4",
+   "part": 1,
+   "imageKey": "p1s1_04",
+   "imageHint": "陽光普照的戶外農夫市集裡，穿著帆布圍裙的攤販站在擺滿水果與葉菜類的木頭攤位後，兩位顧客站在攤位前挑選水果，其中女性正拿起一顆紅蘋果端詳。",
+   "script": [],
+   "questions": [
+    {
+     "qNum": 4,
+     "prompt": "",
+     "question": "",
+     "options": [
+      "Some shoppers are paying for groceries at a register.",
+      "Fruit is being unpacked from cardboard boxes.",
+      "Customers are inspecting produce at an outdoor stall.",
+      "Vendors are setting up tents along a sidewalk."
+     ],
+     "answer": "C",
+     "tags": [
+      "多人互動",
+      "戶外市集",
+      "被動進行式陷阱"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確答案為 (C)：照片中兩位顧客（customers）正在戶外攤位（outdoor stall）仔細查看農產品（inspecting produce）。\n(A) 陷阱：畫面中顧客正在挑水果，並非在收銀機（register）結帳，畫面也未出現收銀機。\n(B) 陷阱：使用被動進行式 is being unpacked 描述無人進行的拆箱動作，且水果已擺在竹籃中，並非紙箱（cardboard boxes）。\n(D) 陷阱：畫面中有遮陽棚（tents/canopies），但已經架設完成，攤販並未正在搭帳棚（setting up）。"
+    }
+   ],
+   "passage": "",
+   "speakers": [
+    {
+     "id": "N4",
+     "accent": "en-CA",
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "groupId": "p1_5",
+   "part": 1,
+   "imageKey": "p1s1_05",
+   "imageHint": "空無一人、陽光灑落的圖書館閱覽區，木製扶手椅整齊地推在長型橡木桌旁，桌上中央擺放著一疊精裝書與一盞亮著的黃銅檯燈，後方牆面是裝滿書的高大書架。",
+   "script": [],
+   "questions": [
+    {
+     "qNum": 5,
+     "prompt": "",
+     "question": "",
+     "options": [
+      "Books are being arranged on a wooden shelf.",
+      "Chairs have been stacked in the corner of the room.",
+      "A librarian is switching on a table lamp.",
+      "A pile of books has been placed on a reading table."
+     ],
+     "answer": "D",
+     "tags": [
+      "無人物品",
+      "圖書館",
+      "完成式vs進行式"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確答案為 (D)：照片中沒有人，桌上已經放著一疊書，使用現在完成被動式 has been placed 精準描述「已放置完成的狀態」。\n(A) 陷阱：經典 Part 1 高難度陷阱！照片裡完全沒有人，不能用被動進行式 are being arranged（正在被整理）。\n(B) 陷阱：椅子確實存在，但它們整齊地排在長桌旁，並沒有被堆疊（stacked）在角落。\n(C) 陷阱：檯燈確實是亮著的，但畫面中完全沒有圖書館員（librarian）或任何人正在開燈。"
+    }
+   ],
+   "passage": "",
+   "speakers": [
+    {
+     "id": "N5",
+     "accent": "en-US",
+     "gender": "female"
+    }
+   ]
+  },
+  {
+   "groupId": "p1_6",
+   "part": 1,
+   "imageKey": "p1s1_06",
+   "imageHint": "晴朗早晨平靜的木造碼頭，數艘白色小型動力艇與帆船整齊地繫泊在木棧道旁的水面上，木板上盤放著粗繩，畫面中沒有人物。",
+   "script": [],
+   "questions": [
+    {
+     "qNum": 6,
+     "prompt": "",
+     "question": "",
+     "options": [
+      "Several boats have been moored along a wooden pier.",
+      "Passengers are boarding a ferry at the dock.",
+      "A rope is being tied to a metal post.",
+      "Some wooden planks are being replaced on a deck."
+     ],
+     "answer": "A",
+     "tags": [
+      "無人風景",
+      "碼頭",
+      "完成式vs進行式",
+      "相似音陷阱"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確答案為 (A)：照片中數艘小船已經繫泊在木造碼頭旁，使用現在完成被動式 have been moored（已被繫泊／停靠）正確呈現靜態結果。\n(B) 陷阱：畫面中空無一人，沒有乘客（passengers）正在登船，也沒有渡輪（ferry）。\n(C) 陷阱：畫面中確實有繩子與金屬繫纜柱，但沒有人正在綁繩子，用被動進行式 is being tied 屬於無人照最常見的時態陷阱。\n(D) 陷阱：deck（甲板）與 dock（碼頭）發音相近，且使用 are being replaced 描述無人正在進行的維修動作，為雙重陷阱。"
+    }
+   ],
+   "passage": "",
+   "speakers": [
+    {
+     "id": "N6",
+     "accent": "en-GB",
+     "gender": "male"
+    }
+   ]
+  }
+ ]
+}
