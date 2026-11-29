@@ -1156,32 +1156,37 @@
     activeRun = null;
   }
 
-  async function startExamSession() {
+  async function startExamSession(override) {
     // 關鍵：在任何 await 之前同步解鎖手機語音引擎，避免 iOS Safari 靜音攔截
     window.ToeicTTS.unlock();
-    const setId = $('exam-set-select')?.value;
-    if (!setId) {
-      window.ToeicUtils.toast('請先點「載入內建體驗模擬題組」或匯入題庫 JSON！');
-      return;
-    }
+    let setObj, groups, mode, rate;
+    if (override && override.setObj) {
+      ({ setObj, groups, mode, rate } = override);
+    } else {
+      const setId = $('exam-set-select')?.value;
+      if (!setId) {
+        window.ToeicUtils.toast('請先點「載入內建體驗模擬題組」或匯入題庫 JSON！');
+        return;
+      }
 
-    const setObj = questionSetsCache.find((s) => s.setId === setId);
-    if (!setObj) return;
+      setObj = questionSetsCache.find((s) => s.setId === setId);
+      if (!setObj) return;
 
-    const mode = $('exam-mode-select')?.value || 'exam';
-    const partFilter = $('exam-part-select')?.value || 'all';
-    const rate = Number($('exam-rate-select')?.value) || 1.0;
+      mode = $('exam-mode-select')?.value || 'exam';
+      const partFilter = $('exam-part-select')?.value || 'all';
+      rate = Number($('exam-rate-select')?.value) || 1.0;
 
-    // 篩選本次要考的題組
-    let groups = setObj.groups.slice();
-    if (mode === 'practice' && partFilter !== 'all') {
-      const pNum = Number(partFilter);
-      groups = groups.filter((g) => g.part === pNum);
-    }
+      // 篩選本次要考的題組
+      groups = setObj.groups.slice();
+      if (mode === 'practice' && partFilter !== 'all') {
+        const pNum = Number(partFilter);
+        groups = groups.filter((g) => g.part === pNum);
+      }
 
-    if (groups.length === 0) {
-      window.ToeicUtils.toast(`這個題庫沒有 Part ${partFilter} 的題目，請切換其他 Part 或題庫。`);
-      return;
+      if (groups.length === 0) {
+        window.ToeicUtils.toast(`這個題庫沒有 Part ${partFilter} 的題目，請切換其他 Part 或題庫。`);
+        return;
+      }
     }
 
     stopActiveRun();
@@ -1208,6 +1213,7 @@
 
     // 切換畫面到作答區
     $('exam-view-lobby')?.classList.add('hidden');
+    $('exam-view-wrongbook')?.classList.add('hidden');
     $('exam-result')?.classList.add('hidden');
     $('exam-runner')?.classList.remove('hidden');
 
@@ -1751,12 +1757,17 @@
     const durationSec = Math.round((Date.now() - runSnapshot.startedAt) / 1000);
     const partStats = {};
     const wrongItems = [];
+    const attemptedKeys = [];
+    const isWrongBookRun = runSnapshot.setObj.setId === WRONGBOOK_SET_ID;
 
     let lCorrect = 0, lTotal = 0, rCorrect = 0, rTotal = 0;
 
     runSnapshot.groups.forEach((g) => {
       if (!partStats[g.part]) partStats[g.part] = { correct: 0, total: 0 };
       (g.questions || []).forEach((q) => {
+        const srcSetId = q._srcSetId || runSnapshot.setObj.setId;
+        const srcQNum = q._origQNum !== undefined ? q._origQNum : q.qNum;
+        attemptedKeys.push(`${srcSetId}|${srcQNum}`);
         const myAns = runSnapshot.answers[q.qNum] || '未答';
         const isCorrect = myAns === q.answer;
         partStats[g.part].total++;
@@ -1769,22 +1780,24 @@
           else rCorrect++;
         } else {
           wrongItems.push({
-            qNum: q.qNum,
+            qNum: srcQNum,
+            setId: srcSetId,
+            setTitle: q._srcSetTitle || runSnapshot.setObj.title,
             part: g.part,
             myAns,
             correctAns: q.answer,
             reasons: [],
             note: '',
             tags: q.tags || [],
-            summary: q.question || q.prompt || `Part ${g.part} 第 ${q.qNum} 題`,
+            summary: q.question || q.prompt || `Part ${g.part} 第 ${srcQNum} 題`,
             explanation: q.explanation || ''
           });
         }
       });
     });
 
-    const estListening = estimateSectionScore(lCorrect, lTotal);
-    const estReading = estimateSectionScore(rCorrect, rTotal);
+    const estListening = isWrongBookRun ? null : estimateSectionScore(lCorrect, lTotal);
+    const estReading = isWrongBookRun ? null : estimateSectionScore(rCorrect, rTotal);
     const estTotal = (estListening !== null || estReading !== null)
       ? (estListening || 0) + (estReading || 0)
       : null;
@@ -1801,7 +1814,8 @@
       estListening,
       estReading,
       estTotal,
-      wrongItems
+      wrongItems,
+      attemptedKeys
     };
 
     await window.ToeicDB.put(window.ToeicDB.STORES.EXAM_RECORDS, record);
@@ -1810,12 +1824,149 @@
     showResultPanel(record);
   }
 
+  /* =========================================================
+   * 九之二、錯題本（由所有交卷紀錄彙整；重做時答對會自動標為已答對）
+   * ========================================================= */
+  const WRONGBOOK_SET_ID = '__wrongbook__';
+  let wbEntriesCache = [];
+
+  async function buildWrongBookEntries() {
+    const records = (await window.ToeicDB.getAll(window.ToeicDB.STORES.EXAM_RECORDS))
+      .slice()
+      .sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
+    const map = new Map();
+    records.forEach((rec) => {
+      const wrongKeys = new Set();
+      (rec.wrongItems || []).forEach((w) => {
+        const setId = w.setId || rec.setId || '';
+        const key = `${setId}|${w.qNum}`;
+        wrongKeys.add(key);
+        const e = map.get(key) || { key, setId, qNum: w.qNum, wrongCount: 0 };
+        e.part = w.part;
+        e.setTitle = w.setTitle || rec.title || '';
+        e.summary = w.summary || '';
+        e.explanation = w.explanation || '';
+        e.correctAns = w.correctAns;
+        e.lastMyAns = w.myAns;
+        e.tags = w.tags || [];
+        e.reasons = w.reasons || [];
+        e.lastDate = rec.date || '';
+        e.status = 'wrong';
+        e.wrongCount += 1;
+        map.set(key, e);
+      });
+      (rec.attemptedKeys || []).forEach((key) => {
+        if (!wrongKeys.has(key) && map.has(key)) {
+          const e = map.get(key);
+          e.status = 'fixed';
+          e.fixedDate = rec.date || '';
+        }
+      });
+    });
+    return Array.from(map.values()).sort((a, b) =>
+      (a.part - b.part) || a.setId.localeCompare(b.setId) || (a.qNum - b.qNum));
+  }
+
+  function getWrongBookFiltered() {
+    const partSel = $('wb-part-filter')?.value || 'all';
+    const showSel = $('wb-show-select')?.value || 'wrong';
+    return wbEntriesCache.filter((e) =>
+      (partSel === 'all' || String(e.part) === partSel) &&
+      (showSel === 'all' || e.status === showSel));
+  }
+
+  async function renderWrongBook() {
+    const listEl = $('wb-list');
+    if (!listEl) return;
+    wbEntriesCache = await buildWrongBookEntries();
+    const esc = window.ToeicUtils.escapeHtml;
+    const nWrong = wbEntriesCache.filter((e) => e.status === 'wrong').length;
+    const nFixed = wbEntriesCache.filter((e) => e.status === 'fixed').length;
+    const sum = $('wb-summary');
+    if (sum) sum.textContent = `還沒答對的錯題 ${nWrong} 題，重做後已答對 ${nFixed} 題。`;
+
+    const rows = getWrongBookFiltered();
+    if (rows.length === 0) {
+      listEl.innerHTML = `<div class="alert alert-info">這個條件下沒有題目。做完模擬考或練習、交卷後，答錯的題會自動收進來。</div>`;
+      return;
+    }
+    listEl.innerHTML = rows.map((e) => `
+      <div class="card wrong-item">
+        <div>
+          <span class="badge badge-core">Part ${e.part}</span>
+          <strong>第 ${e.qNum} 題</strong>
+          <span class="muted">｜${esc(e.setTitle)}</span>
+          ${e.status === 'fixed' ? '<span class="badge badge-green">重做已答對</span>' : `<span class="badge">錯過 ${e.wrongCount} 次</span>`}
+        </div>
+        <div class="mt-sm">${esc(e.summary)}</div>
+        <div class="muted mt-sm">
+          你上次的答案：<strong style="color:var(--red);">${esc(e.lastMyAns)}</strong>
+          ｜正解：<strong style="color:var(--green);">${esc(e.correctAns)}</strong>
+          ${e.reasons.length ? `｜錯因：${esc(e.reasons.join('、'))}` : ''}
+        </div>
+        ${e.explanation ? `<details class="mt-sm"><summary>看解析</summary><div class="muted">${esc(e.explanation)}</div></details>` : ''}
+      </div>
+    `).join('');
+  }
+
+  /** 依目前列出的錯題，從原題庫取出完整題目，組成一份臨時練習 */
+  async function startWrongBookRedo() {
+    const rows = getWrongBookFiltered().filter((e) => e.status === 'wrong' || ($('wb-show-select')?.value !== 'wrong'));
+    if (rows.length === 0) {
+      window.ToeicUtils.toast('目前沒有可重做的題目。');
+      return;
+    }
+    const groupMap = new Map(); // key: setId|groupId
+    let missing = 0;
+    rows.forEach((e) => {
+      const setObj = questionSetsCache.find((s) => s.setId === e.setId);
+      const g = setObj && setObj.groups.find((gr) => (gr.questions || []).some((q) => q.qNum === e.qNum));
+      if (!g) { missing++; return; }
+      const gk = `${e.setId}|${g.groupId}`;
+      if (!groupMap.has(gk)) {
+        groupMap.set(gk, { setObj, g, qNums: new Set() });
+      }
+      groupMap.get(gk).qNums.add(e.qNum);
+    });
+    if (groupMap.size === 0) {
+      window.ToeicUtils.toast('找不到這些題的原題庫（可能已被移除），無法重做。');
+      return;
+    }
+    const ordered = Array.from(groupMap.values()).sort((a, b) =>
+      (a.g.part - b.g.part) || a.setObj.setId.localeCompare(b.setObj.setId));
+    let n = 0;
+    const groups = ordered.map(({ setObj, g, qNums }) => {
+      const qs = (g.questions || []).filter((q) => qNums.has(q.qNum)).map((q) => {
+        n += 1;
+        return Object.assign({}, q, {
+          qNum: n,
+          _origQNum: q.qNum,
+          _srcSetId: setObj.setId,
+          _srcSetTitle: setObj.title
+        });
+      });
+      return Object.assign({}, g, {
+        groupId: `${setObj.setId}__${g.groupId}`,
+        questions: qs
+      });
+    });
+    if (missing) window.ToeicUtils.toast(`有 ${missing} 題找不到原題庫，已略過。`, 3500);
+    const rate = Number($('exam-rate-select')?.value) || 1.0;
+    await startExamSession({
+      setObj: { setId: WRONGBOOK_SET_ID, title: '錯題本重做', groups },
+      groups,
+      mode: 'practice',
+      rate
+    });
+  }
+
   function showResultPanel(record) {
     lastGradedRecord = record;
 
     $('exam-runner')?.classList.add('hidden');
     $('exam-view-lobby')?.classList.add('hidden');
     $('exam-view-answersheet')?.classList.add('hidden');
+    $('exam-view-wrongbook')?.classList.add('hidden');
     $('exam-result')?.classList.remove('hidden');
 
     $('result-listening-score').textContent = record.estListening !== null ? `${record.estListening} 分` : '未測驗';
@@ -2042,6 +2193,7 @@
     document.querySelectorAll('.exam-subview').forEach((el) => {
       el.classList.toggle('hidden', el.id !== `exam-view-${viewName}`);
     });
+    if (viewName === 'wrongbook') renderWrongBook();
   }
 
   function bindEvents() {
@@ -2074,7 +2226,10 @@
     updatePartFieldVisibility();
 
     // 開考與載入體驗題組
-    $('btn-start-exam')?.addEventListener('click', startExamSession);
+    $('btn-start-exam')?.addEventListener('click', () => startExamSession());
+    $('wb-part-filter')?.addEventListener('change', renderWrongBook);
+    $('wb-show-select')?.addEventListener('change', renderWrongBook);
+    $('btn-wb-redo')?.addEventListener('click', startWrongBookRedo);
     $('btn-load-sample-exam')?.addEventListener('click', async () => {
       const normalized = normalizeQuestionSet(SAMPLE_EXAM_SET);
       await window.ToeicDB.put(window.ToeicDB.STORES.QUESTION_SETS, normalized);

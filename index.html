@@ -457,6 +457,7 @@
       <!-- 頂部子模式切換 -->
       <div class="subnav">
         <button class="subnav-btn active" data-exam-view="lobby">模擬考與單 Part 練習</button>
+        <button class="subnav-btn" data-exam-view="wrongbook">錯題本</button>
         <button class="subnav-btn" data-exam-view="answersheet">官方題本答案卡（本機 MP3）</button>
         <button class="subnav-btn" data-exam-view="bank">題庫 JSON 與 Part 1 圖片管理</button>
       </div>
@@ -551,6 +552,42 @@
       </div>
 
       <!-- 子頁 B：官方試題書答案卡模式（本機 MP3 存 IndexedDB） -->
+      <!-- 子頁：錯題本 -->
+      <div id="exam-view-wrongbook" class="exam-subview hidden">
+        <div class="card">
+          <h2>錯題本</h2>
+          <p id="wb-summary" class="muted"></p>
+          <div class="form-grid">
+            <label class="field">
+              篩選 Part
+              <select id="wb-part-filter" class="input">
+                <option value="all">全部 Part</option>
+                <option value="1">Part 1</option>
+                <option value="2">Part 2</option>
+                <option value="3">Part 3</option>
+                <option value="4">Part 4</option>
+                <option value="5">Part 5</option>
+                <option value="6">Part 6</option>
+                <option value="7">Part 7</option>
+              </select>
+            </label>
+            <label class="field">
+              顯示哪些題
+              <select id="wb-show-select" class="input">
+                <option value="wrong">還沒答對的錯題</option>
+                <option value="fixed">重做後已答對的題</option>
+                <option value="all">全部</option>
+              </select>
+            </label>
+          </div>
+          <div class="mt-md btn-group">
+            <button id="btn-wb-redo" class="btn btn-primary">重做目前列出的錯題</button>
+          </div>
+          <p class="muted mt-sm">重做時答對的題，會自動移到「重做後已答對」；再答錯會回到錯題清單。</p>
+        </div>
+        <div id="wb-list"></div>
+      </div>
+
       <div id="exam-view-answersheet" class="exam-subview hidden">
         <div class="card">
           <h2>官方試題書答案卡模式</h2>
