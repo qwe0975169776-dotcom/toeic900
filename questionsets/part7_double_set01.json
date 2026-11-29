@@ -1,0 +1,510 @@
+{
+ "setId": "part7_double_set01",
+ "title": "Part 7 雙篇（第 1 回，5 組）",
+ "type": "part7",
+ "groups": [
+  {
+   "groupId": "p7_d1",
+   "part": 7,
+   "instruction": "Questions 176–180 refer to the following e-mail and reply.",
+   "passages": [
+    {
+     "label": "E-mail（4 月 8 日）",
+     "text": "To: Lucas Meyer <lmeyer.lab@gmail.com>\nFrom: Priya Nair <pnair@veritasbio.com>\nDate: April 8\nSubject: Second-Round Interview – Clinical Data Analyst\n\nDear Mr. Meyer,\n\nThank you for speaking with our HR team last week. The hiring committee would like to invite you to an on-site second-round interview at our Oakridge Campus on Tuesday, April 15, from 1:30 P.M. to 3:30 P.M. You will meet with Dr. Elena Vance, Director of Biostatistics, and Kevin Cho, Lead Systems Analyst.\n\nPlease prepare a 15-minute presentation summarizing a past data-cleaning project, and send your slides to me by April 13 so we can load them onto the conference room computer. Note that Building B's main garage is closed for resurfacing; visitors should park in Lot C and bring their parking ticket to the lobby desk for validation.\n\nPlease confirm your availability by April 10.\n\nBest regards,\nPriya Nair\nSenior Talent Acquisition Specialist, Veritas BioLabs"
+    },
+    {
+     "label": "Reply（4 月 9 日）",
+     "text": "To: Priya Nair <pnair@veritasbio.com>\nFrom: Lucas Meyer <lmeyer.lab@gmail.com>\nDate: April 9\nSubject: Re: Second-Round Interview – Clinical Data Analyst\n\nDear Ms. Nair,\n\nThank you for the invitation. I remain very enthusiastic about the Clinical Data Analyst position. Unfortunately, I have a mandatory hospital audit for my current employer on April 15 until 3:00 P.M. Would it be possible to move the interview to Thursday, April 17, at the same time?\n\nAdditionally, because I am moving apartments this week, I plan to take the commuter rail to Oakridge Station rather than driving. Could you tell me how far the station is from Building B?\n\nFinally, since my presentation features interactive charts built in Python, I would prefer to connect my own laptop instead of sending static slides in advance. Please let me know if an HDMI adapter is available in the room.\n\nBest regards,\nLucas Meyer"
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 176,
+     "question": "Why is Ms. Nair writing to Mr. Meyer?",
+     "options": [
+      "To confirm receipt of his presentation slides",
+      "To offer him a position at Veritas BioLabs",
+      "To inform him about a change in job duties",
+      "To schedule his next interview stage"
+     ],
+     "answer": "D",
+     "tags": [
+      "主旨目的"
+     ],
+     "difficulty": "easy",
+     "explanation": "線索在第一篇第一段：Ms. Nair 代表徵才委員會邀請 Mr. Meyer 於 4 月 15 日前往公司參加第二輪實體面試（invite you to an on-site second-round interview），故選 (D)。干擾項陷阱：(A) 她是請對方在 4 月 13 日前寄送簡報，並非確認已收到；(B) 仍在面試階段，尚未錄取；(C) 文中未提及工作職責變更。"
+    },
+    {
+     "qNum": 177,
+     "question": "What does Mr. Meyer ask Ms. Nair to clarify?",
+     "options": [
+      "The exact location of visitor parking Lot C",
+      "The names of the hiring committee members",
+      "The distance from a commuter rail station",
+      "The time limit for his data presentation"
+     ],
+     "answer": "C",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "medium",
+     "explanation": "線索在第二篇第二段末句：Could you tell me how far the station is from Building B?，Mr. Meyer 詢問通勤鐵路站（Oakridge Station）距離 B 棟有多遠，故選 (C)。干擾項陷阱：(A) 他不打算開車，因此未詢問 Lot C 位置；(B) 第一篇已列出兩位面試官姓名；(D) 第一篇已說明簡報時間為 15 分鐘。"
+    },
+    {
+     "qNum": 178,
+     "question": "What time does Mr. Meyer propose to begin his interview on April 17?",
+     "options": [
+      "1:30 P.M.",
+      "2:00 P.M.",
+      "3:00 P.M.",
+      "3:30 P.M."
+     ],
+     "answer": "A",
+     "tags": [
+      "雙篇整合",
+      "時間對應"
+     ],
+     "difficulty": "medium",
+     "explanation": "需整合兩篇：第二篇第一段 Mr. Meyer 提議將面試改至 4 月 17 日「同一時間」（at the same time）；對照第一篇第一段，原定面試時段為下午 1:30 至 3:30（from 1:30 P.M. to 3:30 P.M.），因此開始時間為 1:30 P.M.，故選 (A)。干擾項陷阱：(B) 文中未出現的時間；(C) 為第二篇中 Mr. Meyer 現職醫院稽核結束的時間；(D) 為原定面試結束時間。"
+    },
+    {
+     "qNum": 179,
+     "question": "What is implied about Mr. Meyer's visit to the Oakridge Campus?",
+     "options": [
+      "He will meet only with Dr. Elena Vance.",
+      "He will not require parking validation.",
+      "He will arrive after the lobby desk closes.",
+      "He will use Building B's resurfaced garage."
+     ],
+     "answer": "B",
+     "tags": [
+      "雙篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇推理：第一篇第二段說明開車訪客須停在 Lot C 並持停車票至大廳櫃檯消磁折抵（bring their parking ticket to the lobby desk for validation）；第二篇第二段 Mr. Meyer 表示將搭乘通勤鐵路而非開車（rather than driving）。綜合兩篇可推出他不需要停車折抵，兩篇皆未直接寫出此句，故選 (B)。干擾項陷阱：(A) 第一篇說明他會與 Dr. Vance 及 Kevin Cho 兩人面談；(C) 文中未提及大廳櫃檯關閉時間；(D) B 棟主車庫正封閉重鋪且他不開車。"
+    },
+    {
+     "qNum": 180,
+     "question": "What does Mr. Meyer prefer to do instead of using the conference room computer?",
+     "options": [
+      "Submit static Python slides to Ms. Nair before April 13",
+      "Deliver a longer presentation during the hospital audit",
+      "Have Kevin Cho install Python software on the room PC",
+      "Present interactive charts from his own laptop"
+     ],
+     "answer": "D",
+     "tags": [
+      "雙篇整合",
+      "資訊更新"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇並對照變更方案：第一篇第二段 Ms. Nair 原要求 Mr. Meyer 於 4 月 13 日前寄送簡報，以便預先載入會議室電腦（load them onto the conference room computer）；第二篇第三段 Mr. Meyer 回覆因簡報含 Python 互動式圖表，希望直接連接自己的筆電（connect my own laptop）而不事先寄送靜態簡報，並詢問是否有 HDMI 轉接頭，故選 (D)。干擾項陷阱：(A) 他明確拒絕提前寄送靜態簡報（instead of sending static slides in advance）；(B) 醫院稽核是他現職公司 4 月 15 日的行程，與面試簡報無關；(C) 文中未要求 Kevin Cho 在會議室電腦安裝任何軟體。"
+    }
+   ]
+  },
+  {
+   "groupId": "p7_d2",
+   "part": 7,
+   "instruction": "Questions 181–185 refer to the following notice and e-mail.",
+   "passages": [
+    {
+     "label": "Notice（7 月 2 日）",
+     "text": "Redwood Distribution Hub — Warehouse Operations Notice\nDate: July 2\nTo: All Regional Retail Partners\nSubject: Summer Pallet Dispatch Schedule & Fee Adjustments\n\nStarting July 10, Redwood Distribution Hub will transition to a revised dispatch schedule for our three fulfillment tiers:\n• Tier 1 (Express Freight): Ships within 24 hours; $140 per pallet.\n• Tier 2 (Standard Freight): Ships within 72 hours; $95 per pallet.\n• Tier 3 (Economy Consolidated): Ships on Fridays only; $60 per pallet.\n\nOrders exceeding 8 pallets automatically qualify for a 10% volume discount on shipping fees. Please note that our Cold-Storage Wing (Dock 4) will undergo compressor maintenance on July 14 and July 15. During this period, temperature-controlled goods cannot be dispatched, though dry-goods shipments from Docks 1 through 3 will operate normally. Questions regarding active shipments should be directed to dispatch@redwoodhub.com."
+    },
+    {
+     "label": "E-mail（7 月 11 日）",
+     "text": "To: dispatch@redwoodhub.com\nFrom: Tessa Albright <talbright@greenleafgrocer.com>\nDate: July 11\nSubject: Shipment #RW-4082 – Urgent Revision\n\nHello Dispatch Team,\n\nYesterday, Greenleaf Grocer submitted Order #RW-4082 for 10 pallets of dry pantry goods under Tier 2 (Standard Freight). However, our Riverside store is launching a weekend promotion earlier than planned, so we need to split the order.\n\nPlease upgrade 4 of the pallets to Tier 1 so they leave immediately. The remaining 6 pallets can stay on Tier 2 as originally requested. Because we are splitting the dispatch into two separate trucks, please confirm whether our entire order still receives the volume discount mentioned in your July 2 notice.\n\nAlso, we originally scheduled a separate refrigerated delivery of organic dairy for July 14. Since we read your notice, we will push that dairy shipment to July 17 instead. Please send a revised shipping quote by 4:00 P.M. today.\n\nThank you,\nTessa Albright, Supply Chain Manager"
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 181,
+     "question": "According to the notice, what is true about Tier 3 shipments?",
+     "options": [
+      "They depart within 24 hours of ordering.",
+      "They are dispatched only on Fridays.",
+      "They require a minimum of eight pallets.",
+      "They are handled exclusively at Dock 4."
+     ],
+     "answer": "B",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "easy",
+     "explanation": "線索在第一篇第三個項目符號：Tier 3 (Economy Consolidated): Ships on Fridays only; $60 per pallet，明確指出僅在週五出貨，故選 (B)。干擾項陷阱：(A) 24 小時內出貨是 Tier 1 的條件；(C) 超過 8 個棧板是大量折扣的門檻，非 Tier 3 的最低訂購量；(D) Dock 4 是冷藏區，與 Tier 3 無關。"
+    },
+    {
+     "qNum": 182,
+     "question": "Why did Ms. Albright reschedule the organic dairy shipment?",
+     "options": [
+      "The Riverside store delayed its promotion.",
+      "Refrigerated trucks are unavailable on Fridays.",
+      "Volume discounts do not apply to dairy items.",
+      "Cold-storage equipment is being serviced."
+     ],
+     "answer": "D",
+     "tags": [
+      "雙篇整合",
+      "細節推論"
+     ],
+     "difficulty": "medium",
+     "explanation": "需整合兩篇：第二篇第三段指出原本安排 7 月 14 日的冷藏有機乳製品配送，因看了公告而改期至 7 月 17 日；對照第一篇第二段，冷藏區（Cold-Storage Wing）將於 7 月 14 及 15 日進行壓縮機維修（compressor maintenance），期間無法出貨溫控商品，故選 (D)。干擾項陷阱：(A) Riverside 分店是提前而非延後促銷；(B) 僅限週五出貨的是 Tier 3 方案；(C) 文中未排除乳製品適用折扣。"
+    },
+    {
+     "qNum": 183,
+     "question": "If Redwood Distribution Hub still grants the volume discount on Order #RW-4082, what will the total shipping fee be?",
+     "options": [
+      "$855",
+      "$950",
+      "$1,017",
+      "$1,130"
+     ],
+     "answer": "C",
+     "tags": [
+      "雙篇整合",
+      "金額計算"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇並做多步驟計算：第二篇將訂單拆為 4 個 Tier 1 棧板與 6 個 Tier 2 棧板（總計 10 個棧板，超過 8 個棧板門檻）；對照第一篇費率，Tier 1 每棧板 $140、Tier 2 每棧板 $95，大量折扣為 10%。計算：(4 × $140 + 6 × $95) = $560 + $570 = $1,130；打 9 折後為 $1,130 × 0.90 = $1,017，故選 (C)。干擾項陷阱：(A) 是用未拆分前 10 個 Tier 2 棧板打 9 折（$950 × 0.9）；(B) 是未拆分前原價；(D) 是拆分後忘記扣除 10% 折扣的金額。"
+    },
+    {
+     "qNum": 184,
+     "question": "What is implied about Order #RW-4082?",
+     "options": [
+      "It will be loaded from Docks 1 through 3.",
+      "It was submitted before the new rates began.",
+      "It will be delayed by compressor repairs.",
+      "It qualifies for free express freight."
+     ],
+     "answer": "A",
+     "tags": [
+      "雙篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇推理：第二篇第一段指出訂單 #RW-4082 為常溫乾貨（dry pantry goods）；對照第一篇第二段，乾貨出貨皆由 1 至 3 號碼頭正常作業（dry-goods shipments from Docks 1 through 3 will operate normally）。綜合兩篇可推出此訂單將從 1 至 3 號碼頭裝載出貨，故選 (A)。干擾項陷阱：(B) 信件日期為 7 月 11 日，訂單為「昨天」即 7 月 10 日送出，正好是新費率生效日，並非生效前；(C) 壓縮機維修只影響冷藏區，不影響乾貨；(D) Tier 1 仍須付費，並無免費快捷貨運。"
+    },
+    {
+     "qNum": 185,
+     "question": "How many pallets in Order #RW-4082 will now ship under Tier 2?",
+     "options": [
+      "4",
+      "6",
+      "8",
+      "10"
+     ],
+     "answer": "B",
+     "tags": [
+      "資訊更新",
+      "細節理解"
+     ],
+     "difficulty": "medium",
+     "explanation": "屬於資訊更新題。第二篇第一段原訂 10 個棧板全走 Tier 2，但第二段要求將其中 4 個升級為 Tier 1，其餘 6 個維持 Tier 2（The remaining 6 pallets can stay on Tier 2），故選 (B)。干擾項陷阱：(A) 4 是升級成 Tier 1 的數量；(C) 8 是第一篇大量折扣的棧板門檻；(D) 10 是修改前的原 Tier 2 棧板數。"
+    }
+   ]
+  },
+  {
+   "groupId": "p7_d3",
+   "part": 7,
+   "instruction": "Questions 186–190 refer to the following Web page and e-mail.",
+   "passages": [
+    {
+     "label": "Web Page",
+     "text": "Kestrel Home Audio — AeroSound S4 Wireless Speaker\nPrice: $240.00 | Warranty: 2-Year Limited Hardware Warranty\n\nDesigned for home offices and studios, the AeroSound S4 delivers 18 hours of playback per charge and pairs simultaneously with two Bluetooth devices. Each box includes the S4 speaker, a braided USB-C charging cable, and a neoprene travel pouch.\n\nReturn & Exchange Policy:\nUnopened items may be returned within 30 days of delivery for a full refund with free return shipping. Opened items returned within 30 days are eligible for an exchange or store credit, or a refund subject to a 15% restocking fee. However, if a product arrives with a manufacturing defect, Kestrel Home Audio waives the restocking fee and covers return postage. To initiate a claim, e-mail support@kestrelhomeaudio.com with your order number and photos of any visible damage or missing accessories."
+    },
+    {
+     "label": "E-mail（9 月 18 日）",
+     "text": "To: support@kestrelhomeaudio.com\nFrom: Martin Delgado <mdelgado@bayviewarch.com>\nDate: September 18\nSubject: Order #KH-9104 – AeroSound S4 Issue\n\nHello Kestrel Support,\n\nMy AeroSound S4 speaker (Order #KH-9104) was delivered on August 28. When I opened the box, the braided USB-C cable was included, but the travel pouch listed on your website was missing. More importantly, after three full charging cycles, the battery consistently drains in under five hours, far below your advertised runtime.\n\nBecause I need a reliable speaker for a client presentation next week, I do not want store credit or a replacement unit. I would like to return the speaker for a full refund to my original payment card. Since the battery clearly has a hardware defect, I assume I will not be charged the restocking fee or return postage. I have attached a photo of the box contents and a screenshot of my battery-drain log.\n\nRegards,\nMartin Delgado"
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 186,
+     "question": "According to the Web page, what is included in the AeroSound S4 package?",
+     "options": [
+      "A dual-port wall power adapter",
+      "A standard auxiliary audio cable",
+      "A protective travel pouch",
+      "A replacement lithium battery"
+     ],
+     "answer": "C",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "easy",
+     "explanation": "線索在第一篇第一段末句：Each box includes the S4 speaker, a braided USB-C charging cable, and a neoprene travel pouch，明確列出隨附潛水布材質旅行收納袋，故選 (C)。干擾項陷阱：(A)、(B)、(D) 皆為文中未提及的配件，(B) 與 (D) 刻意借用文中 audio 與 battery 等詞彙混淆。"
+    },
+    {
+     "qNum": 187,
+     "question": "Why does Mr. Delgado mention a client presentation?",
+     "options": [
+      "To explain why he prefers a refund",
+      "To request expedited shipping on a pouch",
+      "To ask about pairing two Bluetooth devices",
+      "To inquire about a bulk corporate discount"
+     ],
+     "answer": "A",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "medium",
+     "explanation": "線索在第二篇第二段前兩句：Because I need a reliable speaker for a client presentation next week, I do not want store credit or a replacement unit. I would like to return the speaker for a full refund...，他因下週客戶簡報急需可靠喇叭，藉此說明為何不接受購物金或換貨而要求直接退款，故選 (A)。干擾項陷阱：(B) 他並未要求補寄收納袋；(C) 借用第一篇藍牙配對功能；(D) 文中未提及企業團購折扣。"
+    },
+    {
+     "qNum": 188,
+     "question": "What is suggested about Mr. Delgado's return request?",
+     "options": [
+      "It is missing required order details.",
+      "It is ineligible for a refund to his card.",
+      "It exceeds the 30-day return deadline.",
+      "It falls within the 30-day return period."
+     ],
+     "answer": "D",
+     "tags": [
+      "雙篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇進行日期推算：第一篇規定退貨須於送達後 30 天內提出（within 30 days of delivery）；第二篇顯示喇叭於 8 月 28 日送達（delivered on August 28），而寄信申請日期為 9 月 18 日（Date: September 18），兩者間隔 21 天，符合 30 天退貨期限，兩篇皆未直接說明天數，故選 (D)。干擾項陷阱：(A) 第二篇已附上訂單編號 #KH-9104 與照片，資料齊全；(B) 第一篇規定拆封商品仍可退回原卡（視情況收整新費）；(C) 與實際 21 天相悖。"
+    },
+    {
+     "qNum": 189,
+     "question": "According to both passages, how does Mr. Delgado's speaker differ from the product description?",
+     "options": [
+      "It fails to pair with two Bluetooth devices.",
+      "Its battery lasts far less than 18 hours.",
+      "Its warranty covers only one year of use.",
+      "Its USB-C charging cable was left out."
+     ],
+     "answer": "B",
+     "tags": [
+      "雙篇整合",
+      "細節對照"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇數值對照：第一篇標榜單次充電可播放 18 小時（18 hours of playback per charge）；第二篇指出實際使用不到 5 小時電量就耗盡（drains in under five hours），遠低於官方宣稱的 18 小時，故選 (B)。干擾項陷阱：(A) 第二篇未提及藍牙配對問題；(C) 第一篇標示為兩年保固且第二篇未質疑保固期；(D) 第二篇明確提到 USB-C 充電線有附上，缺少的是旅行收納袋。"
+    },
+    {
+     "qNum": 190,
+     "question": "If Kestrel Home Audio rejected the defect claim and applied the standard restocking fee, how much would Mr. Delgado be refunded?",
+     "options": [
+      "$36.00",
+      "$180.00",
+      "$204.00",
+      "$240.00"
+     ],
+     "answer": "C",
+     "tags": [
+      "雙篇整合",
+      "金額計算"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇並做金額計算：第二篇可知 Mr. Delgado 已拆封商品（opened the box）且要求退款至原卡；對照第一篇，AeroSound S4 售價為 $240.00，已拆封商品若不屬瑕疵而辦理退款，須扣除 15% 整新費（15% restocking fee）。計算：$240.00 × (1 - 0.15) = $204.00，故選 (C)。干擾項陷阱：(A) $36.00 是被扣除的 15% 整新費本身，非退款金額；(B) 誤算成扣除 25%；(D) 為未扣整新費的全額退款。"
+    }
+   ]
+  },
+  {
+   "groupId": "p7_d4",
+   "part": 7,
+   "instruction": "Questions 191–195 refer to the following invoice and e-mail.",
+   "passages": [
+    {
+     "label": "Invoice（5 月 4 日）",
+     "text": "Apex Office Interiors — Invoice #AOI-7721\nInvoice Date: May 4 | Payment Terms: Net 30 (Due: June 3)\nBilled To: Harborline Consulting (Attn: Accounts Payable)\nPurchase Order: PO-5518\n\nItem Description | Qty | Unit Price | Line Total\n• ErgoMesh Task Chair (Charcoal) | 12 | $280.00 | $3,360.00\n• Sit-Stand Desk Frame (White) | 4 | $450.00 | $1,800.00\n• Under-Desk Cable Tray | 4 | $40.00 | $160.00\n• White-Glove Assembly Service | 1 | $250.00 | $250.00\n\nSubtotal: $5,570.00\nEarly-Payment Discount (2% if paid within 10 days of invoice date): -$111.40 (if applicable)\nTotal Due: $5,570.00\n\nRemit payment by wire transfer to First Meridian Bank, Account #4401-8892. For billing discrepancies, contact billing@apexinteriors.com within 15 days of receipt."
+    },
+    {
+     "label": "E-mail（5 月 11 日）",
+     "text": "To: billing@apexinteriors.com\nFrom: Claire Novak <cnovak@harborlineconsulting.com>\nDate: May 11\nSubject: Billing Discrepancy – Invoice #AOI-7721\n\nDear Billing Department,\n\nWe received Invoice #AOI-7721 on May 5 for Purchase Order #PO-5518, and I noticed two errors that must be corrected before we authorize payment.\n\nFirst, our original purchase order specified 10 ErgoMesh Task Chairs, not 12. Your delivery crew only unloaded 10 chairs at our office on May 3, as confirmed by our signed receiving slip. Second, because our facilities staff assembled all four desks themselves, we canceled the White-Glove Assembly Service via phone with your sales rep, Greg Wu, on April 29.\n\nPlease remove the two extra chairs and the assembly charge, and send a corrected invoice by May 13. Provided we receive it in time, we intend to wire the revised balance on May 14 to take advantage of your early-payment discount.\n\nSincerely,\nClaire Novak, Procurement Accountant"
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 191,
+     "question": "Why did Ms. Novak send the e-mail?",
+     "options": [
+      "To report two overcharges on an invoice",
+      "To cancel an order for four desk frames",
+      "To request a copy of a signed receiving slip",
+      "To ask for an extension on the June 3 deadline"
+     ],
+     "answer": "A",
+     "tags": [
+      "主旨目的"
+     ],
+     "difficulty": "easy",
+     "explanation": "線索在第二篇第一、二段：Ms. Novak 表示發票有兩項多收費用的錯誤須修正（two errors：多算 2 張椅子及未取消的組裝費），故選 (A)。干擾項陷阱：(B) 四張升降桌架已收貨且自行組裝，並未取消；(C) 簽收單已在 Harborline 自己手上；(D) 她反而打算在 5 月 14 日提前匯款，並未要求展延至 6 月 3 日之後。"
+    },
+    {
+     "qNum": 192,
+     "question": "How many ErgoMesh Task Chairs were actually delivered to Harborline Consulting?",
+     "options": [
+      "1",
+      "4",
+      "10",
+      "12"
+     ],
+     "answer": "C",
+     "tags": [
+      "雙篇整合",
+      "資訊更新"
+     ],
+     "difficulty": "medium",
+     "explanation": "屬於兩篇資訊矛盾／修正陷阱。第一篇發票將 ErgoMesh Task Chair 數量誤列為 12 張，但第二篇 5 月 11 日的信件更正指出，原採購單僅訂購 10 張，且 5 月 3 日簽收單證實實際只送達 10 張（only unloaded 10 chairs），故選 (C)。干擾項陷阱：(A) 1 是組裝服務的次數；(B) 4 是升降桌與理線槽的數量；(D) 12 是第一篇發票上的錯誤舊資訊。"
+    },
+    {
+     "qNum": 193,
+     "question": "What will the revised subtotal be on the corrected invoice before any discount is applied?",
+     "options": [
+      "$4,600.00",
+      "$4,760.00",
+      "$5,010.00",
+      "$5,320.00"
+     ],
+     "answer": "B",
+     "tags": [
+      "雙篇整合",
+      "金額計算"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇並做金額扣減：第一篇原小計為 $5,570.00，每張椅子 $280.00，組裝費 $250.00；第二篇要求扣除多算的 2 張椅子（2 × $280 = $560）與已取消的組裝費（$250），合計扣除 $810.00。計算：$5,570.00 - $810.00 = $4,760.00，故選 (B)。干擾項陷阱：(A) 多扣了 $160 理線槽費用；(C) 只扣了 2 張椅子而忘記扣組裝費（$5,570 - $560）；(D) 只扣了組裝費而忘記扣 2 張椅子（$5,570 - $250）。"
+    },
+    {
+     "qNum": 194,
+     "question": "What is implied about Harborline Consulting's planned wire transfer on May 14?",
+     "options": [
+      "It will be sent too late for the 2% discount.",
+      "It will require approval from Greg Wu first.",
+      "It will deduct exactly $111.40 from the bill.",
+      "It is on the last day for the discount."
+     ],
+     "answer": "D",
+     "tags": [
+      "雙篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇進行日期推算：第一篇載明發票開立日為 5 月 4 日（Invoice Date: May 4），早鳥付款 2% 折扣須於發票日起 10 天內付款（within 10 days of invoice date），即最晚期限為 5 月 14 日；第二篇第三段表示計畫於 5 月 14 日匯款，恰好落在享有折扣的最後一天，兩篇皆未直接寫出「最後一天」，故選 (D)。干擾項陷阱：(A) 5 月 14 日剛好在 10 天內，並未逾期；(B) Greg Wu 是對方業務員，不需要他批准匯款；(C) $111.40 是以錯誤原額 $5,570 計算的 2%，更正後的折扣金額會變少（$95.20）。"
+    },
+    {
+     "qNum": 195,
+     "question": "According to both documents, when is the deadline for Harborline Consulting to report billing discrepancies?",
+     "options": [
+      "May 14",
+      "May 19",
+      "May 20",
+      "June 3"
+     ],
+     "answer": "C",
+     "tags": [
+      "雙篇整合",
+      "日期推算"
+     ],
+     "difficulty": "medium",
+     "explanation": "需整合兩篇日期線索：第一篇最後一句規定帳單異議須於「收到後」15 天內提出（within 15 days of receipt）；第二篇第一段明確寫出於 5 月 5 日收到發票（received Invoice #AOI-7721 on May 5）。由 5 月 5 日往後加 15 天即為 5 月 20 日，故選 (C)。干擾項陷阱：(A) 5 月 14 日是早鳥折扣截止日與預計匯款日；(B) 5 月 19 日是誤用發票開立日 5 月 4 日加 15 天；(D) 6 月 3 日是 Net 30 的最終付款到期日。"
+    }
+   ]
+  },
+  {
+   "groupId": "p7_d5",
+   "part": 7,
+   "instruction": "Questions 196–200 refer to the following article and e-mail.",
+   "passages": [
+    {
+     "label": "Article（8 月 19 日）",
+     "text": "Maple Creek Chronicle — Local Business Brief\nAugust 19 — Riverbend Roasters to Open Second Location\n\nPopular artisan coffeehouse Riverbend Roasters will celebrate the grand opening of its second branch this Saturday, August 22, at 214 Elm Street, inside the restored 1920s train depot. Doors open at 8:00 A.M., and the first 50 guests will receive a complimentary ceramic travel mug.\n\nFounder Owen Brooks noted that unlike the original downtown café, the Elm Street branch will feature a dedicated quiet study mezzanine with 24 power-equipped seats, as well as a weekend pastry bar supplied by Hearthstone Bakery. Live acoustic music by local guitarist Nadia Ortiz is scheduled on the patio from 11:00 A.M. to 1:00 P.M.\n\nParking behind the depot is limited to 15 spaces, so visitors are encouraged to use the municipal garage on Pine Street, two blocks east. Regular hours will be 7:00 A.M. to 7:00 P.M. daily."
+    },
+    {
+     "label": "E-mail（8 月 20 日）",
+     "text": "To: editor@maplecreekchronicle.com\nFrom: Owen Brooks <owen@riverbendroasters.com>\nDate: August 20\nSubject: Correction – August 19 Article on Riverbend Roasters\n\nDear Editor,\n\nThank you for covering the opening of our Elm Street café in yesterday's edition. We are excited to welcome the neighborhood, but I would like to clarify two details before Saturday.\n\nFirst, while we initially planned to open our doors at 8:00 A.M. for the grand opening, we have decided to start at our regular opening time instead so early commuters can stop by before work. Second, Hearthstone Bakery is supplying our pastries on weekdays as well as weekends, not solely on weekends as reported.\n\nFinally, please let readers know that the Pine Street municipal garage is currently closed on Saturdays for repainting; weekend visitors can park free of charge at the Maple Creek Community Center lot directly across from the depot.\n\nWarm regards,\nOwen Brooks, Owner, Riverbend Roasters"
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 196,
+     "question": "What is unique about the new Riverbend Roasters branch compared to the downtown café?",
+     "options": [
+      "It roasts its own artisan coffee beans.",
+      "It has a quiet upstairs study area.",
+      "It stays open until midnight on weekends.",
+      "It offers free mugs to all opening-day guests."
+     ],
+     "answer": "B",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "easy",
+     "explanation": "線索在第一篇第二段：unlike the original downtown café, the Elm Street branch will feature a dedicated quiet study mezzanine，mezzanine 即閣樓／夾層，對應 upstairs study area，故選 (B)。干擾項陷阱：(A) 第一篇未比較烘焙方式；(C) 每日正常營業僅至晚上 7:00；(D) 免費隨行杯僅限前 50 位顧客，並非所有開幕日來賓。"
+    },
+    {
+     "qNum": 197,
+     "question": "At what time will the Elm Street branch open on August 22?",
+     "options": [
+      "7:00 A.M.",
+      "8:00 A.M.",
+      "11:00 A.M.",
+      "1:00 P.M."
+     ],
+     "answer": "A",
+     "tags": [
+      "雙篇整合",
+      "資訊更新"
+     ],
+     "difficulty": "medium",
+     "explanation": "需整合兩篇並注意資訊更新：第一篇原報導 8 月 22 日開幕日於上午 8:00 開門，另於文末提及平日正常營業時間為每日上午 7:00 至晚上 7:00；但第二篇店主更正指出，開幕日改採「正常開門時間」（start at our regular opening time instead），對照第一篇即為 7:00 A.M.，故選 (A)。干擾項陷阱：(B) 是第一篇已被更新的舊開門時間；(C) 與 (D) 分別為現場吉他演奏的起訖時間。"
+    },
+    {
+     "qNum": 198,
+     "question": "Why did Mr. Brooks write to the Maple Creek Chronicle?",
+     "options": [
+      "To postpone the grand opening ceremony",
+      "To advertise a live acoustic performance",
+      "To correct inaccurate details in a report",
+      "To announce a partnership with Hearthstone"
+     ],
+     "answer": "C",
+     "tags": [
+      "主旨目的"
+     ],
+     "difficulty": "medium",
+     "explanation": "線索在第二篇主旨（Correction – August 19 Article）及第一段（clarify two details before Saturday），店主寫信是為了更正前一天報導中不準確的細節並補充停車資訊，故選 (C)。干擾項陷阱：(A) 開幕日期仍維持本週六，並未延後；(B) 吉他演出第一篇已報導，第二篇未提；(D) 與 Hearthstone 的合作第一篇已報導，第二篇僅更正供應天數。"
+    },
+    {
+     "qNum": 199,
+     "question": "What is suggested about the pastries at the Elm Street branch?",
+     "options": [
+      "They are baked inside the restored depot.",
+      "They are complimentary for the first 50 guests.",
+      "They are sold only to early commuters.",
+      "They will be available seven days a week."
+     ],
+     "answer": "D",
+     "tags": [
+      "雙篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇推理：第一篇最後一句指出新店為每日營業（daily），且糕點由 Hearthstone Bakery 供應；第二篇第二段更正該烘焙坊在平日與週末都會供貨（on weekdays as well as weekends）。綜合兩篇可推出糕點將每週七天皆有供應，兩篇皆未直接寫出 seven days a week，故選 (D)。干擾項陷阱：(A) 糕點由外部烘焙坊供應，非店內現烤；(B) 免費贈送給前 50 名顧客的是陶瓷隨行杯；(C) 提早開門是方便通勤族，並非糕點僅賣給通勤族。"
+    },
+    {
+     "qNum": 200,
+     "question": "What is implied about guests who drive to the grand opening on August 22?",
+     "options": [
+      "They cannot use the Pine Street garage.",
+      "They must pay a fee at the community center.",
+      "They will find more than 24 depot spaces.",
+      "They should walk two blocks from Pine Street."
+     ],
+     "answer": "A",
+     "tags": [
+      "雙篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合兩篇推理：第一篇指出 8 月 22 日開幕日是星期六（this Saturday, August 22），且原建議停在 Pine Street 市立停車場；第二篇第三段補充 Pine Street 市立停車場目前每逢週六皆因重新油漆而關閉（closed on Saturdays for repainting）。綜合兩篇可推出 8 月 22 日開車前往的賓客無法使用該停車場，故選 (A)。干擾項陷阱：(B) 第二篇明確說明社區中心停車場為免費（free of charge）；(C) 車站後方僅有 15 個車位，24 是樓上學習區的插座座位數；(D) 既然 Pine Street 停車場關閉，賓客應停在車站正對面的社區中心，無須走兩個街區。"
+    }
+   ]
+  }
+ ],
+ "builtin": true
+}

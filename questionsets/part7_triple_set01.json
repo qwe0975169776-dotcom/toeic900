@@ -1,0 +1,322 @@
+{
+ "setId": "part7_triple_set01",
+ "title": "Part 7 三篇（第 1 回，3 組）",
+ "type": "part7",
+ "groups": [
+  {
+   "groupId": "p7_t1",
+   "part": 7,
+   "instruction": "Questions 186–190 refer to the following notice, confirmation, and e-mail.",
+   "passages": [
+    {
+     "label": "Airline Notice（11 月 10 日）",
+     "text": "Pacific Sky Airlines — Flight Schedule Update\nDate: November 10\nPassenger: Daniel Park | Confirmation: PS-8841\n\nDue to runway resurfacing at Denver International Airport, your outbound flight PS-214 on November 14 has been rescheduled.\n• Original Departure: 1:15 P.M. (Arrives Seattle at 3:10 P.M.)\n• Revised Departure: 4:45 P.M. (Arrives Seattle at 6:40 P.M.)\n\nPassengers impacted by schedule changes exceeding two hours receive a $40 meal voucher redeemable at any airport terminal. If the revised arrival time conflicts with your travel plans, you may rebook on an earlier morning flight (PS-202, departing 8:30 A.M.) at no extra charge before November 12."
+    },
+    {
+     "label": "Hotel Confirmation（10 月 28 日）",
+     "text": "Cascade Harbor Hotel — Reservation Confirmation\nGuest: Daniel Park | Confirmation #: CH-3920\nCheck-In: November 14 (from 3:00 P.M.) | Check-Out: November 16 (by 11:00 A.M.)\nRoom Type: Deluxe King — $210/night (2 nights, prepaid by Apex Medical Corp.)\n\nComplimentary airport shuttle departs Seattle-Tacoma Airport every hour on the half-hour from 6:30 A.M. to 5:30 P.M. Guests arriving after the final shuttle must arrange private transit.\n\nNote: Reservations not claimed by 6:00 P.M. on the arrival date are automatically released unless the guest notifies the front desk in advance. Cancellations made within 48 hours of check-in incur a one-night fee."
+    },
+    {
+     "label": "E-mail（11 月 11 日）",
+     "text": "To: reservations@cascadeharborhotel.com\nFrom: Daniel Park <dpark@apexmedical.com>\nDate: November 11\nSubject: Late Arrival Notice – Reservation #CH-3920\n\nHello Front Desk Team,\n\nI am writing regarding my upcoming stay starting November 14. My airline just notified me that my afternoon flight to Seattle has been pushed back by more than three hours. Because I have a mandatory budget meeting in Denver on the morning of November 14, I cannot switch to the airline's earlier flight option.\n\nAs a result, I will land after your evening cutoff time. Please keep my room held until I arrive. I will take a taxi directly from the airport and expect to reach the lobby around 7:30 P.M.\n\nBest regards,\nDaniel Park"
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 186,
+     "question": "Why was flight PS-214 rescheduled?",
+     "options": [
+      "Runway maintenance is occurring in Denver.",
+      "The airline added an earlier morning route.",
+      "Severe winter weather delayed Seattle arrivals.",
+      "Airport terminal renovations closed a gate."
+     ],
+     "answer": "A",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "easy",
+     "explanation": "線索在第一篇第一段第一句：Due to runway resurfacing at Denver International Airport，明確說明班機改時是因為丹佛國際機場跑道重鋪維護，故選 (A)。干擾項陷阱：(B) 早班機 PS-202 是提供給旅客改票的選項，非改時原因；(C) 文中未提及惡劣天候；(D) 航廈（terminal）一詞僅出現在餐券使用地點，並非整修關門。"
+    },
+    {
+     "qNum": 187,
+     "question": "When is Mr. Park now scheduled to land in Seattle?",
+     "options": [
+      "3:10 P.M.",
+      "4:45 P.M.",
+      "6:40 P.M.",
+      "7:30 P.M."
+     ],
+     "answer": "C",
+     "tags": [
+      "多篇整合",
+      "資訊更新"
+     ],
+     "difficulty": "medium",
+     "explanation": "屬於資訊更新與跨篇確認題。第一篇將 PS-214 抵達西雅圖的時間由原定 3:10 P.M. 改為 6:40 P.M.，並提供改搭早班機選項；第三篇第一段 Mr. Park 明確表示因早上在丹佛有會議，無法改搭早班機，因此仍照改時後的 6:40 P.M. 降落西雅圖，故選 (C)。干擾項陷阱：(A) 為被更新前的舊抵達時間；(B) 為改時後從丹佛起飛的時間；(D) 為第三篇預計抵達飯店大廳的時間。"
+    },
+    {
+     "qNum": 188,
+     "question": "What is implied about Mr. Park's travel on November 14?",
+     "options": [
+      "He will pay a fee to cancel his hotel room.",
+      "He will depart Denver at 8:30 A.M.",
+      "He must rebook his flight before November 12.",
+      "He qualifies for a $40 meal voucher."
+     ],
+     "answer": "D",
+     "tags": [
+      "多篇整合",
+      "推論題"
+     ],
+     "difficulty": "medium",
+     "explanation": "需整合第一篇與第三篇推理：第一篇第二段規定航班異動超過兩小時的旅客可獲得 $40 機場餐券（changes exceeding two hours receive a $40 meal voucher）；第三篇 Mr. Park 表示班機延後超過三小時（pushed back by more than three hours）且照常搭乘此班機。綜合兩篇可推出他符合領取 $40 餐券資格，兩篇皆未直接點出他會領取，故選 (D)。干擾項陷阱：(A) 他是通知晚到留房，並未取消訂房；(B) 他已明確表示無法改搭 8:30 A.M. 早班機；(C) 11 月 12 日前是免費改搭早班機的期限，他不打算改票。"
+    },
+    {
+     "qNum": 189,
+     "question": "Why must Mr. Park take a taxi from the Seattle airport?",
+     "options": [
+      "The hotel does not provide airport shuttle service.",
+      "He will land after the final shuttle departs.",
+      "Apex Medical Corp. requires staff to use taxis.",
+      "Airport runway work has suspended all shuttles."
+     ],
+     "answer": "B",
+     "tags": [
+      "多篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合全部三篇推理：第三篇 Mr. Park 確認不改早班機並將搭計程車前往飯店；第一篇顯示改時後抵達西雅圖機場時間為 6:40 P.M.；第二篇第二段指出飯店免費機場接駁車末班發車時間為 5:30 P.M.（from 6:30 A.M. to 5:30 P.M.），晚到旅客須自理交通。整合三篇即可推出他降落時末班接駁車已開走，故選 (B)。干擾項陷阱：(A) 飯店有提供免費接駁車；(C) 第二篇僅提公司預付房費，未規定搭計程車；(D) 跑道施工在丹佛機場，與西雅圖接駁車無關。"
+    },
+    {
+     "qNum": 190,
+     "question": "Why does Mr. Park contact Cascade Harbor Hotel on November 11?",
+     "options": [
+      "To request a refund for his prepaid Deluxe King room",
+      "To change his check-out date from November 16",
+      "To prevent his reservation from being released",
+      "To reserve a seat on the 5:30 P.M. airport shuttle"
+     ],
+     "answer": "C",
+     "tags": [
+      "多篇整合",
+      "細節推論"
+     ],
+     "difficulty": "medium",
+     "explanation": "需整合第二篇與第三篇：第二篇最後一段規定入住當日 6:00 P.M. 前未報到且未事先通知櫃檯，訂房將自動釋出（automatically released）；第三篇 Mr. Park 提到自己會晚於飯店截止時間抵達，請櫃檯保留房間（Please keep my room held），目的是避免訂房被取消釋出，故選 (C)。干擾項陷阱：(A) 他並未要求退費；(B) 未更改 11 月 16 日退房日；(D) 他 6:40 P.M. 才降落，趕不上 5:30 P.M. 接駁車。"
+    }
+   ]
+  },
+  {
+   "groupId": "p7_t2",
+   "part": 7,
+   "instruction": "Questions 191–195 refer to the following schedule, e-mail, and feedback form.",
+   "passages": [
+    {
+     "label": "Schedule",
+     "text": "Midwest UX Design Summit — Morning Workshop Schedule (June 12)\nLocation: Lakeview Civic Center\n\n• 9:00 A.M.–10:30 A.M. | Room 201\n  Session A: Accessible Mobile Forms — Instructor: Hannah Cho\n• 9:00 A.M.–10:30 A.M. | Room 204\n  Session B: Rapid Prototyping Basics — Instructor: Omar Farooq\n• 10:45 A.M.–12:15 P.M. | Room 201\n  Session C: Voice Interface Testing — Instructor: Dr. Linda Wu\n• 10:45 A.M.–12:15 P.M. | Room 305\n  Session D: Data Visualization Ethics — Instructor: Marcus Bell\n\nAll sessions include a printed workbook and 1.5 continuing-education credits. Attendees switching sessions must notify the registration desk at least 24 hours in advance."
+    },
+    {
+     "label": "E-mail（6 月 9 日）",
+     "text": "To: bchen@pixelcraft.io\nFrom: registration@midwestuxsummit.org\nDate: June 9\nSubject: Registration Confirmation & Room Update – Midwest UX Design Summit\n\nDear Brian Chen,\n\nYour registration for the June 12 summit is confirmed. You are enrolled in Session A at 9:00 A.M. and Session D at 10:45 A.M.\n\nPlease note two schedule updates since our brochure was published:\n1. Due to high enrollment, Session D has been moved from Room 305 to the Grand Auditorium on the first floor.\n2. Dr. Linda Wu is unable to attend due to illness; Omar Farooq will lead Session C in her place.\n\nCheck-in opens at 8:15 A.M. Please bring a photo ID to collect your badge and workbooks.\n\nBest regards,\nMidwest UX Summit Team"
+    },
+    {
+     "label": "Feedback Form（6 月 12 日）",
+     "text": "Midwest UX Design Summit — Attendee Feedback Form\nAttendee: Brian Chen | Submission Date: June 12\nSessions Attended: Morning Track 1 & Morning Track 2\n\nComments:\nMy first workshop was excellent. The instructor explained mobile accessibility rules clearly, and the printed workbook had useful checklists. However, my second workshop was disappointing. Although the first-floor auditorium had plenty of seating, the microphone kept cutting out during Mr. Bell's slides.\n\nAlso, my colleague Priya attended the 10:45 A.M. workshop in Room 201 and said the substitute instructor was fantastic. I wish I had switched to that session instead, though I realized too late on June 11 to submit a change request."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 191,
+     "question": "What do all morning workshops at the summit provide?",
+     "options": [
+      "Complimentary lunch vouchers for attendees",
+      "A printed workbook and education credits",
+      "Recorded video access after the conference",
+      "Free parking at the Lakeview Civic Center"
+     ],
+     "answer": "B",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "easy",
+     "explanation": "線索在第一篇最後一段第一句：All sessions include a printed workbook and 1.5 continuing-education credits，明確列出所有場次皆附紙本講義與進修學分，故選 (B)。干擾項陷阱：(A)、(C)、(D) 皆為文中未提及的福利，(D) 刻意借用第一篇場地名稱 Lakeview Civic Center。"
+    },
+    {
+     "qNum": 192,
+     "question": "Where was Session D held on June 12?",
+     "options": [
+      "In Room 201 on the second floor",
+      "In Room 204 on the second floor",
+      "In Room 305 on the third floor",
+      "In the Grand Auditorium"
+     ],
+     "answer": "D",
+     "tags": [
+      "多篇整合",
+      "資訊更新"
+     ],
+     "difficulty": "medium",
+     "explanation": "屬於資訊更新陷阱題。第一篇議程表原定 Session D 在 Room 305 舉行，但第二篇 6 月 9 日確認信更新指出因報名人數眾多，已改至一樓大禮堂（moved from Room 305 to the Grand Auditorium on the first floor），且第三篇回饋表也印證是在一樓大禮堂上課，故選 (D)。干擾項陷阱：(C) Room 305 為已被更新的舊教室；(A) 與 (B) 分別為其他場次教室。"
+    },
+    {
+     "qNum": 193,
+     "question": "What is implied about when Mr. Chen wanted to switch to Session C?",
+     "options": [
+      "He decided less than 24 hours before Session C.",
+      "He forgot to bring his photo ID on June 11.",
+      "He was told Session C had already been canceled.",
+      "He submitted a change form before June 9."
+     ],
+     "answer": "A",
+     "tags": [
+      "多篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合第一篇與第三篇推理：第一篇最後一句規定更換場次須至少提前 24 小時通知報到處（at least 24 hours in advance）；第三篇最後一句 Mr. Chen 表示自己在 6 月 11 日才太晚想到而來不及申請換課（realized too late on June 11 to submit a change request）。綜合兩篇可推出他萌生換課念頭時，距離 6 月 12 日 10:45 A.M. 的 Session C 已不足 24 小時，兩篇皆未直接寫出此結論，故選 (A)。干擾項陷阱：(B) 證件是 6 月 12 日報到領名牌用，文中未提他忘帶；(C) Session C 改由代課講師授課，並未取消；(D) 他是在 6 月 11 日才想到，且未送出申請。"
+    },
+    {
+     "qNum": 194,
+     "question": "Who taught the workshop that Priya attended?",
+     "options": [
+      "Hannah Cho",
+      "Dr. Linda Wu",
+      "Omar Farooq",
+      "Marcus Bell"
+     ],
+     "answer": "C",
+     "tags": [
+      "多篇整合",
+      "資訊更新"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合全部三篇並注意講師異動：第三篇第二段指出同事 Priya 參加的是「10:45 A.M. 在 Room 201 的場次」並稱讚代課講師；對照第一篇議程表，10:45 A.M. 於 Room 201 舉行的為 Session C（原講師 Dr. Linda Wu）；再對照第二篇更新通知第 2 點，因 Dr. Linda Wu 生病缺席，改由 Omar Farooq 代為主持 Session C（Omar Farooq will lead Session C in her place），故選 (C)。干擾項陷阱：(B) Dr. Linda Wu 是已被取代的原講師；(A) Hannah Cho 為 9:00 A.M. Session A 講師；(D) Marcus Bell 為 Session D 講師。"
+    },
+    {
+     "qNum": 195,
+     "question": "Which problem did Mr. Chen experience during Mr. Bell's workshop?",
+     "options": [
+      "The room ran out of seating for guests.",
+      "The audio equipment malfunctioned.",
+      "The printed workbooks were unavailable.",
+      "The instructor arrived late to Room 305."
+     ],
+     "answer": "B",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "medium",
+     "explanation": "線索在第三篇第一段末句：the microphone kept cutting out during Mr. Bell's slides，指出 Mr. Bell 簡報時麥克風不斷斷訊，即音響設備故障，故選 (B)。干擾項陷阱：(A) 文中明確寫大禮堂座位充足（had plenty of seating）；(C) 講義在報到時已發放且第一場即使用；(D) 該場次已改至大禮堂，且未提講師遲到。"
+    }
+   ]
+  },
+  {
+   "groupId": "p7_t3",
+   "part": 7,
+   "instruction": "Questions 196–200 refer to the following listing and two e-mails.",
+   "passages": [
+    {
+     "label": "Property Listing（2 月 3 日）",
+     "text": "Crestview Commercial Properties — Office Space Available\nListing Date: February 3 | Building: Meridian Plaza (420 Oak Avenue)\n\n• Suite 302 (1,200 sq. ft.): $2,400/month — Open studio layout, ideal for design firms.\n• Suite 410 (1,800 sq. ft.): $3,400/month — Four private offices plus a conference room.\n• Suite 505 (2,200 sq. ft.): $4,100/month — Corner unit with panoramic harbor views.\n\nStandard lease term is 24 months. Tenants signing a 36-month lease receive one month of free rent during the first year. Monthly rent includes water and building security; electricity and high-speed fiber internet are billed separately. Contact Leasing Manager Sandra Ortiz at sortiz@crestviewprop.com."
+    },
+    {
+     "label": "E-mail（2 月 10 日）",
+     "text": "To: sortiz@crestviewprop.com\nFrom: Keith Holloway <kholloway@baysideaccounting.com>\nDate: February 10\nSubject: Lease Inquiry – Meridian Plaza\n\nDear Ms. Ortiz,\n\nMy accounting firm currently has six employees, and we are looking to relocate from our downtown office by April 1. We are particularly interested in Suite 410 because our senior accountants need enclosed offices for confidential client consultations.\n\nWe are prepared to sign a 36-month lease to take advantage of your first-year rent incentive. Before scheduling a tour, could you confirm whether Suite 410 is still available and whether the building permits tenants to install a dedicated server rack? Also, how many reserved parking permits are included with a unit of that size?\n\nSincerely,\nKeith Holloway, Managing Partner"
+    },
+    {
+     "label": "Reply（2 月 11 日）",
+     "text": "To: Keith Holloway <kholloway@baysideaccounting.com>\nFrom: Sandra Ortiz <sortiz@crestviewprop.com>\nDate: February 11\nSubject: Re: Lease Inquiry – Meridian Plaza\n\nDear Mr. Holloway,\n\nThank you for your interest in Meridian Plaza. Unfortunately, a law firm signed a lease for Suite 410 yesterday morning. However, Suite 505 is still open. Although it is currently listed at our standard rate, the building owner has agreed to reduce the monthly rent by $300 for any tenant signing a three-year contract before March 1.\n\nRegarding your questions, tenants may install a dedicated server rack provided our building engineer reviews the electrical load first. All units over 2,000 square feet include four reserved garage permits at no extra cost.\n\nWould you like to tour Suite 505 this Friday at 10:00 A.M.?\n\nBest regards,\nSandra Ortiz"
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 196,
+     "question": "What is included in the monthly rent at Meridian Plaza?",
+     "options": [
+      "Water and building security",
+      "Electricity and fiber internet",
+      "Dedicated server rack installation",
+      "Office furniture and conference tables"
+     ],
+     "answer": "A",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "easy",
+     "explanation": "線索在第一篇最後一段第三句：Monthly rent includes water and building security，明確指出月租包含水費與大樓保全，故選 (A)。干擾項陷阱：(B) 電費與高速光纖網路須另行計費（billed separately）；(C) 伺服器機架由租戶自行申請安裝；(D) 文中未提及附贈辦公家具。"
+    },
+    {
+     "qNum": 197,
+     "question": "Why is Suite 410 no longer an option for Bayside Accounting?",
+     "options": [
+      "It lacks enclosed offices for client meetings.",
+      "Its electrical system cannot support a server.",
+      "Another business has already leased it.",
+      "The owner raised its monthly rental price."
+     ],
+     "answer": "C",
+     "tags": [
+      "多篇整合",
+      "資訊更新"
+     ],
+     "difficulty": "medium",
+     "explanation": "屬於資訊更新題：第一篇 2 月 3 日的招租公告將 Suite 410 列為空房，第二篇 Mr. Holloway 詢問該戶是否仍可承租，第三篇 2 月 11 日回信更新說明已有一家律師事務所於前一天早上簽約租下（a law firm signed a lease for Suite 410 yesterday morning），故選 (C)。干擾項陷阱：(A) 第一篇說明 Suite 410 有四間獨立辦公室，這正是他們看中它的原因；(B) 並未說電力無法負擔伺服器；(D) 屋主是調降 Suite 505 租金，而非調漲 Suite 410。"
+    },
+    {
+     "qNum": 198,
+     "question": "How much would a tenant pay per month for Suite 505 by signing a three-year lease on February 20?",
+     "options": [
+      "$3,100",
+      "$3,800",
+      "$4,100",
+      "$4,400"
+     ],
+     "answer": "B",
+     "tags": [
+      "多篇整合",
+      "資訊更新",
+      "金額計算"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合第一篇與第三篇並注意價格更新：第一篇列出 Suite 505 原標準月租為 $4,100；第三篇第一段說明屋主同意凡於 3 月 1 日前簽訂三年租約者，月租折減 $300（reduce the monthly rent by $300）。2 月 20 日在 3 月 1 日之前，計算 $4,100 - $300 = $3,800，故選 (B)。干擾項陷阱：(A) 是誤用 Suite 410 的 $3,400 減去 $300；(C) 是第一篇未折扣的舊標價；(D) 是誤把 $300 加上去而非扣除。"
+    },
+    {
+     "qNum": 199,
+     "question": "What is implied if Bayside Accounting chooses to lease Suite 505?",
+     "options": [
+      "Bayside Accounting will not qualify for free first-year rent.",
+      "Mr. Holloway must pay extra for all four garage permits.",
+      "Suite 505 is too small to qualify for reserved parking.",
+      "Not every Bayside employee would receive a free permit."
+     ],
+     "answer": "D",
+     "tags": [
+      "多篇整合",
+      "推論題"
+     ],
+     "difficulty": "hard",
+     "explanation": "需整合全部三篇進行推理：第一篇載明 Suite 505 面積為 2,200 平方英尺；第三篇第二段規定超過 2,000 平方英尺的單位免費附贈 4 張車庫保留停車證（four reserved garage permits at no extra cost）；第二篇第一段指出 Bayside Accounting 目前有 6 名員工（six employees）。整合三篇可知 4 張免費停車證少於 6 名員工，並非每位員工都能分到免費停車證，三篇皆未直接寫出此結論，故選 (D)。干擾項陷阱：(A) 他們打算簽 36 個月約，符合第一年免一個月租金優惠；(B) 4 張停車證為免費附贈；(C) Suite 505 面積 2,200 平方英尺，超過 2,000 平方英尺門檻。"
+    },
+    {
+     "qNum": 200,
+     "question": "What must happen before Bayside Accounting can install a server rack?",
+     "options": [
+      "A building engineer must check the electrical load.",
+      "The firm must sign a 24-month standard lease first.",
+      "The law firm in Suite 410 must approve the wiring plan.",
+      "Ms. Ortiz must inspect the downtown accounting office."
+     ],
+     "answer": "A",
+     "tags": [
+      "細節理解"
+     ],
+     "difficulty": "medium",
+     "explanation": "線索在第三篇第二段第一句：tenants may install a dedicated server rack provided our building engineer reviews the electrical load first，明確指出須先由大樓工程師審查電力負載，故選 (A)。干擾項陷阱：(B) 並未要求簽 24 個月租約，他們也打算簽 36 個月；(C) 律師事務所是鄰戶，無須經其同意；(D) 文中未提及 Ms. Ortiz 要去檢查他們目前的市中心辦公室。"
+    }
+   ]
+  }
+ ],
+ "builtin": true
+}

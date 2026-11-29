@@ -11,6 +11,18 @@
       "title": "Part 6 段落填空（第 1 回）",
       "version": 1,
       "file": "part6_set01.json"
+    },
+    {
+      "id": "part7_double_set01",
+      "title": "Part 7 雙篇（第 1 回，5 組）",
+      "version": 1,
+      "file": "part7_double_set01.json"
+    },
+    {
+      "id": "part7_triple_set01",
+      "title": "Part 7 三篇（第 1 回，3 組）",
+      "version": 1,
+      "file": "part7_triple_set01.json"
     }
   ]
 }
