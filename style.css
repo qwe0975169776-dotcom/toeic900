@@ -796,6 +796,21 @@ body {
   white-space: pre-wrap;
 }
 
+.q-multi-intro {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.q-passage-multi {
+  border-left: 4px solid var(--primary, #3b82f6);
+}
+
+.q-passage-label {
+  font-weight: 700;
+  margin-bottom: 8px;
+  white-space: normal;
+}
+
 .q-image {
   max-width: 100%;
   max-height: 320px;

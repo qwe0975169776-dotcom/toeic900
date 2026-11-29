@@ -108,7 +108,8 @@
 - Part 1：options 填 4 句描述句，question 留空 ""，script 留空 []，可用 imageHint 描述畫面。
 - Part 2：prompt 填問句／陳述句，options 填 3 句回答（A–C），question 留空 ""。
 - Part 5：每題 1 個 group 或合併於同一 group，question 填含 ______ 的題幹，options 填 4 個選項。
-- Part 6 / 7：文章填在 passage，底下 questions 放對應題目。
+- Part 6 / 7：單篇文章填在 passage，底下 questions 放對應題目。
+- Part 7 雙篇／三篇（官方 7-2～7-4 題型）：不要用 passage，改用 passages 陣列（2 或 3 個物件），每篇 { "label": "Email（2 月 3 日）", "text": "全文..." }；questions 5 題，其中至少 2 題必須整合兩篇才能作答（例如對照兩篇的日期、價格、人名或矛盾資訊）。可加 instruction 填「Questions 176–180 refer to the following e-mail and letter.」的中文版或英文版說明。
 - 請只輸出純合法 JSON（不要加上註解或尾端多餘逗號），放進程式碼區塊中。
 
 本次請幫我產出：[請在此填寫需求，例如：Part 2 原創 10 題 ＋ Part 3 原創 3 組（含 1 組三人對話、1 組圖表題）]`;
@@ -767,6 +768,22 @@
   }
 
   /**
+   * Part 7 雙篇／三篇：passages 可為字串陣列，或 [{label, text}] 陣列。
+   * 回傳統一的 [{label, text}]；只有 1 篇或空值時回傳空陣列（沿用舊的 passage 欄位）。
+   */
+  function normalizePassages(raw) {
+    if (!Array.isArray(raw)) return [];
+    const list = raw
+      .map((p, i) => {
+        if (typeof p === 'string') return { label: '', text: p };
+        if (p && typeof p === 'object') return { label: String(p.label || ''), text: String(p.text || '') };
+        return null;
+      })
+      .filter((p) => p && p.text.trim() !== '');
+    return list.length >= 2 ? list.slice(0, 3) : [];
+  }
+
+  /**
    * 正規化匯入的 JSON 題庫（同時相容 groups 結構與扁平 items 結構）
    */
   function normalizeQuestionSet(raw) {
@@ -792,6 +809,8 @@
             imageKey: item.imageKey || '',
             imageHint: item.imageHint || '',
             passage: item.passage || '',
+            passages: normalizePassages(item.passages),
+            instruction: item.instruction || '',
             speakers: Array.isArray(item.speakers) ? item.speakers : [],
             script: Array.isArray(item.script) ? item.script : [],
             questions: []
@@ -824,6 +843,8 @@
       imageKey: g.imageKey || '',
       imageHint: g.imageHint || '',
       passage: g.passage || '',
+      passages: normalizePassages(g.passages),
+      instruction: g.instruction || '',
       speakers: Array.isArray(g.speakers) ? g.speakers : [],
       script: Array.isArray(g.script) ? g.script : [],
       questions: (g.questions || []).map((q) => ({
@@ -1589,8 +1610,19 @@
       html += `<div class="q-graphic">${sanitizeGraphicHtml(group.graphicHtml)}</div>`;
     }
 
-    // 3. Part 6 / 7 閱讀文章
-    if (group.passage) {
+    // 3. Part 6 / 7 閱讀文章（Part 7 可有雙篇、三篇）
+    if (Array.isArray(group.passages) && group.passages.length >= 2) {
+      const esc = window.ToeicUtils.escapeHtml;
+      const qNums = (group.questions || []).map((q) => q.qNum);
+      const range = qNums.length > 1 ? `第 ${qNums[0]}–${qNums[qNums.length - 1]} 題` : `第 ${qNums[0]} 題`;
+      const cnNum = ['', '', '兩', '三'][group.passages.length] || group.passages.length;
+      const intro = group.instruction || `${range}請參考以下${cnNum}篇文章。`;
+      html += `<div class="q-multi-intro">${esc(intro)}</div>`;
+      group.passages.forEach((p, i) => {
+        const label = p.label || `文章 ${i + 1}`;
+        html += `<div class="q-passage q-passage-multi"><div class="q-passage-label">${esc(label)}</div>${esc(p.text)}</div>`;
+      });
+    } else if (group.passage) {
       html += `<div class="q-passage">${window.ToeicUtils.escapeHtml(group.passage)}</div>`;
     }
 
