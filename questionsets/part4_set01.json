@@ -1,0 +1,963 @@
+{
+ "setId": "part4_set01",
+ "title": "Part 4 簡短獨白（第 1 回）",
+ "type": "part4",
+ "groups": [
+  {
+   "groupId": "p4_1",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-US",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "Hello, Mr. Brooks. This is Rachel Lin calling from Golden Harvest Catering regarding your company's executive luncheon."
+    },
+    {
+     "speaker": "S1",
+     "text": "I'm calling to confirm the final headcount for Tuesday—oh, pardon me, I'm looking at an older schedule—for Thursday, October sixteenth."
+    },
+    {
+     "speaker": "S1",
+     "text": "Our chef received your request for twelve gluten-free entrees, and we've updated your menu at no extra charge."
+    },
+    {
+     "speaker": "S1",
+     "text": "You also asked about adding a specialty coffee station to the order."
+    },
+    {
+     "speaker": "S1",
+     "text": "Unfortunately, our portable espresso bar is already reserved for a downtown conference."
+    },
+    {
+     "speaker": "S1",
+     "text": "I've emailed you two alternative beverage packages, so please call our office before five today to finalize your choice."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 71,
+     "prompt": "",
+     "question": "When will the executive luncheon take place?",
+     "options": [
+      "On Tuesday, October fourteenth",
+      "On Wednesday, October fifteenth",
+      "On Thursday, October sixteenth",
+      "On Friday, October seventeenth"
+     ],
+     "answer": "C",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 2 句（S1）：說話者原本說成週二（Tuesday），隨即臨時更正表示自己看成舊行程表，正確日期是 10 月 16 日週四（Thursday, October sixteenth）。陷阱分析：(A) 週二是說話者口誤的舊日程陷阱；(B) 獨白未提及週三；(D) 獨白未提及週五。"
+    },
+    {
+     "qNum": 72,
+     "prompt": "",
+     "question": "What does the speaker mean when she says, \"Unfortunately, our portable espresso bar is already reserved for a downtown conference.\"?",
+     "options": [
+      "Her company cannot provide the coffee service.",
+      "The luncheon needs to be moved to a downtown hotel.",
+      "Mr. Brooks must pay an extra fee for specialty drinks.",
+      "The catering staff will arrive late because of a conference."
+     ],
+     "answer": "A",
+     "tags": [
+      "言外之意"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 4 句與第 5 句（S1）：客戶要求加訂特色咖啡吧，說話者回應行動義式咖啡吧已被市中心研討會預訂，言下之意是無法提供該項咖啡服務（Her company cannot provide the coffee service），因此第 6 句才寄出替代飲品方案。陷阱分析：(B) 市中心研討會是其他客戶的活動，並非要移動布魯克斯先生的午宴地點；(C) 第 3 句提到無麩質主餐不加價，並未說特調飲品需加費；(D) 獨白未提及外燴人員會遲到。"
+    },
+    {
+     "qNum": 73,
+     "prompt": "",
+     "question": "What does the speaker ask Mr. Brooks to do?",
+     "options": [
+      "Submit a revised list of gluten-free ingredients",
+      "Confirm the downtown conference room location",
+      "Pay a deposit for the updated menu online",
+      "Phone her back to choose a drink option"
+     ],
+     "answer": "D",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 6 句（S1）：說話者已寄出兩份替代飲品方案，請客戶今天五點前回電確認選擇（call our office before five today to finalize your choice），同義改寫為 Phone her back to choose a drink option。陷阱分析：(A) 第 3 句提到主廚已更新十二份無麩質主餐，不需再交食材清單；(B) 市中心研討會與布魯克斯先生無關；(C) 獨白未要求線上支付訂金。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_2",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": true,
+   "graphicHtml": "<strong>Headquarters Temporary Relocation Directory</strong><table class=\"data-table\"><thead><tr><th>Department</th><th>Assigned Room</th><th>Floor</th></tr></thead><tbody><tr><td>Human Resources</td><td>Room 204</td><td>Floor 2</td></tr><tr><td>Marketing</td><td>Room 310</td><td>Floor 3</td></tr><tr><td>Accounting</td><td>Room 408</td><td>Floor 4</td></tr><tr><td>Legal</td><td>Room 512</td><td>Floor 5</td></tr></tbody></table>",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-GB",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "Attention all staff. Starting Monday morning, contractors will begin replacing the carpeting and ceiling tiles in the West Wing."
+    },
+    {
+     "speaker": "S1",
+     "text": "Because the work will generate dust and noise, teams currently stationed there will relocate to temporary offices for the rest of the week."
+    },
+    {
+     "speaker": "S1",
+     "text": "Please note that our finance and payroll specialists will not move to their originally assigned space, as that room's air-conditioning unit is undergoing repair."
+    },
+    {
+     "speaker": "S1",
+     "text": "Instead, they should report to the training lounge on the sixth floor until the renovation wraps up Friday afternoon."
+    },
+    {
+     "speaker": "S1",
+     "text": "All other relocating teams should check the directory posted by the elevators and clear their desks before leaving today."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 74,
+     "prompt": "",
+     "question": "Why are some employees moving to temporary offices?",
+     "options": [
+      "To make room for newly hired contractors",
+      "To avoid disruption from interior repairs",
+      "To attend a weeklong training workshop",
+      "To test upgraded air-conditioning equipment"
+     ],
+     "answer": "B",
+     "tags": [
+      "原因"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句與第 2 句（S1）：包商將更換西翼的地毯與天花板，因施工會產生粉塵與噪音（dust and noise），該區團隊須暫時搬遷，同義改寫為 To avoid disruption from interior repairs。陷阱分析：(A) 包商是進駐施工，並非新聘駐點員工需要辦公室；(C) 第 4 句提到的 training lounge 只是會計部門的臨時辦公空間，非參加為期一週的培訓；(D) 第 3 句提到空調維修是部分人員改換臨時房間的原因，非西翼團隊搬遷的主因。"
+    },
+    {
+     "qNum": 75,
+     "prompt": "",
+     "question": "Look at the graphic. Which room is currently undergoing air-conditioning repair?",
+     "options": [
+      "Room 204",
+      "Room 310",
+      "Room 408",
+      "Room 512"
+     ],
+     "answer": "C",
+     "tags": [
+      "圖表"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 3 句（S1）搭配圖表：說話者指出財務與薪資專員（finance and payroll specialists）原本被分配的房間正在維修空調，無法進駐。對照表格，對應的部門為 Accounting（會計部），其原分配房間為 Room 408。陷阱分析：(A) Room 204 分配給人資部（Human Resources）；(B) Room 310 分配給行銷部（Marketing）；(D) Room 512 分配給法務部（Legal），皆未提及空調故障。"
+    },
+    {
+     "qNum": 76,
+     "prompt": "",
+     "question": "What are relocating employees instructed to do before going home today?",
+     "options": [
+      "Remove personal items from their workstations",
+      "Submit a maintenance request to facilities",
+      "Pick up new keycards at the sixth-floor lounge",
+      "Move their office chairs into the elevator lobby"
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（S1）：說話者指示所有需要搬遷的團隊今天下班前務必清空辦公桌（clear their desks before leaving today），同義改寫為 Remove personal items from their workstations。陷阱分析：(B) 獨白未要求員工提交維修申請；(C) 六樓休息室是財務人員的臨時辦公處，未提及領取門禁卡；(D) 電梯旁是張貼臨時配置表的地方，並非堆放辦公椅。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_3",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-AU",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "Tired of looking at faded deck boards or a cluttered garage? Greenleaf Home Supply is here to help you tackle every weekend project."
+    },
+    {
+     "speaker": "S1",
+     "text": "From cordless power drills to weatherproof wood stains, our aisles are stocked with trusted brands at everyday low prices."
+    },
+    {
+     "speaker": "S1",
+     "text": "This Saturday only, we're hosting a free two-hour tiling workshop led by certified home-renovation specialist Mark Foster."
+    },
+    {
+     "speaker": "S1",
+     "text": "Every attendee will receive a twenty-percent coupon valid on all flooring materials and hand tools through the end of the month."
+    },
+    {
+     "speaker": "S1",
+     "text": "Space in the workshop fills up fast, so visit greenleafhome.com today to reserve your spot and browse our weekly specials."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 77,
+     "prompt": "",
+     "question": "What kind of business is being advertised?",
+     "options": [
+      "A residential cleaning service",
+      "A home-improvement store",
+      "A custom furniture workshop",
+      "A commercial landscaping firm"
+     ],
+     "answer": "B",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句與第 2 句（S1）：Greenleaf Home Supply 販售無線電鑽、防水護木漆、地板材料與手工具，協助顧客完成居家修繕專案，同義改寫為 A home-improvement store。陷阱分析：(A) 第 1 句提到 cluttered garage，但店家賣的是修繕用品，非居家清潔服務；(C) 第 3 句出現 workshop，指的是磁磚鋪設免費課程，非訂製家具工坊；(D) 雖提到陽台木板（deck boards），但非商業造景公司。"
+    },
+    {
+     "qNum": 78,
+     "prompt": "",
+     "question": "What will workshop participants receive?",
+     "options": [
+      "A complimentary cordless power drill",
+      "A private consultation with Mark Foster",
+      "Free delivery on wood stain orders",
+      "A discount on select merchandise"
+     ],
+     "answer": "D",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 4 句（S1）：每位參加者都會獲得一張八折優惠券，適用於月底前購買所有地板材料與手工具（a twenty-percent coupon valid on all flooring materials and hand tools），同義改寫為 A discount on select merchandise。陷阱分析：(A) 無線電鑽是第 2 句提到的架上商品，非免費贈品；(B) Mark Foster 是工作坊講師，並未提供一對一諮詢；(C) 獨白未提及護木漆免運費。"
+    },
+    {
+     "qNum": 79,
+     "prompt": "",
+     "question": "How can listeners sign up for Saturday's event?",
+     "options": [
+      "By registering on the store's Web site",
+      "By calling the customer service desk",
+      "By visiting the garage section in person",
+      "By mailing in a coupon from the flyer"
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 5 句（S1）：說話者請聽眾今天就上 greenleafhome.com 預約名額（visit greenleafhome.com today to reserve your spot），同義改寫為 By registering on the store's Web site。陷阱分析：(B) 廣告並未提供客服電話報名；(C) 第 1 句的 garage 指的是聽眾自家雜亂的車庫，非店內報名處；(D) 優惠券是參加後才領取的，非用來郵寄報名。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_4",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": true,
+   "graphicHtml": "<strong>Maritime Heritage Museum: Guided Tour Stops</strong><table class=\"data-table\"><thead><tr><th>Stop</th><th>Gallery</th><th>Highlight</th><th>Time</th></tr></thead><tbody><tr><td>Stop 1</td><td>Shipyard Hall</td><td>19th-Century Wooden Hulls</td><td>10:00 A.M.</td></tr><tr><td>Stop 2</td><td>Navigation Wing</td><td>Antique Compasses and Charts</td><td>10:30 A.M.</td></tr><tr><td>Stop 3</td><td>Lighthouse Room</td><td>Restored Fresnel Lenses</td><td>11:00 A.M.</td></tr><tr><td>Stop 4</td><td>Harbor Deck</td><td>Historic Steam Tugboat</td><td>11:30 A.M.</td></tr></tbody></table>",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-CA",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "Welcome, everyone, to the Maritime Heritage Museum. My name is Victor, and I'll be your guide for this morning's tour."
+    },
+    {
+     "speaker": "S1",
+     "text": "Before we set off, please remember that flash photography is not permitted inside the galleries, though you're welcome to take pictures without a flash."
+    },
+    {
+     "speaker": "S1",
+     "text": "We'll follow the printed itinerary closely, with one small change: the room displaying restored glass beacon lenses is closed for humidity control today."
+    },
+    {
+     "speaker": "S1",
+     "text": "Instead of going there, we'll spend an extra fifteen minutes aboard the steam tugboat so you can explore the engine room."
+    },
+    {
+     "speaker": "S1",
+     "text": "If you'd like to use an audio headset, please pick one up from the basket by the entrance before we head into Shipyard Hall."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 80,
+     "prompt": "",
+     "question": "What does the speaker tell visitors about taking photographs?",
+     "options": [
+      "Cameras must be checked at the entrance.",
+      "Only outdoor photos on the deck are allowed.",
+      "Visitors need a special permit for the galleries.",
+      "Taking pictures without a flash is permitted."
+     ],
+     "answer": "D",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 2 句（S1）：導覽員提醒展間內禁止使用閃光燈拍照，但歡迎不使用閃光燈拍照（you're welcome to take pictures without a flash），同義改寫為 Taking pictures without a flash is permitted。陷阱分析：(A) 入口處籃子放的是導覽耳機，不需寄放相機；(B) 室內展間只要不開閃光燈即可拍照，並非僅限戶外甲板；(C) 獨白未提及需申請特別許可證。"
+    },
+    {
+     "qNum": 81,
+     "prompt": "",
+     "question": "Look at the graphic. Which tour stop is unavailable today?",
+     "options": [
+      "Stop 1",
+      "Stop 2",
+      "Stop 3",
+      "Stop 4"
+     ],
+     "answer": "C",
+     "tags": [
+      "圖表"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 3 句（S1）搭配圖表：導覽員說明展示修復玻璃燈塔透鏡的展間（the room displaying restored glass beacon lenses）今日因濕度控制而關閉。對照表格，Highlight 為 Restored Fresnel Lenses 的展間是 Lighthouse Room，位於 Stop 3。陷阱分析：(A) Stop 1 是待會馬上要前往的 Shipyard Hall；(B) Stop 2 展示古董羅盤與海圖，正常開放；(D) Stop 4 蒸汽拖船不僅開放，還多安排了十五分鐘參觀。"
+    },
+    {
+     "qNum": 82,
+     "prompt": "",
+     "question": "What can visitors get near the entrance?",
+     "options": [
+      "A printed museum map",
+      "An audio listening device",
+      "A ticket for the steam tugboat",
+      "A schedule of afternoon lectures"
+     ],
+     "answer": "B",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（S1）：導覽員說若想使用語音導覽耳機，請在進入造船廠大廳前到入口旁的籃子拿取（use an audio headset, please pick one up from the basket by the entrance），同義改寫為 An audio listening device。陷阱分析：(A) 第 3 句提到 printed itinerary，但並未說在入口籃子領取地圖；(C) 蒸汽拖船包含在導覽行程中，不需另取門票；(D) 獨白未提及下午講座時間表。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_5",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-US",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "Good evening, everyone, and thank you for joining us at our annual employee recognition banquet."
+    },
+    {
+     "speaker": "S1",
+     "text": "It is my privilege to present this year's Sustainability Leadership Award to an engineer who transformed how our factories manage packaging waste."
+    },
+    {
+     "speaker": "S1",
+     "text": "When Daniel Okafor joined our product development division three years ago, our plants were still relying on single-use plastic liners."
+    },
+    {
+     "speaker": "S1",
+     "text": "He spent months testing biodegradable alternatives with overseas suppliers until he cut our packaging costs by eighteen percent."
+    },
+    {
+     "speaker": "S1",
+     "text": "Other regional managers are already asking to borrow him."
+    },
+    {
+     "speaker": "S1",
+     "text": "Please join me in welcoming Daniel to the stage to accept his award and share a few remarks."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 83,
+     "prompt": "",
+     "question": "Why is Daniel Okafor being honored?",
+     "options": [
+      "He negotiated a merger with an overseas supplier.",
+      "He improved the company's packaging process.",
+      "He designed a new line of plastic containers.",
+      "He organized the annual employee banquet."
+     ],
+     "answer": "B",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 2 句與第 4 句（S1）：丹尼爾徹底改變了工廠管理包裝廢棄物的方式，並與海外供應商測試可分解替代材質，將包裝成本降低 18%，同義改寫為 He improved the company's packaging process。陷阱分析：(A) 第 4 句是與海外供應商合作測試替代材料，非洽談併購；(C) 第 3 句提到工廠原本依賴一次性塑膠內襯，他是淘汰塑膠而非設計新塑膠容器；(D) 他是頒獎晚宴的得獎者，非籌辦者。"
+    },
+    {
+     "qNum": 84,
+     "prompt": "",
+     "question": "What does the speaker mean when she says, \"Other regional managers are already asking to borrow him.\"?",
+     "options": [
+      "Mr. Okafor is being transferred to another branch.",
+      "The company is struggling to recruit new engineers.",
+      "Mr. Okafor plans to lead a regional training seminar.",
+      "His expertise is widely admired."
+     ],
+     "answer": "D",
+     "tags": [
+      "言外之意"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 4 句與第 5 句（S1）：說話者讚揚丹尼爾大幅降低包裝成本後，幽默表示其他區域經理都已經想來借將了，言下之意是他的專業能力備受各區肯定與推崇（His expertise is widely admired）。陷阱分析：(A) 只是幽默稱讚他很搶手，並非宣布人事調職；(B) 獨白未提及公司招募工程師困難；(C) 獨白未提及他將主持區域培訓研討會。"
+    },
+    {
+     "qNum": 85,
+     "prompt": "",
+     "question": "What will happen next?",
+     "options": [
+      "Mr. Okafor will give a short speech.",
+      "Dinner will be served to the guests.",
+      "The product development team will show a video.",
+      "Regional managers will present their quarterly goals."
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 6 句（S1）：說話者邀請眾人歡迎丹尼爾上台領獎並發表簡短感言（accept his award and share a few remarks），同義改寫為 Mr. Okafor will give a short speech。陷阱分析：(B) 第 1 句雖提到頒獎晚宴（banquet），但並未說接下來要上菜；(C) 第 3 句提到產品開發部，但未提及播放影片；(D) 第 5 句提到區域經理，但他們不會上台報告季度目標。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_6",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-GB",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "Good morning, commuters. You're listening to Metro 98 FM with your eight o'clock traffic update."
+    },
+    {
+     "speaker": "S1",
+     "text": "Expect heavy congestion southbound on the Riverview Expressway after a delivery van broke down near Exit 14."
+    },
+    {
+     "speaker": "S1",
+     "text": "Emergency crews have cleared the vehicle onto the shoulder, but two lanes remain blocked while they sweep up spilled cargo."
+    },
+    {
+     "speaker": "S1",
+     "text": "Drivers heading downtown should detour via Elmwood Avenue, which is currently moving smoothly."
+    },
+    {
+     "speaker": "S1",
+     "text": "Also, the municipal ferry service is running on a twenty-minute delay due to morning fog—oh, hold on, I'm just getting an update from the port office."
+    },
+    {
+     "speaker": "S1",
+     "text": "The fog has lifted, so ferries have resumed their regular schedule, though parking at the West Pier lot is already full."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 86,
+     "prompt": "",
+     "question": "What caused the traffic slowdown on the Riverview Expressway?",
+     "options": [
+      "Road construction near the downtown exit",
+      "Thick morning fog along the riverfront",
+      "A disabled commercial vehicle",
+      "A collision involving two commuter buses"
+     ],
+     "answer": "C",
+     "tags": [
+      "原因"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 2 句（S1）：一輛送貨廂型車在 14 號出口附近拋錨（a delivery van broke down），造成河景快速道路南向嚴重壅塞，同義改寫為 A disabled commercial vehicle。陷阱分析：(A) 獨白未提及道路施工；(B) 晨霧是影響渡輪（而非快速道路）的原因；(D) 獨白提到兩個車道封閉（two lanes），並非兩輛通勤巴士相撞。"
+    },
+    {
+     "qNum": 87,
+     "prompt": "",
+     "question": "What does the speaker advise downtown drivers to do?",
+     "options": [
+      "Take an alternate street",
+      "Wait at the West Pier parking lot",
+      "Switch to the southbound expressway",
+      "Listen for an update at nine o'clock"
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 4 句（S1）：播報員建議前往市中心的駕駛人改道行駛目前車流順暢的榆木大道（detour via Elmwood Avenue），同義改寫為 Take an alternate street。陷阱分析：(B) 第 6 句指出西碼頭停車場已經客滿，並未建議去那裡等候；(C) 南向快速道路正是目前塞車的路段；(D) 第 1 句提到的是八點路況更新，並未要求駕駛人等到九點。"
+    },
+    {
+     "qNum": 88,
+     "prompt": "",
+     "question": "What does the speaker say about the municipal ferry service?",
+     "options": [
+      "It is currently delayed by twenty minutes.",
+      "It has temporarily suspended all morning trips.",
+      "It is operating normally again.",
+      "It has added extra boats to the West Pier."
+     ],
+     "answer": "C",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 5 句與第 6 句（S1）：播報員原本說市立渡輪因晨霧延誤二十分鐘，隨即收到港務局最新消息並臨時更正，表示濃霧已散、渡輪已恢復正常班表（resumed their regular schedule），同義改寫為 It is operating normally again。陷阱分析：(A) 二十分鐘延誤是第 5 句被更正前的過時資訊；(B) 渡輪原本只是延誤而非停航，現在更已恢復正常；(D) 獨白未提及加開渡輪班次。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_7",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-AU",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "Welcome to your orientation shift at FreshMart Organics. I'm Brenda, the store operations supervisor."
+    },
+    {
+     "speaker": "S1",
+     "text": "Before you head onto the sales floor, let's review our updated procedure for handling perishable returns."
+    },
+    {
+     "speaker": "S1",
+     "text": "Previously, cashiers had to inspect the receipt first and then call a manager to approve any refund over twenty dollars."
+    },
+    {
+     "speaker": "S1",
+     "text": "Starting this week, however, you should scan the barcode on the item's label first to log the batch number in our system."
+    },
+    {
+     "speaker": "S1",
+     "text": "We're tracking spoiled produce more closely so we can notify our local farms right away."
+    },
+    {
+     "speaker": "S1",
+     "text": "And remember, nobody wants to stand at the counter for ten minutes over a carton of berries."
+    },
+    {
+     "speaker": "S1",
+     "text": "For refunds under thirty dollars, you now have full authority to issue store credit on the spot."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 89,
+     "prompt": "",
+     "question": "Who is the speaker most likely addressing?",
+     "options": [
+      "Local farm suppliers",
+      "Newly hired store clerks",
+      "Store operations supervisors",
+      "Regular grocery shoppers"
+     ],
+     "answer": "B",
+     "tags": [
+      "身分地點"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句至第 3 句（S1）：門市營運主管 Brenda 歡迎聽眾參加 FreshMart Organics 的新進培訓班次（orientation shift），並在上賣場前說明收銀員處理退貨的新流程，對象明確為新進店員（Newly hired store clerks）。陷阱分析：(A) 當地農場是第 5 句提到的生鮮供應商，非聽眾；(C) 門市營運主管是說話者本人的職稱；(D) 聽眾是要進入賣場服務顧客的員工，而非消費者。"
+    },
+    {
+     "qNum": 90,
+     "prompt": "",
+     "question": "Under the new procedure, what should employees do first when processing a return?",
+     "options": [
+      "Check the date on the customer's paper receipt",
+      "Request approval from the operations supervisor",
+      "Record the product's batch code",
+      "Contact the local farm about spoiled items"
+     ],
+     "answer": "C",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 3 句與第 4 句（S1）：本題為流程優先順序改變陷阱。過去（Previously）是先看收據再叫經理，但從本週起（Starting this week），員工應先掃描商品標籤上的條碼，將批號登錄進系統（scan the barcode... first to log the batch number），同義改寫為 Record the product's batch code。陷阱分析：(A) 先檢查收據是舊規定；(B) 叫主管核准是舊規定中針對超過二十元退款的步驟；(D) 通知當地農場是公司追蹤數據後的目的，非店員受理退貨的第一步。"
+    },
+    {
+     "qNum": 91,
+     "prompt": "",
+     "question": "What does the speaker mean when she says, \"And remember, nobody wants to stand at the counter for ten minutes over a carton of berries.\"?",
+     "options": [
+      "Customers frequently complain about berry prices.",
+      "Produce returns should be handled quickly.",
+      "The checkout counters are understaffed this week.",
+      "Damaged fruit must be removed within ten minutes."
+     ],
+     "answer": "B",
+     "tags": [
+      "言外之意"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 6 句與第 7 句（S1）：說話者說沒人想為了一盒莓果在櫃檯乾等十分鐘，接著說明三十元以下的退款店員可直接當場核發購物金，言下之意是生鮮退貨應該迅速處理（Produce returns should be handled quickly）。陷阱分析：(A) 句子重點在退貨等候時間，非抱怨莓果售價；(C) 獨白未提及收銀台人手不足；(D) 十分鐘指的是顧客不願久等，並非下架受損水果的時限。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_8",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-CA",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "You're tuned in to Urban Blueprint, the weekly podcast exploring how cities adapt to a changing climate."
+    },
+    {
+     "speaker": "S1",
+     "text": "I'm your host, Trevor Grant, and today I'm joined by architect Naomi Sato, founder of Civic Canopy Design."
+    },
+    {
+     "speaker": "S1",
+     "text": "Ms. Sato recently gained international attention for converting an abandoned railway viaduct in Toronto into a shaded public walkway."
+    },
+    {
+     "speaker": "S1",
+     "text": "Unlike traditional parks, her design collects rainwater in underground cisterns to irrigate native plants during dry summers."
+    },
+    {
+     "speaker": "S1",
+     "text": "In just a moment, she'll share how her team won over skeptical city council members and kept construction under budget."
+    },
+    {
+     "speaker": "S1",
+     "text": "Stick around until the end of the episode, when we'll announce how listeners can submit questions for next month's live Q&A."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 92,
+     "prompt": "",
+     "question": "What is Naomi Sato well known for?",
+     "options": [
+      "Writing a bestselling book on climate policy",
+      "Serving on the Toronto city council",
+      "Designing underground railway stations",
+      "Transforming an old rail structure"
+     ],
+     "answer": "D",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 3 句（S1）：建築師 Naomi Sato 近期因將多倫多一座廢棄鐵路高架橋改造成遮蔭公共步道而獲得國際矚目（converting an abandoned railway viaduct... into a shaded public walkway），同義改寫為 Transforming an old rail structure。陷阱分析：(A) 獨白未提及她寫過暢銷書；(B) 第 5 句提到她說服市議會成員，但她本人並非議員；(C) 地下設施是第 4 句提到的儲水池（underground cisterns），並非地下火車站。"
+    },
+    {
+     "qNum": 93,
+     "prompt": "",
+     "question": "What will Ms. Sato discuss during the interview?",
+     "options": [
+      "How she gained local officials' approval",
+      "Why native plants require underground irrigation",
+      "Where her firm plans to build its next walkway",
+      "How listeners can volunteer at Toronto parks"
+     ],
+     "answer": "A",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（S1）：主持人預告她待會將分享團隊如何贏得原本持懷疑態度的市議員支持（won over skeptical city council members）並將預算控制在內，同義改寫為 How she gained local officials' approval。陷阱分析：(B) 原生植物與地下儲水灌溉是第 4 句主持人自己先介紹的特色，非預告訪談重點；(C) 獨白未提及下一個步道的興建地點；(D) 獨白未提及邀請聽眾到公園當志工。"
+    },
+    {
+     "qNum": 94,
+     "prompt": "",
+     "question": "What will the host do at the end of the program?",
+     "options": [
+      "Review upcoming episodes of Urban Blueprint",
+      "Share contact details for Civic Canopy Design",
+      "Announce the date of next summer's walking tour",
+      "Explain how to send in audience questions"
+     ],
+     "answer": "D",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 6 句（S1）：主持人請聽眾留到節目尾聲，屆時將公布聽眾如何為下個月的現場問答活動提交問題（announce how listeners can submit questions for next month's live Q&A），同義改寫為 Explain how to send in audience questions。陷阱分析：(A) 獨白未提及回顧後續集數；(B) 獨白未提及公布受訪者公司的聯絡方式；(C) 獨白未提及明年夏天的健行導覽。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_9",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": true,
+   "graphicHtml": "<strong>Central Rail Station: Afternoon Departures</strong><table class=\"data-table\"><thead><tr><th>Train</th><th>Destination</th><th>Departure</th><th>Track</th></tr></thead><tbody><tr><td>#402</td><td>Portland</td><td>2:15 P.M.</td><td>Track 3</td></tr><tr><td>#518</td><td>Boston</td><td>2:40 P.M.</td><td>Track 5</td></tr><tr><td>#624</td><td>Providence</td><td>3:05 P.M.</td><td>Track 7</td></tr><tr><td>#710</td><td>Hartford</td><td>3:30 P.M.</td><td>Track 9</td></tr></tbody></table>",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-US",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "May I have your attention, passengers at Central Rail Station."
+    },
+    {
+     "speaker": "S1",
+     "text": "Due to signal maintenance on the northern line, there has been a track reassignment for our afternoon express service to Boston."
+    },
+    {
+     "speaker": "S1",
+     "text": "Passengers holding tickets for that train should now proceed to Track 8 on the lower concourse instead of the track listed on the display boards."
+    },
+    {
+     "speaker": "S1",
+     "text": "Boarding will begin in approximately ten minutes, so please have your mobile or printed passes ready for inspection at the gate."
+    },
+    {
+     "speaker": "S1",
+     "text": "Additionally, the café car on this departure is temporarily closed, though complimentary bottled water will be distributed once the train is underway."
+    },
+    {
+     "speaker": "S1",
+     "text": "Thank you for your patience and enjoy your trip."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 95,
+     "prompt": "",
+     "question": "Look at the graphic. Which train has been moved to a different track?",
+     "options": [
+      "Train #402",
+      "Train #518",
+      "Train #624",
+      "Train #710"
+     ],
+     "answer": "B",
+     "tags": [
+      "圖表"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 2 句（S1）搭配圖表：廣播說明下午開往波士頓的直達列車（afternoon express service to Boston）因號誌維修而更換月台軌道。對照表格，目的地為 Boston 的車次為 Train #518。陷阱分析：(A) Train #402 開往 Portland；(C) Train #624 開往 Providence；(D) Train #710 開往 Hartford，皆未更換軌道。"
+    },
+    {
+     "qNum": 96,
+     "prompt": "",
+     "question": "What caused the track change?",
+     "options": [
+      "Equipment repair along the rail line",
+      "Congestion on the lower concourse",
+      "A late arrival from Portland earlier today",
+      "Construction near the station's ticket gates"
+     ],
+     "answer": "A",
+     "tags": [
+      "原因"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 2 句（S1）：更換軌道的原因是北線正在進行號誌維修（Due to signal maintenance on the northern line），同義改寫為 Equipment repair along the rail line。陷阱分析：(B) 第 3 句提到下層大廳（lower concourse）是新月台的位置，並非擁擠導致改軌；(C) Portland 僅出現在表格中，獨白未提列車誤點；(D) 第 4 句提到檢票口（gate），但附近並無施工。"
+    },
+    {
+     "qNum": 97,
+     "prompt": "",
+     "question": "What will passengers on the train receive for free?",
+     "options": [
+      "A discount voucher for the café car",
+      "A printed boarding pass at the gate",
+      "A seat upgrade on the lower level",
+      "A bottle of water"
+     ],
+     "answer": "D",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 5 句（S1）：雖然該班次餐車暫停開放，但列車行進後將免費發放瓶裝水（complimentary bottled water will be distributed），同義改寫為 A bottle of water。陷阱分析：(A) 餐車本趟暫時關閉，並未發放餐車折價券；(B) 紙本或手機車票是乘客需事先準備好在閘口受檢的物品；(C) 獨白未提及免費升等座位。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p4_10",
+   "part": 4,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "S1",
+     "accent": "en-GB",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "S1",
+     "text": "Thanks for gathering for our third-quarter performance review."
+    },
+    {
+     "speaker": "S1",
+     "text": "Overall, Crestline Appliances exceeded its revenue target by nine percent, largely driven by strong online demand for our compact air purifiers."
+    },
+    {
+     "speaker": "S1",
+     "text": "However, brick-and-mortar retail sales in the Midwest fell slightly below projections after two major department store chains reduced their floor displays."
+    },
+    {
+     "speaker": "S1",
+     "text": "We're already negotiating with a regional electronics chain to expand our shelf space there next quarter."
+    },
+    {
+     "speaker": "S1",
+     "text": "As for our new cordless vacuum, the engineering team hasn't finished durability testing yet, so we'll hold off on the marketing campaign until January."
+    },
+    {
+     "speaker": "S1",
+     "text": "I'd rather miss the holiday rush than deal with a product recall."
+    },
+    {
+     "speaker": "S1",
+     "text": "Next, Julian will walk us through the updated advertising budget."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 98,
+     "prompt": "",
+     "question": "According to the speaker, what contributed most to the company's strong revenue?",
+     "options": [
+      "Increased store displays in the Midwest",
+      "Online orders for air purifiers",
+      "Preorders for a new cordless vacuum",
+      "A partnership with a regional electronics chain"
+     ],
+     "answer": "B",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 2 句（S1）：公司第三季營收超越目標 9%，主要受惠於小型空氣清淨機強勁的線上需求（strong online demand for our compact air purifiers），同義改寫為 Online orders for air purifiers。陷阱分析：(A) 第 3 句指出中西部實體百貨減少了展售陳列，導致實體銷售略低於預期，與事實相反；(C) 新款無線吸塵器尚未完成測試，也未開始行銷或預購；(D) 與區域電子連鎖店的合作還在洽談中，預計下一季才生效。"
+    },
+    {
+     "qNum": 99,
+     "prompt": "",
+     "question": "What does the speaker mean when she says, \"I'd rather miss the holiday rush than deal with a product recall.\"?",
+     "options": [
+      "Product safety outweighs early sales.",
+      "The marketing campaign will launch before the holiday rush.",
+      "The engineering team is preparing to recall older vacuums.",
+      "Holiday sales are expected to decline in January."
+     ],
+     "answer": "A",
+     "tags": [
+      "言外之意"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 5 句與第 6 句（S1）：新款吸塵器的耐用度測試尚未完成，因此公司將行銷活動延後到一月，經理接著說寧可錯過年底節慶搶購潮，也不願面臨產品召回，言下之意是確保產品安全可靠比搶先上市更重要（Product safety outweighs early sales）。陷阱分析：(B) 行銷活動已決定延至一月，不會在節慶潮前推出；(C) 工程團隊是在進行新品耐用測試，並非準備召回舊款吸塵器；(D) 獨白未預測一月銷售下滑。"
+    },
+    {
+     "qNum": 100,
+     "prompt": "",
+     "question": "What will probably happen next in the meeting?",
+     "options": [
+      "The engineering team will demonstrate a prototype.",
+      "Department store buyers will join by video call.",
+      "A colleague will discuss promotional spending.",
+      "The group will review fourth-quarter retail targets."
+     ],
+     "answer": "C",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 7 句（S1）：說話者結尾表示接下來將由 Julian 帶大家檢視更新後的廣告預算（walk us through the updated advertising budget），同義改寫為 A colleague will discuss promotional spending。陷阱分析：(A) 第 5 句雖提到工程團隊，但他們不會在會上展示原型機；(B) 獨白未提及百貨採購人員透過視訊加入；(D) 本次會議為第三季績效檢討，下一步是看廣告預算而非第四季零售目標。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  }
+ ]
+}

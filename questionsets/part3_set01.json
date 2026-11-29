@@ -1,0 +1,1327 @@
+{
+ "setId": "part3_set01",
+ "title": "Part 3 簡短對話（第 1 回）",
+ "type": "part3",
+ "groups": [
+  {
+   "groupId": "p3_1",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "W1",
+     "accent": "en-GB",
+     "gender": "female"
+    },
+    {
+     "id": "M1",
+     "accent": "en-US",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "W1",
+     "text": "Good morning, Bayside Dental Clinic. How can I help you today?"
+    },
+    {
+     "speaker": "M1",
+     "text": "Hi, I'm calling about my routine cleaning scheduled for Thursday at two. Something came up at work, and I won't be able to make it."
+    },
+    {
+     "speaker": "W1",
+     "text": "No problem, Mr. Chen. Dr. Patel has an opening this Friday at ten-thirty, or we could push it to next Tuesday afternoon."
+    },
+    {
+     "speaker": "M1",
+     "text": "Friday morning works well. By the way, I recently switched employers, so I have a new dental insurance provider now."
+    },
+    {
+     "speaker": "W1",
+     "text": "Thanks for letting us know. Please arrive fifteen minutes early with your updated policy card so we can enter the details before your appointment."
+    },
+    {
+     "speaker": "M1",
+     "text": "Will do. Thanks for your help."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 32,
+     "prompt": "",
+     "question": "Why is the man calling the clinic?",
+     "options": [
+      "To change the date of a visit",
+      "To verify his new insurance benefits",
+      "To request a different dentist",
+      "To cancel his treatment permanently"
+     ],
+     "answer": "A",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 2 句（M1）：男士說他原定週四下午兩點的例行洗牙因工作臨時有事無法前往，目的是改約時間，同義改寫為 change the date of a visit。陷阱分析：(B) 第 4 句確實提到換了新保險公司，但這是順便告知（By the way），非主要來電目的；(C) 第 3 句提到 Dr. Patel，但男士並未要求換醫師；(D) 男士是要改期，並非永久取消療程。"
+    },
+    {
+     "qNum": 33,
+     "prompt": "",
+     "question": "When will the man most likely visit the clinic?",
+     "options": [
+      "On Thursday afternoon",
+      "On Friday morning",
+      "On Friday afternoon",
+      "On Tuesday afternoon"
+     ],
+     "answer": "B",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 3 句（W1）與第 4 句（M1）：女士提供本週五上午十點半或下週二下午的時段，男士回應 Friday morning works well。陷阱分析：(A) 週四下午是原本預約但無法赴約的時間；(C) 對話僅提及週五上午十點半，未提週五下午，屬時段錯置；(D) 下週二下午是女士提供的另一個備選時段，未被採用。"
+    },
+    {
+     "qNum": 34,
+     "prompt": "",
+     "question": "What does the woman ask the man to do?",
+     "options": [
+      "Submit his policy number through the clinic's website",
+      "Call his former employer for verification",
+      "Bring a new insurance card before his session",
+      "Pay for the routine cleaning in advance"
+     ],
+     "answer": "C",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（W1）：女士請男士提前十五分鐘攜帶更新後的保單卡（updated policy card）到場，同義改寫為 Bring a new insurance card before his session。陷阱分析：(A) 對話並未提到診所網站或線上提交保單號碼；(B) 第 4 句提到 switched employers，但女士未要求聯繫前雇主；(D) 第 2 句出現 routine cleaning，但並未要求預先付款。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_2",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "M1",
+     "accent": "en-AU",
+     "gender": "male"
+    },
+    {
+     "id": "W1",
+     "accent": "en-CA",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "M1",
+     "text": "Hey Priya, did you get a chance to review the rollout schedule for the cloud database migration?"
+    },
+    {
+     "speaker": "W1",
+     "text": "I did, and I'm worried about the Saturday night window. Half the engineering team is still patching the security vulnerabilities we found during testing."
+    },
+    {
+     "speaker": "M1",
+     "text": "Management really wants the transition completed before the quarterly audit next Wednesday. Can't we bring in a couple of contractors to speed things up?"
+    },
+    {
+     "speaker": "W1",
+     "text": "By the time we grant them system access, it'll be Monday."
+    },
+    {
+     "speaker": "M1",
+     "text": "Fair point. Then I'll draft an email to the director explaining why we need to postpone the migration by a week."
+    },
+    {
+     "speaker": "W1",
+     "text": "Thanks. I'll send you the latest testing log so you can attach it as evidence."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 35,
+     "prompt": "",
+     "question": "What are the speakers mainly discussing?",
+     "options": [
+      "Preparing for a quarterly financial audit",
+      "Hiring full-time software engineers",
+      "Timing a system transfer project",
+      "Resolving a client's login problem"
+     ],
+     "answer": "C",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 1 句（M1）與第 2 句（W1）：兩人核心討論的是雲端資料庫轉移的上線時程（rollout schedule for the cloud database migration）是否能在週六晚間進行，同義改寫為 Timing a system transfer project。陷阱分析：(A) 第 3 句提到 quarterly audit，但只是管理層希望完工的期限背景，非討論主軸；(B) 第 3 句提議的是找外包人員（contractors），不是聘請全職工程師；(D) 第 4 句提到 system access，但對象是外包人員權限，並非客戶登入問題。"
+    },
+    {
+     "qNum": 36,
+     "prompt": "",
+     "question": "What does the woman mean when she says, \"By the time we grant them system access, it'll be Monday.\"?",
+     "options": [
+      "The security patches will be finished by Monday morning.",
+      "The quarterly audit has been moved to next week.",
+      "Contractors cannot work during weekend hours.",
+      "Bringing in outsiders will be too slow."
+     ],
+     "answer": "D",
+     "tags": [
+      "言外之意"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 3 句（M1）與第 4 句（W1）：男士提議找外包人員（contractors）以趕上週六晚間的轉移，女士回應等幫他們開通系統權限都已經週一了，言下之意是找外部人員緩不濟急（Bringing in outsiders will be too slow）。陷阱分析：(A) 週一是權限開通的時間，不是安全修補完成的時間；(B) 審計本來就在下週三，並未改期；(C) 問題出在內部開通權限耗時，而非外包人員週末不能上班。"
+    },
+    {
+     "qNum": 37,
+     "prompt": "",
+     "question": "What will the woman probably do next?",
+     "options": [
+      "Forward a technical report to the man",
+      "Contact the director about a schedule change",
+      "Approve system permissions for new hires",
+      "Run another round of security diagnostics"
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 6 句（W1）：女士說會把最新的測試紀錄（latest testing log）寄給男士作為佐證，同義改寫為 Forward a technical report to the man。陷阱分析：(B) 對象錯置，寫信通知主管延期的是第 5 句的男士；(C) 兩人已決定不找外包，不會核發新權限；(D) 第 2 句提到正在修補測試發現的漏洞，但女士接下來是要寄出紀錄，而非重跑檢測。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_3",
+   "part": 3,
+   "isThreeSpeakers": true,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "W1",
+     "accent": "en-US",
+     "gender": "female"
+    },
+    {
+     "id": "M1",
+     "accent": "en-GB",
+     "gender": "male"
+    },
+    {
+     "id": "M2",
+     "accent": "en-AU",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "M1",
+     "text": "Thanks for meeting before the dinner rush. Our food costs jumped twelve percent last month, mostly because of the imported seafood on the seasonal menu."
+    },
+    {
+     "speaker": "W1",
+     "text": "That makes sense. Our usual supplier raised prices on sea bass twice in April. I can swap it out for locally caught trout without hurting the dish's flavor."
+    },
+    {
+     "speaker": "M2",
+     "text": "Actually, I spoke with Harbor Fresh Fisheries yesterday. They can deliver local trout three times a week at nearly half the cost."
+    },
+    {
+     "speaker": "M1",
+     "text": "That's a huge savings. Will we need to reprint all the laminated dinner menus?"
+    },
+    {
+     "speaker": "W1",
+     "text": "Not right away. Let's just use daily insert cards until we finalize the summer lineup."
+    },
+    {
+     "speaker": "M2",
+     "text": "Great. I'll place a trial order with Harbor Fresh for Friday's service."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 38,
+     "prompt": "",
+     "question": "Where do the speakers most likely work?",
+     "options": [
+      "At a seafood wholesale market",
+      "At a commercial printing shop",
+      "At a restaurant",
+      "At a culinary school"
+     ],
+     "answer": "C",
+     "tags": [
+      "身分地點"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句（M1）與第 4 句（M1）：對話提到晚餐尖峰時段（dinner rush）、食材成本（food costs）、季節菜單（seasonal menu）及護貝晚餐菜單（laminated dinner menus），明確指出工作地點為餐廳。陷阱分析：(A) 第 3 句提到漁業供應商 Harbor Fresh Fisheries，但那是合作廠商，非說話者任職處；(B) 第 4 句提到重印菜單，只是餐廳營運細節；(D) 雖談論料理風味，但並無教學情境。"
+    },
+    {
+     "qNum": 39,
+     "prompt": "",
+     "question": "Why does the woman suggest using trout?",
+     "options": [
+      "Customers requested more local dishes.",
+      "Another fish has become too expensive.",
+      "It is easier to prepare during the dinner rush.",
+      "The regular supplier ran out of sea bass."
+     ],
+     "answer": "B",
+     "tags": [
+      "原因"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 2 句（W1）：女士表示慣用供應商在四月兩度調漲鱸魚（sea bass）價格，因此提議改用當地捕撈的鱒魚，同義改寫為 Another fish has become too expensive。陷阱分析：(A) 對話未提及顧客要求當地料理；(C) 第 1 句出現 dinner rush，但未說鱒魚比較好準備；(D) 供應商是漲價（raised prices），並非缺貨（ran out）。"
+    },
+    {
+     "qNum": 40,
+     "prompt": "",
+     "question": "What will the second man do next?",
+     "options": [
+      "Design temporary menu inserts for the tables",
+      "Renegotiate rates with the current supplier",
+      "Review last month's expense spreadsheet",
+      "Request a sample shipment from a vendor"
+     ],
+     "answer": "D",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 6 句（M2）：第二位男士表示會向 Harbor Fresh 下試用訂單（place a trial order）以供應週五餐期，同義改寫為 Request a sample shipment from a vendor。陷阱分析：(A) 使用每日插頁卡（daily insert cards）是第 5 句女士的提議，非第二位男士的任務；(B) 他們決定改向新廠商訂貨，而非與現有供應商重新議價；(C) 上月食材成本上升是第 1 句第一位男士報告的既成事實，非後續行動。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_4",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": true,
+   "graphicHtml": "<strong>Autumn Outerwear Promotion</strong><table class=\"data-table\"><thead><tr><th>Section</th><th>Item</th><th>Discount</th></tr></thead><tbody><tr><td>Aisle 1</td><td>Wool Coats</td><td>15%</td></tr><tr><td>Aisle 2</td><td>Rain Jackets</td><td>20%</td></tr><tr><td>Aisle 3</td><td>Fleece Vests</td><td>25%</td></tr><tr><td>Aisle 4</td><td>Down Parkas</td><td>30%</td></tr></tbody></table>",
+   "speakers": [
+    {
+     "id": "W1",
+     "accent": "en-CA",
+     "gender": "female"
+    },
+    {
+     "id": "M1",
+     "accent": "en-US",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "M1",
+     "text": "Carla, we're getting a lot of foot traffic today, especially around the outerwear displays. Did you already update the promotional signs?"
+    },
+    {
+     "speaker": "W1",
+     "text": "Most of them, yes. Although corporate just sent a memo saying the discount on the waterproof items needs to be raised by another five percent to clear excess stock."
+    },
+    {
+     "speaker": "M1",
+     "text": "Got it. I'll swap out the signage in that aisle right after I finish restocking the fitting rooms."
+    },
+    {
+     "speaker": "W1",
+     "text": "Thanks. Also, the barcode scanner at register three keeps freezing, so we've got a line forming near the front."
+    },
+    {
+     "speaker": "M1",
+     "text": "I'll call the help desk about the register first, then handle the display signs."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 41,
+     "prompt": "",
+     "question": "Look at the graphic. Which aisle needs updated promotional signage?",
+     "options": [
+      "Aisle 1",
+      "Aisle 2",
+      "Aisle 3",
+      "Aisle 4"
+     ],
+     "answer": "B",
+     "tags": [
+      "圖表"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 2 句（W1）搭配圖表：女士說總部備忘錄要求將防水商品（waterproof items）的折扣再提高 5%，對照表格中的品項，Rain Jackets（雨衣夾克）屬於防水商品，位於 Aisle 2。陷阱分析：(A) Aisle 1 為羊毛大衣（Wool Coats），非防水品項；(C) Aisle 3 為刷毛背心（Fleece Vests），雖折扣為 25%（容易與 20%+5% 混淆），但並非防水商品；(D) Aisle 4 為羽絨派克大衣（Down Parkas），亦不符合線索。"
+    },
+    {
+     "qNum": 42,
+     "prompt": "",
+     "question": "According to the woman, why is the company increasing the discount?",
+     "options": [
+      "To match a nearby competitor's weekend sale",
+      "To attract more shoppers to the fitting rooms",
+      "To reduce surplus inventory",
+      "To celebrate a store renovation"
+     ],
+     "answer": "C",
+     "tags": [
+      "原因"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 2 句（W1）：女士提到提高折扣是為了出清過剩庫存（to clear excess stock），同義改寫為 To reduce surplus inventory。陷阱分析：(A) 對話並未提及競爭對手或週末促銷；(B) 第 3 句提到試衣間（fitting rooms），但那是男士正在補貨的地方，非調高折扣原因；(D) 對話未提及店面翻修。"
+    },
+    {
+     "qNum": 43,
+     "prompt": "",
+     "question": "What will the man do first?",
+     "options": [
+      "Report a malfunctioning checkout device",
+      "Replace the discount signs in the outerwear area",
+      "Organize clothes left inside the fitting rooms",
+      "Open an additional register near the entrance"
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 4 句（W1）與第 5 句（M1）：女士告知三號收銀台的條碼掃描器一直當機，男士隨後更改順序，表示會先致電技術支援報修收銀設備（call the help desk about the register first），同義改寫為 Report a malfunctioning checkout device。陷阱分析：(B) 第 5 句明確說明換告示牌是報修之後（then）才做的事；(C) 補貨試衣間是男士在第 3 句提到的原定進度，但被第 5 句的優先事項取代；(D) 對話僅說前門大排長龍，未提及加開收銀台。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_5",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "M1",
+     "accent": "en-GB",
+     "gender": "male"
+    },
+    {
+     "id": "W1",
+     "accent": "en-AU",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "M1",
+     "text": "So this is the corner unit on Oak Street. It's twelve hundred square feet, freshly painted, and gets plenty of natural light."
+    },
+    {
+     "speaker": "W1",
+     "text": "The layout is ideal for my graphic design studio, and the rent is within my budget. My only concern is the parking situation for visiting clients."
+    },
+    {
+     "speaker": "M1",
+     "text": "There's metered street parking out front, plus a municipal garage two blocks east. The landlord doesn't include dedicated spaces in the lease, though."
+    },
+    {
+     "speaker": "W1",
+     "text": "I can work with a garage two blocks away."
+    },
+    {
+     "speaker": "M1",
+     "text": "Wonderful. If you're ready to move forward, I can email you the standard three-year lease agreement this afternoon."
+    },
+    {
+     "speaker": "W1",
+     "text": "Actually, could we look at a two-year term first? I'd like my lawyer to review the clauses before I sign anything."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 44,
+     "prompt": "",
+     "question": "What kind of business does the woman run?",
+     "options": [
+      "A commercial painting company",
+      "A law firm",
+      "A parking management service",
+      "A visual design agency"
+     ],
+     "answer": "D",
+     "tags": [
+      "身分地點"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 2 句（W1）：女士說這個空間格局非常適合她的平面設計工作室（graphic design studio），同義改寫為 A visual design agency。陷阱分析：(A) 第 1 句出現 freshly painted，但指的是物件剛粉刷好，非女士的行業；(B) 第 6 句提到她的律師（my lawyer），但那是她聘請來審閱合約的人；(C) 對話討論停車問題，但女士並非經營停車場。"
+    },
+    {
+     "qNum": 45,
+     "prompt": "",
+     "question": "What does the woman mean when she says, \"I can work with a garage two blocks away.\"?",
+     "options": [
+      "The parking option is acceptable to her.",
+      "She plans to negotiate a discount with the city garage.",
+      "She prefers a unit closer to metered street parking.",
+      "She thinks the walk will be too far for her clients."
+     ],
+     "answer": "A",
+     "tags": [
+      "言外之意"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 3 句（M1）與第 4 句（W1）：男士說明租約不含專屬車位，但往東兩個街區有市立停車場，女士說 I can work with... 表示「我可以接受／沒問題」，同義改寫為 The parking option is acceptable to her。陷阱分析：(B) work with 在此是「能接受某條件」之意，並非與市立停車場談折扣合作；(C) 該物件前方原本就有路邊計費車位，女士並未要求換物件；(D) 語意完全相反，她認為兩個街區的距離是可以接受的。"
+    },
+    {
+     "qNum": 46,
+     "prompt": "",
+     "question": "What does the woman request at the end of the conversation?",
+     "options": [
+      "A reduction in the monthly rent",
+      "A shorter lease duration",
+      "A meeting with the building owner",
+      "A referral to a local real estate attorney"
+     ],
+     "answer": "B",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（M1）與第 6 句（W1）：男士原本要寄出標準三年期租約，女士詢問能否先考慮兩年期（two-year term），同義改寫為 A shorter lease duration。陷阱分析：(A) 第 2 句女士已說租金在預算內，未要求降租；(C) 第 3 句提到房東（landlord），但女士並未要求與房東見面；(D) 第 6 句女士說會讓「自己的律師」審約，不需男士推薦。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_6",
+   "part": 3,
+   "isThreeSpeakers": true,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "W1",
+     "accent": "en-US",
+     "gender": "female"
+    },
+    {
+     "id": "M1",
+     "accent": "en-CA",
+     "gender": "male"
+    },
+    {
+     "id": "W2",
+     "accent": "en-GB",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "W1",
+     "text": "Hold on, everyone. I just pulled three cartons from Assembly Line B, and the bottle caps aren't sealing tightly."
+    },
+    {
+     "speaker": "M1",
+     "text": "Again? Maintenance calibrated that capping machine yesterday morning. If the torque sensor is drifting, we'll have to halt Line B immediately."
+    },
+    {
+     "speaker": "W2",
+     "text": "How many units have already been boxed? The regional distributor's truck arrives at four to pick up the shipment."
+    },
+    {
+     "speaker": "M1",
+     "text": "About four hundred bottles since noon. We'll need to quarantine that whole batch and recheck every seal."
+    },
+    {
+     "speaker": "W1",
+     "text": "I'll call Maintenance to inspect the sensor right now. Nora, can you notify the distributor that the pickup might be delayed by an hour?"
+    },
+    {
+     "speaker": "W2",
+     "text": "Sure, I'll phone their dispatch desk and move our unaffected Line A pallets to the loading dock."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 47,
+     "prompt": "",
+     "question": "What problem does the first woman report?",
+     "options": [
+      "A delivery truck arrived ahead of schedule.",
+      "Assembly Line A has run out of cartons.",
+      "A technician forgot to calibrate a machine.",
+      "Some containers are not properly closed."
+     ],
+     "answer": "D",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句（W1）：第一位女士抽檢 B 產線的三箱產品，發現瓶蓋沒有鎖緊（bottle caps aren't sealing tightly），同義改寫為 Some containers are not properly closed。陷阱分析：(A) 第 3 句提到貨車四點才到，並未提早抵達；(B) 第 6 句提到 A 產線未受影響，並未缺紙箱；(C) 第 2 句說維修部昨天早上才校準過機器，並非忘記校準。"
+    },
+    {
+     "qNum": 48,
+     "prompt": "",
+     "question": "What does the man say must be done with the batch from Line B?",
+     "options": [
+      "It should be loaded onto the four o'clock truck.",
+      "It must be set aside for inspection.",
+      "It needs to be discarded immediately.",
+      "It should be transferred to Line A for relabeling."
+     ],
+     "answer": "B",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 4 句（M1）：男士說必須隔離整批約四百瓶產品並重新檢查每個封口（quarantine that whole batch and recheck every seal），同義改寫為 It must be set aside for inspection。陷阱分析：(A) 移至裝卸碼頭準備出貨的是未受影響的 A 產線貨物，非 B 產線；(C) 是隔離重檢，不是立刻報廢丟棄；(D) 對話未提到重新貼標（relabeling）。"
+    },
+    {
+     "qNum": 49,
+     "prompt": "",
+     "question": "What will the second woman do?",
+     "options": [
+      "Alert a shipping partner about a possible delay",
+      "Ask the maintenance crew to test a torque sensor",
+      "Check the seals on four hundred bottled units",
+      "Reschedule tomorrow's production shift"
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（W1）與第 6 句（W2）：第一位女士請 Nora 通知經銷商取貨可能延後一小時，第二位女士（Nora）回應會打電話給對方的調度台（phone their dispatch desk），同義改寫為 Alert a shipping partner about a possible delay。陷阱分析：(B) 對象錯置，聯絡維修部檢查感測器的是第 5 句的第一位女士；(C) 重檢封口是整體團隊任務，非第二位女士在最後明確接下的行動；(D) 對話未提及更改明天班表。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_7",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": true,
+   "graphicHtml": "<strong>Summit Airport Shuttle Schedule</strong><table class=\"data-table\"><thead><tr><th>Route</th><th>Departure</th><th>Drop-off Point</th><th>Fee</th></tr></thead><tbody><tr><td>Express A</td><td>8:00 A.M.</td><td>Grand Plaza Hotel</td><td>$15</td></tr><tr><td>Express B</td><td>9:30 A.M.</td><td>Convention Center</td><td>$12</td></tr><tr><td>Express C</td><td>11:00 A.M.</td><td>Harborview Inn</td><td>$18</td></tr><tr><td>Express D</td><td>1:15 P.M.</td><td>Downtown Station</td><td>$10</td></tr></tbody></table>",
+   "speakers": [
+    {
+     "id": "M1",
+     "accent": "en-AU",
+     "gender": "male"
+    },
+    {
+     "id": "W1",
+     "accent": "en-US",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "M1",
+     "text": "Welcome to Melbourne, Dr. Morales. Thanks again for agreeing to deliver the opening address at our Tech Summit at the convention center."
+    },
+    {
+     "speaker": "W1",
+     "text": "Happy to be here. My flight landed early, so I'm hoping to drop my luggage off at the hotel before heading to the rehearsal."
+    },
+    {
+     "speaker": "M1",
+     "text": "Actually, your sound check starts at ten-fifteen, and traffic into the city is heavy right now. I'd recommend going straight to the main venue instead."
+    },
+    {
+     "speaker": "W1",
+     "text": "Good thinking. I'll just store my suitcase at the registration desk. Which shuttle should I take?"
+    },
+    {
+     "speaker": "M1",
+     "text": "Take the one going directly there—it leaves in twenty minutes. And don't worry about the fare; your speaker badge covers it."
+    },
+    {
+     "speaker": "W1",
+     "text": "Great, I'll grab a coffee and head to the boarding gate."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 50,
+     "prompt": "",
+     "question": "Why is the woman in Melbourne?",
+     "options": [
+      "To attend a hotel management seminar",
+      "To inspect a new transit route",
+      "To give a presentation at a conference",
+      "To organize registration for a trade show"
+     ],
+     "answer": "C",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句（M1）：男士感謝女士答應在科技峰會上發表開幕演說（deliver the opening address at our Tech Summit），同義改寫為 To give a presentation at a conference。陷阱分析：(A) 第 2 句提到飯店（hotel），但只是她的住宿地點；(B) 對話雖討論機場接駁車路線，但非她造訪墨爾本的目的；(D) 第 4 句出現 registration desk，但那是她打算寄放行李的地方，並非負責報到工作。"
+    },
+    {
+     "qNum": 51,
+     "prompt": "",
+     "question": "Look at the graphic. What time does the shuttle the woman will take depart?",
+     "options": [
+      "8:00 A.M.",
+      "9:30 A.M.",
+      "11:00 A.M.",
+      "1:15 P.M."
+     ],
+     "answer": "B",
+     "tags": [
+      "圖表"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 1 句（M1）、第 3 句（M1）與第 5 句（M1）搭配圖表：第 1 句說明科技峰會在會展中心（convention center）舉行，第 3 句男士考量試音時間與塞車，建議女士直接前往主會場（main venue），第 5 句請她搭直達該處的接駁車。對照表格，前往 Convention Center 的班次為 Express B，發車時間為 9:30 A.M.。陷阱分析：(A) 8:00 A.M. 是前往 Grand Plaza Hotel 的班次，男士已勸退她先去飯店；(C) 11:00 A.M. 前往 Harborview Inn 且晚於十點十五分的試音時間；(D) 1:15 P.M. 前往市區車站，目的地與時間皆不符。"
+    },
+    {
+     "qNum": 52,
+     "prompt": "",
+     "question": "What does the man say about the shuttle fee?",
+     "options": [
+      "It must be paid in cash at the gate.",
+      "It will be reimbursed after the rehearsal.",
+      "It is included in the hotel reservation.",
+      "It is waived for conference speakers."
+     ],
+     "answer": "D",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（M1）：男士說不用擔心車資，她的講者識別證已涵蓋費用（your speaker badge covers it），同義改寫為 It is waived for conference speakers。陷阱分析：(A) 第 6 句提到 boarding gate，但並不需要在登車口付現；(B) 第 2 句提到 rehearsal，但並未說彩排後報銷；(C) 車資由講者識別證涵蓋，並非包含在飯店預訂中。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_8",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "W1",
+     "accent": "en-GB",
+     "gender": "female"
+    },
+    {
+     "id": "M1",
+     "accent": "en-AU",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "W1",
+     "text": "Good afternoon, front desk. This is Hannah. How can I help you?"
+    },
+    {
+     "speaker": "M1",
+     "text": "Hi Hannah, David Alvarez in Room 612. I just checked the invoice under my door, and there's a minibar charge I didn't make."
+    },
+    {
+     "speaker": "W1",
+     "text": "I'm sorry about that, Mr. Alvarez. Looking at your account, that fee was posted Tuesday night, right before you checked in."
+    },
+    {
+     "speaker": "M1",
+     "text": "That makes sense—I didn't arrive until Wednesday morning. Also, my flight was delayed, so could I stay until two o'clock?"
+    },
+    {
+     "speaker": "W1",
+     "text": "Of course. I'll remove the charge immediately and extend your checkout to two at no extra cost."
+    },
+    {
+     "speaker": "M1",
+     "text": "Thank you. I'll come down around one-thirty to pay the revised bill."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 53,
+     "prompt": "",
+     "question": "Why is the man calling the front desk?",
+     "options": [
+      "To ask for a quieter room on a higher floor",
+      "To report an error on his bill",
+      "To request a wake-up call for Wednesday morning",
+      "To arrange transportation to the airport"
+     ],
+     "answer": "B",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 2 句（M1）：男士查看門縫下的帳單（invoice），發現一筆自己未消費的迷你吧費用，同義改寫為 To report an error on his bill。陷阱分析：(A) 第 2 句提到 Room 612，但男士並未要求換房；(C) 第 4 句出現 Wednesday morning，那是他抵達的時間，非預約叫醒服務；(D) 第 4 句提到班機延誤，但未要求安排機場接送。"
+    },
+    {
+     "qNum": 54,
+     "prompt": "",
+     "question": "Why was the minibar fee added to the man's account?",
+     "options": [
+      "The man ordered snacks upon arriving on Wednesday.",
+      "The hotel recently raised its room service rates.",
+      "A housekeeper forgot to restock the refrigerator.",
+      "It was recorded prior to his arrival."
+     ],
+     "answer": "D",
+     "tags": [
+      "原因"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 3 句（W1）與第 4 句（M1）：女士查帳發現該筆費用是在週二晚間、男士辦理入住之前入帳的（posted Tuesday night, right before you checked in），男士週三早上才抵達，同義改寫為 It was recorded prior to his arrival。陷阱分析：(A) 男士明確表示沒有消費迷你吧；(B) 對話未提及客房服務漲價；(C) 對話未提及房務員忘記補貨。"
+    },
+    {
+     "qNum": 55,
+     "prompt": "",
+     "question": "What does the woman offer to do for the man?",
+     "options": [
+      "Allow a later departure for free",
+      "Deliver a printed receipt to Room 612",
+      "Rebook his delayed afternoon flight",
+      "Upgrade him to a suite until one-thirty"
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（W1）：女士表示除了移除誤收費用，還會免費將他的退房時間延至兩點（extend your checkout to two at no extra cost），同義改寫為 Allow a later departure for free。陷阱分析：(B) 是男士在第 6 句說會親自下樓結帳，非女士送收據上樓；(C) 對話提到班機延誤，但櫃檯未幫他改訂班機；(D) 對話未提及免費升等套房，且一點半是男士下樓結帳的時間。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_9",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": true,
+   "graphicHtml": "<strong>Riverside Apartments: Maintenance Schedule</strong><table class=\"data-table\"><thead><tr><th>Floor</th><th>Scheduled Work</th><th>Date</th><th>Duration</th></tr></thead><tbody><tr><td>Floor 2</td><td>Pipe Replacement</td><td>May 12</td><td>4 hours</td></tr><tr><td>Floor 3</td><td>Carpet Cleaning</td><td>May 14</td><td>2 hours</td></tr><tr><td>Floor 4</td><td>Elevator Inspection</td><td>May 16</td><td>3 hours</td></tr><tr><td>Floor 5</td><td>Window Washing</td><td>May 18</td><td>2 hours</td></tr></tbody></table>",
+   "speakers": [
+    {
+     "id": "M1",
+     "accent": "en-US",
+     "gender": "male"
+    },
+    {
+     "id": "W1",
+     "accent": "en-CA",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "W1",
+     "text": "Hi Lucas, I'm calling from the property management office about the upcoming maintenance at Riverside Apartments. Did the contractor confirm the plumbing job?"
+    },
+    {
+     "speaker": "M1",
+     "text": "Yes, Sandra. The crew is all set, though they told me they'll need to shut off the water supply for the entire four-hour window."
+    },
+    {
+     "speaker": "W1",
+     "text": "Good thing you checked. Since residents won't have running water, we need to post notices in the lobby at least forty-eight hours beforehand."
+    },
+    {
+     "speaker": "M1",
+     "text": "Actually, the plumbing supervisor asked if we could move the work back by two days because one of his technicians is out sick."
+    },
+    {
+     "speaker": "W1",
+     "text": "That's fine with me. Just update the master calendar, and I'll print the revised notices for the hallway bulletin boards this afternoon."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 56,
+     "prompt": "",
+     "question": "What are the speakers mainly discussing?",
+     "options": [
+      "Collecting overdue rent from tenants",
+      "Hiring a new cleaning crew for the lobby",
+      "Coordinating building repair work",
+      "Inspecting vacant apartments for lease"
+     ],
+     "answer": "C",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 1 句（W1）與第 4 句（M1）：兩人討論公寓即將進行的水管維修工程（upcoming maintenance / plumbing job）、停水通知及延期安排，同義改寫為 Coordinating building repair work。陷阱分析：(A) 對話未提及催繳房租；(B) 第 3 句提到大廳（lobby）張貼公告，但未談論聘請清潔團隊；(D) 對話未涉及空屋招租檢查。"
+    },
+    {
+     "qNum": 57,
+     "prompt": "",
+     "question": "Look at the graphic. Which floor will be affected by the water shutoff?",
+     "options": [
+      "Floor 2",
+      "Floor 3",
+      "Floor 4",
+      "Floor 5"
+     ],
+     "answer": "A",
+     "tags": [
+      "圖表"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 1 句（W1）與第 2 句（M1）搭配圖表：兩人討論水管工程（plumbing job），施工期間將停水四小時（shut off the water supply for the entire four-hour window）。對照表格，Pipe Replacement（管線更換）且耗時 4 hours 的項目位於 Floor 2。陷阱分析：(B) Floor 3 為地毯清潔（2 小時），不涉及停水；(C) Floor 4 為電梯安檢（3 小時），與水管無關；(D) Floor 5 為洗窗工程（2 小時），亦不符合線索。"
+    },
+    {
+     "qNum": 58,
+     "prompt": "",
+     "question": "What will the woman do this afternoon?",
+     "options": [
+      "Call the contractor to verify a technician's schedule",
+      "Prepare updated announcements for residents",
+      "Modify the company's master calendar online",
+      "Distribute bottled water to the apartment units"
+     ],
+     "answer": "B",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（W1）：女士表示今天下午會列印修改後的通知貼在走廊佈告欄（print the revised notices for the hallway bulletin boards this afternoon），同義改寫為 Prepare updated announcements for residents。陷阱分析：(A) 第 4 句男士已經向包商確認過技師請病假與改期事宜；(C) 對象錯置，更新總行事曆（update the master calendar）是女士請男士做的事；(D) 對話未提及發放瓶裝水。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_10",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "W1",
+     "accent": "en-AU",
+     "gender": "female"
+    },
+    {
+     "id": "M1",
+     "accent": "en-GB",
+     "gender": "male"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "M1",
+     "text": "Claire, I just received the final page proofs for the autumn gardening guide. Are we still on track to send it to the printer Friday?"
+    },
+    {
+     "speaker": "W1",
+     "text": "Almost. The author asked to replace six photographs in chapter three because the lighting looked too dark in the test print."
+    },
+    {
+     "speaker": "M1",
+     "text": "Replacing six photos means I'll have to redo the layout and recheck all the captions. Should I ask the marketing team to push back the book launch?"
+    },
+    {
+     "speaker": "W1",
+     "text": "We've already booked the bookstore tour."
+    },
+    {
+     "speaker": "M1",
+     "text": "Understood—so the release date is firm. I'll work with the photo editor this evening to swap the images out."
+    },
+    {
+     "speaker": "W1",
+     "text": "I appreciate it, Owen. Once the layout is ready, send me the digital file so I can sign off before noon tomorrow."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 59,
+     "prompt": "",
+     "question": "What kind of company do the speakers most likely work for?",
+     "options": [
+      "A photography studio",
+      "A commercial printing plant",
+      "A landscaping firm",
+      "A book publisher"
+     ],
+     "answer": "D",
+     "tags": [
+      "身分地點"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句（M1）、第 2 句（W1）與第 3 句（M1）：對話出現最終校樣（final page proofs）、作者（author）、圖說（captions）、新書發表會（book launch）與送印（send it to the printer），明確指出兩人任職於出版社。陷阱分析：(A) 第 2 句提到更換六張照片，但只是書籍編排內容；(B) 印刷廠是他們要發包送印的外部廠商；(C) 第 1 句提到 gardening guide，那是該書主題，非公司業務。"
+    },
+    {
+     "qNum": 60,
+     "prompt": "",
+     "question": "What does the woman mean when she says, \"We've already booked the bookstore tour.\"?",
+     "options": [
+      "The marketing team needs more promotional copies.",
+      "The author prefers to promote the book in person.",
+      "The launch date cannot be delayed.",
+      "The bookstore requested a different cover design."
+     ],
+     "answer": "C",
+     "tags": [
+      "言外之意"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 3 句（M1）、第 4 句（W1）與第 5 句（M1）：男士詢問是否要請行銷部延後新書發表（push back the book launch），女士回應書店巡迴活動都已經訂好了，言下之意是上市日期無法延後（男士第 5 句也接著確認 so the release date is firm）。陷阱分析：(A) 對話未提及行銷部需要更多宣傳樣書；(B) 重點在行程已定無法改期，而非作者偏好現場宣傳；(D) 對話討論的是第三章內頁照片，未提及書店要求改封面。"
+    },
+    {
+     "qNum": 61,
+     "prompt": "",
+     "question": "What does the woman ask the man to do?",
+     "options": [
+      "Send a file for her approval",
+      "Contact the author about the captions",
+      "Inspect the test print at the printer's",
+      "Reschedule the bookstore tour for autumn"
+     ],
+     "answer": "A",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 6 句（W1）：女士請男士排版完成後把電子檔寄給她，讓她能在明天中午前核准定案（send me the digital file so I can sign off before noon tomorrow），同義改寫為 Send a file for her approval。陷阱分析：(B) 第 3 句是男士要自行複查圖說，女士未叫他聯絡作者；(C) 試印（test print）是第 2 句已看過的結果，非接下來去印刷廠檢查；(D) 書店巡迴活動不能改期。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_11",
+   "part": 3,
+   "isThreeSpeakers": true,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "W1",
+     "accent": "en-CA",
+     "gender": "female"
+    },
+    {
+     "id": "M1",
+     "accent": "en-US",
+     "gender": "male"
+    },
+    {
+     "id": "W2",
+     "accent": "en-AU",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "M1",
+     "text": "Thanks for meeting, Maya and Tessa. Our member survey shows that the seven o'clock spin classes are constantly waitlisted."
+    },
+    {
+     "speaker": "W1",
+     "text": "I saw that. Studio B sits empty from seven to eight on weekdays, and it holds ten more stationary bikes."
+    },
+    {
+     "speaker": "W2",
+     "text": "That would help so much. Every morning, at least eight people hope for a last-minute cancellation just to grab a bike."
+    },
+    {
+     "speaker": "M1",
+     "text": "Good idea, though Studio B's sound system keeps cutting out. We need an electrician to fix the amplifier first."
+    },
+    {
+     "speaker": "W2",
+     "text": "Once it's repaired, I'm happy to switch rooms. I'll also adjust my playlist to test the acoustics."
+    },
+    {
+     "speaker": "W1",
+     "text": "Great. I'll call our audio technician today and update the booking app once the room is ready."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 62,
+     "prompt": "",
+     "question": "What problem do the speakers mention about the morning spin classes?",
+     "options": [
+      "Several stationary bikes are broken.",
+      "Demand exceeds the available spots.",
+      "Members frequently cancel at the last minute.",
+      "The instructor arrives late on weekdays."
+     ],
+     "answer": "B",
+     "tags": [
+      "主旨"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句（M1）與第 3 句（W2）：男士說會員調查顯示早上七點的飛輪課總是客滿候補（constantly waitlisted），第二位女士也說每天至少有八個人在等空位，同義改寫為 Demand exceeds the available spots。陷阱分析：(A) 對話提到飛輪車數量不足，並非車輛故障；(C) 第 3 句出現 last-minute cancellation，但那是候補會員「期盼」有人臨時取消，並非會員經常取消；(D) 對話未提及教練遲到。"
+    },
+    {
+     "qNum": 63,
+     "prompt": "",
+     "question": "What concern does the man raise about Studio B?",
+     "options": [
+      "It is already booked between seven and eight.",
+      "It is too small for ten additional bikes.",
+      "Its audio equipment is unreliable.",
+      "Its lighting needs to be replaced."
+     ],
+     "answer": "C",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 4 句（M1）：男士指出 B 教室的音響系統一直斷音，需要先請電工修理擴大機（sound system keeps cutting out），同義改寫為 Its audio equipment is unreliable。陷阱分析：(A) 與第 2 句事實相反，B 教室在平日七點到八點是空著的；(B) 與第 2 句事實相反，B 教室正好能多容納十台飛輪車；(D) 對話未提及照明設備問題。"
+    },
+    {
+     "qNum": 64,
+     "prompt": "",
+     "question": "What will the first woman probably do next?",
+     "options": [
+      "Send a new survey to gym members",
+      "Purchase ten extra stationary bikes",
+      "Test the acoustics with a new playlist",
+      "Arrange for a sound system repair"
+     ],
+     "answer": "D",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 6 句（W1）：第一位開口的女士（W1，於第 2 句先發言）表示今天會聯絡音響技師（call our audio technician today），同義改寫為 Arrange for a sound system repair。陷阱分析：(A) 會員調查（member survey）是第 1 句男士提到的既有資料，非後續行動；(B) 第 2 句僅說 B 教室可多放十台車，並未說要採購新車；(C) 對象錯置，調整歌單測試音場的是第 5 句的第二位女士（W2）。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_12",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": true,
+   "graphicHtml": "<strong>Pacific Air: Baggage Fee Schedule</strong><table class=\"data-table\"><thead><tr><th>Fare Tier</th><th>Carry-On</th><th>First Checked Bag</th><th>Second Checked Bag</th></tr></thead><tbody><tr><td>Basic</td><td>Free</td><td>$35</td><td>$50</td></tr><tr><td>Standard</td><td>Free</td><td>$25</td><td>$45</td></tr><tr><td>Flex</td><td>Free</td><td>Free</td><td>$40</td></tr><tr><td>Business</td><td>Free</td><td>Free</td><td>Free</td></tr></tbody></table>",
+   "speakers": [
+    {
+     "id": "M1",
+     "accent": "en-GB",
+     "gender": "male"
+    },
+    {
+     "id": "W1",
+     "accent": "en-US",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "W1",
+     "text": "Welcome to Pacific Air check-in. May I see your passport and booking confirmation?"
+    },
+    {
+     "speaker": "M1",
+     "text": "Sure, here you go. I'm flying to Seattle, and I have two suitcases to check today."
+    },
+    {
+     "speaker": "W1",
+     "text": "Thanks, Mr. Hoffman. I see you booked a Flex ticket, so your first bag is complimentary, and you'll only pay for the second one."
+    },
+    {
+     "speaker": "M1",
+     "text": "Actually, my company enrolled me in your frequent flyer program last month, and I just reached Gold status. Doesn't that waive extra luggage fees?"
+    },
+    {
+     "speaker": "W1",
+     "text": "Let me check. Gold members get one additional free checked bag, so both suitcases are covered today. Would you like an aisle seat?"
+    },
+    {
+     "speaker": "M1",
+     "text": "Yes, please—anything near the front would be great."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 65,
+     "prompt": "",
+     "question": "Where does the conversation most likely take place?",
+     "options": [
+      "At an airport counter",
+      "At a travel agency",
+      "Inside an airplane cabin",
+      "At a luggage retail store"
+     ],
+     "answer": "A",
+     "tags": [
+      "身分地點"
+     ],
+     "difficulty": "easy",
+     "explanation": "正確線索在第 1 句（W1）與第 2 句（M1）：女士歡迎男士來到太平洋航空報到櫃檯（Pacific Air check-in），請他出示護照與訂位確認單，男士並表示要託運兩件行李，明確位於機場報到櫃檯。陷阱分析：(B) 旅行社不會處理當日行李託運與劃位；(C) 對話是在登機前的報到劃位階段，非機艙內；(D) 雖提到行李箱（suitcases），但並非在行李箱專賣店。"
+    },
+    {
+     "qNum": 66,
+     "prompt": "",
+     "question": "Look at the graphic. How much would the man have paid for his second bag without his loyalty status?",
+     "options": [
+      "$35",
+      "$40",
+      "$45",
+      "$50"
+     ],
+     "answer": "B",
+     "tags": [
+      "圖表"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 2 句（M1）與第 3 句（W1）搭配圖表：男士要託運兩件行李，女士指出他訂的是 Flex 票種（Flex ticket），第一件免費，原本只需支付第二件行李費。對照表格中 Flex 票種的 Second Checked Bag 欄位，費用為 $40。陷阱分析：(A) $35 是 Basic 票種第一件行李費用；(C) $45 是 Standard 票種第二件行李費用；(D) $50 是 Basic 票種第二件行李費用。"
+    },
+    {
+     "qNum": 67,
+     "prompt": "",
+     "question": "What does the man request at the end of the conversation?",
+     "options": [
+      "An upgrade to Business class",
+      "A receipt for his employer",
+      "A specific seat location",
+      "A priority boarding pass"
+     ],
+     "answer": "C",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 5 句（W1）與第 6 句（M1）：女士詢問是否要走道座位，男士回答要，並希望靠近前排（anything near the front would be great），同義改寫為 A specific seat location。陷阱分析：(A) Business 僅出現在表格中，男士並未要求升等商務艙；(B) 第 4 句提到公司幫他加入常客計畫，但未索取收據；(D) 對話未提及優先登機證。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  },
+  {
+   "groupId": "p3_13",
+   "part": 3,
+   "isThreeSpeakers": false,
+   "hasGraphic": false,
+   "graphicHtml": "",
+   "speakers": [
+    {
+     "id": "M1",
+     "accent": "en-CA",
+     "gender": "male"
+    },
+    {
+     "id": "W1",
+     "accent": "en-GB",
+     "gender": "female"
+    }
+   ],
+   "script": [
+    {
+     "speaker": "W1",
+     "text": "Derek, how is the corporate tax return for Sterling Logistics coming along? The filing deadline is next Thursday."
+    },
+    {
+     "speaker": "M1",
+     "text": "I finished reconciling their payroll records, Evelyn, but their travel expense receipts from the fourth quarter are still missing."
+    },
+    {
+     "speaker": "W1",
+     "text": "Didn't you email their finance manager about those last Monday? Should I give him a call to speed things up?"
+    },
+    {
+     "speaker": "M1",
+     "text": "He's been out of the country at a trade fair all week."
+    },
+    {
+     "speaker": "W1",
+     "text": "Oh, I see. In that case, let's reach out to their assistant controller—she usually has access to the expense portal."
+    },
+    {
+     "speaker": "M1",
+     "text": "Good call. I'll message her now and ask her to upload the scanned receipts by tomorrow afternoon."
+    }
+   ],
+   "questions": [
+    {
+     "qNum": 68,
+     "prompt": "",
+     "question": "What problem does the man mention about Sterling Logistics?",
+     "options": [
+      "Their payroll calculations contain errors.",
+      "They missed the corporate tax filing deadline.",
+      "Their online expense portal is currently down.",
+      "Some expense records are unavailable."
+     ],
+     "answer": "D",
+     "tags": [
+      "細節"
+     ],
+     "difficulty": "medium",
+     "explanation": "正確線索在第 2 句（M1）：男士表示已經核對完薪資紀錄，但第四季的差旅費收據仍然缺漏（travel expense receipts from the fourth quarter are still missing），同義改寫為 Some expense records are unavailable。陷阱分析：(A) 男士已完成薪資紀錄核對，並未說有誤；(B) 申報截止日是下週四，尚未錯過；(C) 第 5 句提到費用系統（expense portal），但並未說系統故障。"
+    },
+    {
+     "qNum": 69,
+     "prompt": "",
+     "question": "What does the man mean when he says, \"He's been out of the country at a trade fair all week.\"?",
+     "options": [
+      "The finance manager will attend a tax seminar next week.",
+      "Calling the finance manager will likely not help.",
+      "Sterling Logistics has expanded into foreign markets.",
+      "The travel receipts were lost during a business trip."
+     ],
+     "answer": "B",
+     "tags": [
+      "言外之意"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 3 句（W1）與第 4 句（M1）：女士提議打電話給對方的財務經理催促進度，男士回應對方整週都在國外參加商展，言下之意是現在打給財務經理大概也幫不上忙（因此第 5 句女士才改找助理主計長）。陷阱分析：(A) 財務經理是本週去商展，而非下週去稅務研討會；(C) 參加國外商展不代表公司已擴展海外市場；(D) 缺漏的是第四季差旅收據，與財務經理本週出差無關。"
+    },
+    {
+     "qNum": 70,
+     "prompt": "",
+     "question": "What will the man probably do next?",
+     "options": [
+      "Request a filing extension from the tax agency",
+      "Reconcile the client's fourth-quarter payroll",
+      "Reach out to a different client contact",
+      "Scan the paper receipts in the archive room"
+     ],
+     "answer": "C",
+     "tags": [
+      "下一步"
+     ],
+     "difficulty": "hard",
+     "explanation": "正確線索在第 5 句（W1）與第 6 句（M1）：女士建議改找客戶方的助理主計長（assistant controller），男士同意並說現在就發訊息給她請她上傳掃描收據，同義改寫為 Reach out to a different client contact。陷阱分析：(A) 對話未提及向稅務機關申請展延；(B) 第 2 句男士已完成薪資紀錄核對；(D) 掃描上傳收據是請助理主計長做的事，非男士親自去檔案室掃描。"
+    }
+   ],
+   "imageKey": "",
+   "imageHint": "",
+   "passage": ""
+  }
+ ]
+}
