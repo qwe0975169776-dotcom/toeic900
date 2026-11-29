@@ -226,6 +226,9 @@ body {
 }
 
 .card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -425,6 +428,7 @@ body {
 .field {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 6px;
   font-size: 0.9rem;
   font-weight: 600;
@@ -438,6 +442,10 @@ body {
 }
 
 .input, select {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
   padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -1094,7 +1102,7 @@ button, .btn, .nav-btn, .subnav-btn, .nav-dot, .bubble-btn {
     color: #fff;
   }
   .grid-2, .grid-3, .grid-4, .form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .rating-group {
     grid-template-columns: repeat(2, minmax(0, 1fr));
