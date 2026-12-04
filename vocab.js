@@ -1182,10 +1182,42 @@ fill out,extra,YT: 雪薇英文 - 多益聽力精聽對話題實戰,5005,phr.,�
     }
   }
 
+  /* 一次性：把前 1000 字中純日常基礎字（the、dog、church…）標成「已略過」，可在單字庫還原 */
+  const BASIC_SKIP_VERSION = '2026-12-04';
+  const BASIC_SKIP_WORDS = new Set(["the", "and", "a", "have", "it", "you", "he", "they", "we", "with", "this", "I", "do", "at", "she", "from", "or", "say", "all", "can", "know", "who", "think", "see", "some", "people", "very", "could", "than", "then", "also", "want", "new", "after", "day", "where", "thing", "much", "how", "here", "many", "child", "tell", "really", "before", "man", "feel", "still", "great", "both", "help", "ask", "talk", "something", "become", "country", "old", "school", "different", "end", "why", "world", "week", "might", "must", "never", "woman", "family", "seem", "let", "again", "always", "big", "small", "begin", "early", "money", "name", "read", "friend", "large", "without", "against", "believe", "yes", "love", "away", "young", "buy", "understand", "today", "student", "hope", "car", "learn", "bad", "city", "night", "side", "age", "low", "speak", "anything", "water", "nothing", "mother", "several", "bit", "sit", "language", "town", "food", "future", "ago", "top", "color", "social", "history", "type", "music", "game", "political", "wait", "toward", "easy", "perhaps", "everything", "near", "computer", "film", "morning", "war", "shop", "someone", "special", "choose", "father", "himself", "strong", "girl", "else", "difficult", "please", "health", "eat", "true", "phone", "themselves", "door", "outside", "teacher", "finally", "enjoy", "death", "nice", "boy", "happy", "road", "kid", "kill", "certainly", "itself", "teach", "vote", "space", "usually", "listen", "wrong", "effort", "animal", "century", "fight", "street", "particularly", "wife", "sport", "voice", "police", "laugh", "arm", "simply", "fast", "attack", "foreign", "page", "worry", "summer", "drink", "inside", "wonder", "myself", "exactly", "paint", "whatever", "evening", "thus", "son", "simple", "bed", "indeed", "guy", "yesterday", "station", "player", "alone", "drug", "wall", "tomorrow", "clearly", "race", "recognize", "tree", "college", "argue", "holiday", "church", "machine", "stuff", "wide", "anyone", "election", "military", "hotel", "club", "movie", "doctor", "discussion", "nation", "link", "ready", "marry", "mile", "quickly", "beautiful", "fear", "aim", "television", "husband", "bus", "yourself", "village", "brother", "beyond", "sleep", "fish", "middle", "suffer", "deep", "clean", "star", "seat", "normal", "blue", "box", "huge", "baby", "sing", "theory", "argument", "adult", "fly", "pattern", "obviously", "unclear", "central", "anyway", "speech", "dog", "throughout", "oil", "dress", "profit", "guess", "fun", "science", "disease", "author", "hair", "male", "exercise", "useful", "restaurant", "dark", "imagine", "okay", "earn", "daughter", "newspaper", "everybody", "weekend", "debate", "song", "afternoon", "daily", "clothes", "dance", "completely", "female", "sister", "rock", "dream", "university", "easily", "dollar", "garden", "cross", "yeah", "weight", "conversation", "somebody", "magazine", "sea", "smile", "communication", "traditional", "judge", "herself", "suddenly", "favorite"]);
+
+  async function applyBasicSkipOnce() {
+    try {
+      const settings = window.ToeicDB.getSettings();
+      if (settings.basicSkipVersion === BASIC_SKIP_VERSION) return;
+      const today = window.ToeicUtils.todayStr();
+      const all = await window.ToeicDB.getAll(window.ToeicDB.STORES.VOCAB);
+      const batch = [];
+      all.forEach((w) => {
+        if (w.layer === 'core' && w.status === 'new' && BASIC_SKIP_WORDS.has(String(w.word).toLowerCase())) {
+          w.status = 'mastered';
+          w.skippedByPlacement = true;
+          w.firstStudiedAt = w.firstStudiedAt || today;
+          w.masteredAt = today;
+          w.daysToMaster = 0;
+          w.interval = 60;
+          w.nextReviewDate = window.ToeicUtils.addDays(today, 60);
+          batch.push(w);
+        }
+      });
+      if (batch.length) await window.ToeicDB.bulkPut(window.ToeicDB.STORES.VOCAB, batch);
+      window.ToeicDB.saveSettings({ basicSkipVersion: BASIC_SKIP_VERSION }, { silent: true });
+      if (batch.length) await refresh();
+    } catch (err) {
+      console.warn('基礎字略過失敗：', err);
+    }
+  }
+
   async function init() {
     bindEvents();
     await refresh();
     await ensureBundledVocab();
+    await applyBasicSkipOnce();
   }
 
   // 掛載到全域供 flashcard.js、stats.js、app.js 呼叫

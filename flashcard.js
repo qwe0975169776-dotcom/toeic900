@@ -258,7 +258,7 @@
     }
 
     $('fc-word').textContent = card.word;
-    $('fc-pos').textContent = [card.pos, card.category].filter(Boolean).join(' · ');
+    $('fc-pos').textContent = [card.pos, (Number(card.rank) > 1000 || card.layer !== 'core') ? card.category : ''].filter(Boolean).join(' · ');
 
     // 卡片背面資料（翻面前先隱藏）
     $('fc-back')?.classList.add('hidden');
